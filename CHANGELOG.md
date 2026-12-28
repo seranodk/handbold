@@ -2,6 +2,17 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.30.0 – 2026-12-28 – Ny grafik og nye bevægelser
+- Spillerne er tegnet helt om: rigtige arme, ben og hænder, trøjer med ærmer og krave, kun nummer på ryggen og ansigter i samme enkle stil som Sensible
+- Udseende (hud, hår og skæg) er sat for landsholdenes startopstillinger. Ca. 70 spillere er sat ud fra kendskab, resten er skøn og ikke tjekket mod billeder
+- Afleveringer og skud slippes fra kastehånden. Underhåndsskud læner sig ud over kastesiden, fløjen springer ind over feltet med siden til og sætter af uden for stregen
+- Stregspilleren står med ryggen mod målet, skyder før han lander og hopper nogle gange bare op i stedet for at kaste sig ind
+- Målmanden rammer bolden med arm eller ben, kaster sig ved skud udefra og griber sjældent: bolden falder oftest ned foran ham eller ryger ud
+- Opspil efter opgiverkast går mellem bagspillerne. En løs bold kan først samles op, når den er ude af målfeltet
+- Mat gulv, nyt håndboldmål, levende tilskuere og ny resultattavle
+- Lange skygger slås automatisk fra, hvis telefonen ikke kan følge med
+- Testet i simulation, ikke på iPhone
+
 ## v0.29.0 – 2026-11-15 – Rigtige lyde, synlig skudkraft og skærmede skud
 - Lyd (kan slås fra under Indstillinger → Lyd), kun rigtige optagelser: bolden mod gulvet ved hop, gulvskud og hopafleveringer, bolden mod målmanden ved redninger, metalklang ved stolpe og overligger, publikum der jubler ved mål (størst for dit hold), ved dine redninger, ved halvleg og ved sejr
 - Synlig skudkraft: hårde skud trækker en lys stribe efter sig – jo hårdere, jo længere og tydeligere. Forskellen mellem stærke og svage skytter er gjort lidt større

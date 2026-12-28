@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.29.0</title>
+<title>Håndbold v0.30.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
+
 /* Arena-look: mørk hal, kampur-gul accent, rød hjemmehold. Single dark theme by design. */
 :root{
   --hall:#0b1422; --panel:#121f33; --panel-2:#1a2b45; --line:rgba(255,255,255,.12);
@@ -107,6 +108,17 @@ summary{cursor:pointer;font-family:var(--f-display);font-size:13px;letter-spacin
 .tnext{display:flex;justify-content:space-between;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:700 18px var(--f-display);letter-spacing:.03em}
 .tbig{font:700 28px var(--f-display);color:var(--clock);text-align:center}
 #result{font-family:var(--f-display);font-weight:700;font-size:26px;text-align:center;color:var(--clock)}
+
+.board{gap:0;padding:0;background:#0b1326;border:0;border-radius:5px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.5);height:32px;align-items:stretch}
+.board .tm{gap:7px;background:#f3f5fa;color:#0b1326;padding:0 9px;font-size:20px}
+.board .sw{width:6px;height:100%;border-radius:0;margin:0 0 0 -9px}.board .tm:last-child .sw{margin:0 -9px 0 0}
+#sA,#sB{background:#0b1326;color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 10px;font-size:22px}
+#sA{margin-right:-9px}#sB{margin-left:-9px}
+.board .hv{display:flex;align-items:center;font-size:12px;padding:0 0 0 10px;color:#9fb0d0}.board .clk{display:flex;align-items:center;justify-content:center;color:#ffc64a;padding:0 10px 0 6px}
+#pauseBtn{height:32px;width:36px;border:0;border-radius:5px;background:#0b1326cc;font-size:13px}
+.abtn{border:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.28),0 4px 12px rgba(0,8,30,.45);opacity:.86;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#btnShot{background:radial-gradient(circle at 38% 28%,#ec5a50,#b3221f 72%)}#btnPass{background:radial-gradient(circle at 38% 28%,#4fb573,#1f6b3a 72%)}#btnFake{background:radial-gradient(circle at 38% 28%,#9176e8,#5434ab 72%)}
+#stickBase{border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle,rgba(8,18,45,.10),rgba(8,18,45,.34))}#stickKnob{border:0;background:radial-gradient(circle at 38% 28%,rgba(255,255,255,.95),rgba(190,208,238,.6));box-shadow:0 3px 9px rgba(0,8,30,.45)}
 </style>
 
 <div id="tour" hidden><div class="card tcard">
@@ -206,7 +218,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.29.0';
+const VERSION='0.30.0';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -504,7 +516,7 @@ const benchY=t=>up(t)?21.5:14.5;                                     // bænken 
 function swapIn(p,bi,why){
   const B=BENCH[p.team][bi], out={e:p.rid,sta:p.sta};
   p.rid=B.e; p.name=B.e.name; p.num=B.e.num; p.r=B.e.r; p.sta=B.sta; p.wantsSub=false;
-  p.skin=SKIN[(B.e.num*3+p.team)%SKIN.length]; p.hair=HAIR[(B.e.num*7+p.team)%HAIR.length];
+  setLook(p);
   BENCH[p.team][bi]=out; subsUsed[p.team]++;
   if(why!=='pause') subBan={t:2.6,team:p.team,inn:`${B.e.num} ${B.e.name}`,ud:`${out.e.num} ${out.e.name}`};
 }
@@ -534,8 +546,8 @@ const HAIR=['#2b1a10','#5a3a1e','#d9b56a','#1a1a1a','#8a4a22','#c9c2b0'];
 const SHOT={
   stand:{dur:.52,rel:.27,air:0,h:0,fwd:.7,spd:25,err:.22,name:'Stående skud'},
   jump:{dur:.82,rel:.36,air:.7,h:.62,fwd:1.6,spd:23,err:.235,name:'Hopskud'},
-  wing:{dur:.86,rel:.42,air:.72,h:.5,fwd:4.4,spd:21,err:.28,name:'Fløjskud'},
-  fall:{dur:.72,rel:.3,air:.32,h:.16,fwd:3.2,spd:20,err:.2,name:'Faldskud'},
+  wing:{dur:.92,rel:.36,air:.72,h:.64,fwd:5.2,spd:21,err:.28,name:'Fløjskud'},
+  fall:{dur:.80,rel:.21,air:.46,h:.32,fwd:2.9,spd:20,err:.2,name:'Faldskud'},
   under:{dur:.56,rel:.3,air:0,h:0,fwd:.6,spd:23,err:.24,name:'Underhåndsskud'}
 };
 const ATT={LW:[1.0,2.4],LB:[5.3,10.2],CB:[10,10.8],RB:[14.7,10.2],RW:[19,2.4],PV:[10,6.5]};
@@ -569,10 +581,18 @@ const pvGuard=[null,null], stepper=[null,null], chaser=[null,null], helper=[null
 const LINE=['LW','LB','CB','RB','RW'];
 let crowd=[];
 
+
+/* udseende: hud (1-5), hårfarve (k sort, d mørkebrun, b brun, l mørkblond, y blond, r rødlig, g grå), frisure (s kort, q karse, l langt/opsat, c krøllet, w sidehår, b skaldet), skæg (0 ingen, S stubbe, F fuldskæg), h pandebånd */
+const LOOK={"GER":{"Wolff":"1dsF","Mertens":"1ys0","Köster":"1lsS","Knorr":"1llSh","Uscins":"1ls0","Zerbe":"1bsS","Golla":"1bsF","Späth":"1bc0","Kohlbacher":"1bsF","Semper":"1bsS","Dahmke":"1ls0"},"ESP":{"Hernández":"2dsF","Fernández":"2dsS","D. Dujshebaev":"2dsS","Tarrafeta":"2dsS","A. Dujshebaev":"1dsF","Gómez":"2dsS","Serdio":"2dsF","Corrales":"2dsF"},"AUT":{"C. Möstl":"1bsS","Frimmel":"1bs0","Bilyk":"1ysS","Hutecek":"1bsS","Božović":"1dsS","Muck":"1bs0","Wagner":"1bsF"},"SRB":{"Cupara":"1dsF","V. Ilić":"1ds0","Pušica":"1dsS","Kukić":"1dsF","Nikolić":"1dsS","Kojadinović":"1dsS","Marsenić":"1dsF"},"DEN":{"E. Nielsen":"1lsF","Jakobsen":"1ys0","Pytlick":"1lsS","Lauge":"1bsF","Gidsel":"1yw0","J. Hansen":"1lsS","Saugstrup":"1bsF","K. Møller":"1bsS","M. Landin":"1ysS","Hald":"1ysF","Mensah":"4kqS","Arnoldsen":"1ys0","Kirkeløkke":"1bsS","Hoxer":"1lsS","Andersson":"1lsS","L. Møller":"1lsS"},"POR":{"Capdeville":"2dsF","Branquinho":"2dsS","Salvador":"2dsS","Martim Costa":"2bsS","Francisco Costa":"2bc0","Areia":"2dsF","Iturriza":"5kqS","Frade":"4kqS"},"MKD":{"Mitrevski":"2dsS","Dimitrioski":"2ds0","Djonov":"2dsS","Kuzmanovski":"2dsF","Nikolov":"2dsS","Ne. Kosteski":"2ds0","Peshevski":"2dsF"},"ROU":{"Iancu":"2dsS","Andrei":"1ds0","Racoțea":"1dsS","Cumpănici":"1ds0","Ghiță":"1dsF","Grigore":"1ds0","Szász":"1bsS"},"FRA":{"Desbonnet":"1bsF","Descat":"1bsS","Prandi":"1dsS","Minne":"1ds0","Mem":"5kqS","Kounkoud":"5kqS","Fabregas":"5kqF"},"NOR":{"Bergerud":"1lsF","A. Pedersen":"1ys0","Sagosen":"1bsS","Grøndahl":"1ls0","Schønningsen":"1ls0","Bjørnsen":"1bsS","Gullerud":"1ysS"},"CZE":{"Mrkva":"1bsF","Široký":"1bs0","Klíma":"1bsS","Palát":"1bs0","Piroch":"1ds0","Šterba":"1bs0","Uzek":"1bsS"},"UKR":{"Terekhov":"1bsS","Artemenko":"1ls0","Turchenko":"1bsS","Kasai":"1ds0","Cherkashchenko":"1bs0","Akimenko":"1ls0","Tiutiunnyk":"1bsS"},"SLO":{"Ferlin":"1dsF","Kodrin":"1bs0","Mačkovšek":"1bsS","D. Makuc":"1bsS","Cehte":"1bs0","B. Janc":"1lsS","Blagotinšek":"1bsF"},"FRO":{"Guttesen":"1ls0","R. B. Hansen":"1ls0","Ó. Mittún":"1bsS","Ellefsen á Skipagøtu":"1bs0","Johansen":"1ls0","West av Teigum":"1ysS","T. H. Rasmussen":"1lsF"},"MNE":{"Simić":"1dsF","Mi. Vujović":"2ds0","Borozan":"1dsF","Čepić":"1dsS","Čavor":"1dsS","Lončar":"1ds0","Lazović":"1dsF"},"SUI":{"Portner":"1bsF","S. Zehnder":"1bs0","M. Zehnder":"1bsS","Aellen":"1bs0","Kusio":"1bs0","Epp":"1ls0","Röthlisberger":"1bsS"},"SWE":{"Palicka":"1dsF","Wanne":"1bsS","E. Johansson":"1ys0","Gottfridsson":"1bsF","Lagergren":"1lsS","Pettersson":"1bs0","Darj":"4kqS"},"CRO":{"Kuzmanović":"1dsF","Jelinić":"2ds0","Srna":"1dsS","Cindrić":"1dsS","I. Martinović":"1dsS","Šoštarić":"1bsS","Načinović":"1ds0"},"NED":{"A. Versteijnen":"1ls0","ten Velde":"1bs0","Baijens":"1bsS","Steins":"1bs0","Smits":"1lsS","Schagen":"1ls0","Manders":"1bsS"},"GEO":{"Rukhadze":"2dsF","J. Imnadze":"2dsS","D. Grishikashvili":"2dsS","Areshidze":"2dsS","Tskhovrebadze":"2dsF","G. Dikhaminjia":"2dsS","Lapiashvili":"2dsF"},"HUN":{"Palasics":"1bsS","Bóka":"1ds0","Bodó":"1bsF","M. Győri":"1bs0","Ilić":"1ds0","Imre":"1bs0","Bánhidi":"1bsF"},"ISL":{"Hallgrímsson":"1rsF","Þorkelsson":"1bsS","E. Ö. Jónsson":"1ls0","G. Kristjánsson":"1ls0","Magnússon":"1bsS","Ríkharðsson":"1rsF","Viðarsson":"1bsF"},"POL":{"Wałach":"1bsF","Jarosiewicz":"1bs0","T. Gębala":"1bsF","Jędraszczyk":"1bs0","Widomski":"1bs0","Moryto":"1bsS","M. Gębala":"1bsF"},"ITA":{"Ebner":"1bsF","Sirot":"2ds0","S. Mengon":"1dsS","M. Mengon":"1dsS","Cuello":"2dsS","Prantner":"1bs0","Martini":"2dsS"}};
+const LOOKN={}; for(const c in LOOK) for(const n in LOOK[c]) if(!(n in LOOKN)) LOOKN[n]=LOOK[c][n];
+const SKT=['','#f1c9ab','#e3b18b','#c98d62','#8d5c3c','#5f3b27'], HRT={k:'#17120f',d:'#2e1d13',b:'#5b3a22',l:'#8d683e',y:'#d3ae62',r:'#97481f',g:'#a7a39b'};
+function setLook(p){ const T=TEAMDATA[p.team], em=T&&LOOK[T.short], s=(em&&em[p.name])||(p.name&&LOOKN[p.name])||null, h=hashN(p.name+'u'+p.num); p.look=!!s;
+  const q=s||((h<.86?'1':h<.95||em?'2':'4')+(h>=.95&&!em?'k':'ddbbbll y'.replace(' ','b')[Math.floor(hashN(p.name+'h')*9)])+(h>=.95&&!em?'q':hashN(p.name+'f')<.12?'c':hashN(p.name+'f')<.3?'w':'s')+(hashN(p.name+'b')<.45?'0':hashN(p.name+'b')<.75?'S':'F'));
+  p.skin=SKT[+q[0]]; p.hair=HRT[q[1]]; p.hs=q[2]; p.bd=q[3]; p.hb2=q[4]==='h'; return p; }
 function mkPlayer(t,role,num,i){
   const d=TEAMDATA[t].roster.filter(x=>x.pos===role).sort((a,b)=>lineupScore(b)-lineupScore(a))[0]||{name:'',r:{}};
-  return {team:t,role,num:d.num||num,name:d.name,r:d.r,rid:d,sta:1,x:10,y:20,vx:0,vy:0,z:0,vz:0,face:t===0?1:-1,phase:rnd()*6,run:0,shot:null,block:0,down:0,thr:0,
-    inAreaOk:false,aiT:0,plan:null,lastFrom:null,skin:SKIN[(i*3+t*2)%SKIN.length],hair:HAIR[(i*5+t)%HAIR.length]};
+  return setLook({team:t,role,num:d.num||num,name:d.name,r:d.r,rid:d,sta:1,x:10,y:20,vx:0,vy:0,z:0,vz:0,face:t===0?1:-1,phase:rnd()*6,run:0,shot:null,block:0,down:0,thr:0,
+    inAreaOk:false,aiT:0,plan:null,lastFrom:null,skin:SKIN[(i*3+t*2)%SKIN.length],hair:HAIR[(i*5+t)%HAIR.length]});
 }
 
 function newMatch(){ koPend=null; refs=[];
@@ -619,7 +639,7 @@ function give(q){
   if(!fast&&isWing(q)&&posAtt(q.team)) q.aiT=0.3+rnd()*0.2;
   { const st=sty(q.team); if(!fast&&q.role!=='GK') q.aiT*=st==='tempo'?0.8:st==='taktisk'?1.2:1; } // tempohold spiller hurtigere, taktiske hold er tålmodige
   if(q.team===1&&q.role!=='GK') q.aiT*=1-0.1*diff;                         // svær modstander tænker hurtigere
-  q.holdT=0; if(q.role==='GK') q.longPlan=rnd()<(sty(q.team)==='kontra'?0.26:0.16);                      // målmanden: 20 % langt udkast til fløjen, ellers kort
+  q.aiT=Math.max(0.12,q.aiT-0.16); q.holdT=0; if(q.role==='GK') q.longPlan=rnd()<(sty(q.team)==='kontra'?0.26:0.16);                      // målmanden: 20 % langt udkast til fløjen, ellers kort
   for(const p of players) if(p.role==='GK'&&!(p===q&&p.plan)) p.plan=null;
 }
 // positionsangreb: ikke kontra, eller forsvaret er kommet på plads (mindst 4 forsvarere inden for 9,5 m)
@@ -739,22 +759,24 @@ const SIG_NAME={langt:'i det lange hjørne',ben:'mellem benene',top:'oppe i hjø
 function sigOf(p){ if(!p.rid) return null; const L0=isWing(p)?SIGS.wing:p.role==='PV'?SIGS.PV:p.role==='GK'?null:SIGS.back; if(!L0) return null;
   if(p.rid.sig===undefined) p.rid.sig=L0[Math.floor(hashN(p.name+'sig')*L0.length)]; return p.rid.sig; }
 function angled0(p){ const l=L(p.team,p.x,p.y); return Math.abs(l.lx-10)>5&&l.d<8.5; }
+function r6(l){ return Math.hypot(Math.max(0,Math.abs(l.lx-10)-1.5),Math.max(0,l.d))-6; } // afstand til målfeltets streg
 function chooseShot(p){
   const l=L(p.team,p.x,p.y);
   if(p.seven) return 'stand';
-  if((l.lx<4.3||l.lx>15.7)&&l.d<8.5) return 'wing';
+  if(((l.lx<4.3||l.lx>15.7)&&r6(l)<1.3)||(isWing(p)&&Math.abs(l.lx-10)>3.6&&r6(l)<1.3)) return 'wing';
   if(defendersAhead(p)===0&&Math.hypot(p.vx,p.vy)>3) return 'jump';
   const fd=frontDef(p), sp=Math.hypot(p.vx,p.vy);
+  if(p.role==='PV'&&l.d<sixLine(l.lx)+2.6) return rnd()<0.55?'fall':'jump'; // stregspilleren: kaster sig ind i feltet eller hopper bare op og skyder
   if(l.d<sixLine(l.lx)+2.1&&(p.role==='PV'||isWing(p)||defendersAhead(p)===0||frontDef(p)>1.2)&&rnd()<0.65) return 'fall'; // faldskud: kun tæt på 6 m for streg, fløj og gennembrud
   if(l.d<sixLine(l.lx)+1.7) return 'jump';                                    // ellers hopper man ind over stregen
-  if(p.role.endsWith('B')&&fd<2.6&&fd>1.0&&rnd()<0.1) return 'under';          // underhåndsskud forbi forsvarerens hofte
+  if(p.role.endsWith('B')&&fd<2.6&&fd>1.0&&rnd()<0.16) return 'under';          // underhåndsskud forbi forsvarerens hofte
   if(fd<1.9) return 'jump';
   if(sp>3.6&&(fd<3||l.d>9.5)) return 'jump';
   return 'stand';
 }
 function startShot(p,ai,forceType){
   if(p.shot||p.z>0.02||ball.holder!==p||p.throwIn||(p.feint&&p.feint.type==='side'&&p.feint.t<0.3)) return;
-  if(p.feint) p.feint=null;
+  if(p.feint) p.feint=null; p.pw=null;
   const type=p.freeKick?'stand':(forceType||chooseShot(p));   // frikast: stående skud
   const tg=type==='wing'?W(p.team,10,1.4):W(p.team,10,0.6); let dx=tg.x-p.x, dy=tg.y-p.y; const n=Math.hypot(dx,dy)||1;
   p.shot={type,t:0,released:false,ai:!!ai,dx:dx/n,dy:dy/n,manual:forceType==='wing'&&!ai};
@@ -830,7 +852,7 @@ function launchShot(p){
   if(angled) err+=(10-rv(p,'vinkel'))*0.04;                      // fløjskud og spidse vinkler: fløjene er bedst
   if(ctx==='hip') err*=1.05; else if(ctx==='over') err*=1.04;
   const tx=10+ax*1.32+gauss()*err, tz=Math.max(0.15,zl+gauss()*err*0.7);
-  const rx=p.x+p.face*0.15, ry=p.y, rz=p.z+(p.shot.type==='fall'?1.45:p.shot.type==='under'?0.8:ctx==='hip'?1.25:ctx==='over'?2.3:2.05)+(hgt(p)-190)/100; // høje skytter slipper bolden højere
+  const rh=relHand(p), rx=rh.x, ry=rh.y, rz=p.V&&p.V.J?clamp(rh.z,0.35,3.1):p.z+(p.shot.type==='fall'?1.45:p.shot.type==='under'?0.8:ctx==='hip'?1.25:ctx==='over'?2.3:2.05)+(hgt(p)-190)/100; // høje skytter slipper bolden højere
   const speed=lob?9.5+rnd()*1.5:(ctx==='bounce'?1.05:1)*(p.shot.sig==='kraft'?1.1:1)*sp.spd*(0.84+rv(p,'skud')*0.035)*(0.93+rnd()*0.12)*(sd>12?Math.max(0.78,1-(sd-12)*0.02):1);
   const dd=Math.hypot(tx-rx,gy-ry), tt=dd/speed;
   b.mode='shot'; b.holder=null; b.x=rx; b.y=ry; b.z=rz;
@@ -873,7 +895,7 @@ function keeperPlan(k,shooter){
     if(sd>11.5){ // langskud: tid nok til at træde ud i siden og tage bolden
       const need=react+Math.abs(cx-k.x)/6.5;
       const s2=onTarget&&need<tk+0.06&&rnd()<0.92*Math.min(1,sm);
-      k.plan={sd,t:0,react,tk,cx,cz,save:s2,dir:Math.sign(cx-k.x)||1,diff,x0:k.x,done:false,star:false,walk:true};
+      k.plan={sd,t:0,react,tk,cx,cz,save:s2,dir:Math.sign(cx-k.x)||1,diff,x0:k.x,done:false,star:false,walk:diff<0.40,dive:diff>=0.40};
       return;
     }
     const far=Math.max(0,sd-10);                              // meter ud over 10 m
@@ -882,7 +904,7 @@ function keeperPlan(k,shooter){
     save=onTarget&&diff<r2&&rnd()<pS*sm*(shooter&&shooter.shot&&shooter.shot.legs?0.6:1); // mellem benene er svær at læse
   }
   // dyk kun af og til: oftest når målmanden står i den ene side, og bolden kommer i den anden
-  const dive=!star&&(diff>0.85?rnd()<0.7:diff>0.6?rnd()<0.25:rnd()<0.03);   // skud i hjørnet: oftere et rigtigt dyk
+  const far9=(shooter&&shooter.shot&&shooter.shot.dist||9)>8.5, dive=!star&&(diff>0.8?rnd()<0.9:diff>0.5?rnd()<(far9?0.7:0.4):diff>0.35&&far9?rnd()<0.3:rnd()<0.03);   // skud i hjørnet: oftere et rigtigt dyk
   k.plan={sd:shooter&&shooter.shot&&shooter.shot.dist||9,t:0,react:star?react*0.6:react,tk,cx,cz,save,dir:Math.sign(cx-k.x)||1,diff,x0:k.x,done:false,star,dive};
 }
 const FREE_RATE=0.25, FUMBLE_RATE=0.5;
@@ -895,13 +917,13 @@ function saveBall(k,catchIt){
   snd('wood',0.55,0.42); if(k.team===0) snd('crowd',0.3,1.05,1.6);     // bolden mod målmanden – og publikum, når din målmand redder
   const b=ball; msg('REDNING!',false,'#9fe3b0'); k.catchT=catchIt?time:-9;
   if(catchIt){ give(k); k.aiT=1.0; if(k.team===1) autoHome=true; return; } // modstanderens målmand griber: din spiller løber hjem
-  b.mode='loose'; b.lastTeam=k.team; trans=null; b.age=0; b.noPick=null; b.earlyChk=k.team;   // fløjene tyvstarter først, når det er sikkert, at returbolden er deres
+  b.mode='loose'; b.lastTeam=k.team; trans=null; b.age=0; b.noPick=k; b.damp=null; b.earlyChk=k.team;   // fløjene tyvstarter først, når det er sikkert, at returbolden er deres
   const pl=k.plan||{diff:0.5,cz:1,cx:b.x}, toGoal=Math.sign(b.vy)||1;            // retning mod mållinjen
   const angle=Math.min(1,Math.abs(b.vx)/(Math.abs(b.vy)||1));                      // skrå skud (fx fra fløjen)
   const stretch=Math.min(1,pl.diff/1.1);                                           // hvor langt målmanden måtte strække sig
   const pWide=pl.star?0.3:clamp(0.25+0.35*stretch+0.3*angle+(pl.cz>1.5?0.1:0),0.15,0.85);
-  if(!pl.star&&pl.cz<1.5&&rnd()<0.22){ // dæmpet: bolden falder næsten død ned foran målmanden, som samler den op
-    b.vx=b.vx*0.05+(rnd()-0.5)*0.6; b.vy=-toGoal*(0.3+rnd()*0.5); b.vz=0.4+rnd()*0.6; b.y=k.y-toGoal*0.25; b.x=clamp(pl.cx,8.8,11.2);
+  if(rnd()<(pl.cz>1.5?0.42:0.66)-0.12*stretch){ // dæmpet: bolden falder næsten død ned foran målmanden, som samler den op
+    b.vx=(rnd()-0.5)*1.0-Math.sign(b.x-10)*0.25; b.vy=-toGoal*(1.1+rnd()*1.0); b.vz=0.5+rnd()*0.9; b.y=k.y-toGoal*0.2; b.x=clamp(b.x,8.7,11.3); b.damp=k;
     trans=newTrans(k.team,true);                                                // bolden falder død for målmanden: nu må fløjene tyvstarte
     return;
   }
@@ -1051,41 +1073,44 @@ function resolveTackle(p,c){
 
 /* ================= AFLEVERING ================= */
 function longThrow(k,q){ k.hardThrow=true; doPass(k,q); k.hardThrow=false; msg('Langt udkast'); }
-function doPass(p,q){
+/* aflevering: armen føres tilbage og frem (0,17 s), før bolden slipper hånden */
+function doPass(p,q){ if(!p.kick&&!p.hardThrow&&!p.shot&&!(p.z>0.02)&&phase==='play'&&ball.holder===p){ if(!p.pw) p.pw={q,t:PW}; return; } passNow(p,q); }
+function passNow(p,q){ if(p.pw) p.pw.t=0; const rh=relHand(p); p.pw=null; /* hånden aflæses, mens armen er helt fremme */
   const pvLow=q.role==='PV'&&posAtt(p.team)&&p.role!=='GK'&&!p.kick;          // lav stødaflevering til stregen
-  const b=ball, rz=1.45, d0=dist(p,q), tz=pvLow?0.55:1.35;
+  const b=ball; let rz=1.45; const d0=dist(p,q), tz=pvLow?0.55:1.35;
   const lob=!p.hardThrow&&d0>16&&(p.role==='GK'?laneBlocked(p,q)&&rnd()<0.6:rnd()<0.18);
   const over=!lob&&!pvLow&&!p.kick&&p.role!=='GK'&&d0>3.5&&d0<13&&laneBlocked(p,q)&&rnd()<0.6;   // lukket bane: højt over forsvarerens arme // lang aflevering går af og til højt (målmanden kaster fladt, når banen er fri)
   let tx=q.x, ty=q.y, tt=0.3; const press=p.role!=='GK'&&!p.kick&&!p.throwIn&&(frontDef(p)<1.0||!!p.contact);
   for(let i=0;i<3;i++){ // løs for hvor modtageren er, når bolden når frem
     const d=Math.hypot(tx-p.x,ty-p.y);
-    const sp=clamp(16+d*0.52,16,d>18?25:23)*(lob?0.62:1)*(0.9+rv(p,'aflevering')*0.02)*(posAtt(p.team)&&d<9?1.15:1)*(p.hardThrow?1.2:1); // langt udkast er hårdt // korte afleveringer i positionsspil er hurtigere
+    const sp=clamp(16+d*0.52,16,d>18?25:23)*(lob?0.62:1)*(0.9+rv(p,'aflevering')*0.02)*(posAtt(p.team)&&d<9?1.04:0.95)*(p.hardThrow?1.2:1); // langt udkast er hårdt // korte afleveringer i positionsspil er hurtigere
     tt=Math.max(0.1,d/sp);
     tx=clamp(q.x+q.vx*tt,0.8,19.2); ty=clamp(q.y+q.vy*tt,0.8,39.2);
   }
   let tz2=tz; if(over){ tz2=1.95; tt*=1.12; }
   if(press&&rnd()<0.09*(1.3-rv(p,'aflevering')*0.05)){ const a=rnd()<0.5?Math.atan2(-q.vy,-q.vx):rnd()*6.28, o=0.9+rnd()*0.5; tx=clamp(tx+Math.cos(a)*o,0.8,19.2); ty=clamp(ty+Math.sin(a)*o,0.8,39.2); tz2=rnd()<0.5?0.35:tz2; } // under pres: afleveringen bliver upræcis – bag ham eller ved fødderne
-  b.mode='pass'; b.holder=null; b.x=p.x; b.y=p.y; b.z=rz; b.tx=tx; b.ty=ty; b.lob=lob;
-  b.vx=(tx-p.x)/tt; b.vy=(ty-p.y)/tt; b.vz=(tz2-rz+0.5*G*tt*tt)/tt; b.bounce=null;
+  b.mode='pass'; b.holder=null; b.x=rh.x; b.y=rh.y; b.z=rz=clamp(rh.z,0.4,2.3); b.tx=tx; b.ty=ty; b.lob=lob;
+  b.vx=(tx-rh.x)/tt; b.vy=(ty-rh.y)/tt; b.vz=(tz2-rz+0.5*G*tt*tt)/tt; b.bounce=null;
   if(pvLow&&d0>2.5){ const t1=tt*0.58; b.vz=(0.1-rz+0.5*G*t1*t1)/t1; b.bounce={done:false}; }  // stødaflevering i gulvet til stregspilleren
   b.ctx=null; b.passTo=q; b.passer=p; b.lastTeam=p.team; b.age=0; b.checked=new Set(); b.safe=!!p.kick&&rnd()<0.95; // opgiverkast: ca. 95 % sikker
   p.thr=0.22; p.passT=time; if(Math.abs(tx-p.x)>0.2) p.face=Math.sign(tx-p.x);
   if(p.throwIn){ p.throwIn=false; } p.gt=false; if(p.kick){ p.kick=false; kickoffTeam=null; } for(const o of players) o.offer=null;
 }
 // ved opgiverkast spiller stregspilleren kun til en af de tre nærmeste medspillere
-function kickOptions(p){ return players.filter(q=>q.team===p.team&&q!==p&&q.role!=='GK').sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3); }
+function kickOptions(p){ return players.filter(q=>q.team===p.team&&q!==p&&q.role!=='GK'&&q.role!=='PV'&&!isWing(q)).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3); }
 // fri til langt udkast: god afstand til nærmeste modstander og fri bane fra målmanden
 function wingOpen(k,q){ return openness(q)>3.5&&!laneBlocked(k,q)&&dist(k,q)>12; }
 function bestTarget(p){
   let best=null,bs=-1e9; const opts=p.kick?kickOptions(p):null;
   if(opts) return opts[Math.floor(rnd()*opts.length)];
-  for(const q of players){ if(q.team!==p.team||q===p||q.role==='GK') continue;
+  for(const q of players){ if(q.team!==p.team||q===p||q.role==='GK'||q.inAreaOk&&inArea(q.x,q.y)) continue;
     const d=dist(p,q); let s=openness(q)*(1+0.25*dk(p.team))+rnd()*1.5*(1-0.25*dk(p.team))-(q===p.lastFrom?2:0)-Math.abs(d-7)*0.12-(laneBlocked(p,q)?4:0);
     if(d>18&&!(p.role==='GK'&&trans)) s-=3;
     if(p.role==='GK'&&(d>16||isWing(q))) s-=8;                                    // målmanden kaster oftest kort
     if(trans&&trans.team===p.team&&(q.role==='LW'||q.role==='RW')&&defendersAhead(q)===0) s+=p.role==='GK'?0:6;
     else if(isWing(q)&&p.role!=='GK'&&L(p.team,p.x,p.y).d>11) s-=6;             // opspil: bagspillerne driver bolden op, fløjene står i hjørnet
-    if(q.role==='PV'&&!laneBlocked(p,q)&&openness(q)>1.0&&d<9) s+=1.3+rv(p,'aflevering')*0.15+(sty(p.team)==='fysisk'?1.2:0); // indspil til stregen (fysiske hold mere)
+    if(q.role==='PV'&&L(p.team,p.x,p.y).d>11.2){ if(!(trans&&trans.team===p.team&&!trans.early&&defendersAhead(q)===0&&openness(q)>2.5&&!laneBlocked(p,q))) s-=14; } /* på vej op ad banen: kun bagspillerne, stregen kun helt fri i kontra */
+    else if(q.role==='PV'&&!laneBlocked(p,q)&&openness(q)>1.0&&d<9) s+=1.3+rv(p,'aflevering')*0.15+(sty(p.team)==='fysisk'?1.2:0); // indspil til stregen (fysiske hold mere)
     if(secondWave(p.team)&&q.role.endsWith('B')&&openness(q)>2.4&&L(q.team,q.x,q.y).d<L(p.team,p.x,p.y).d) s+=2.2; // anden bølge: spil den frie bagspiller i fart
     if(!opts&&p.role!=='GK'&&posAtt(p.team)){ const i=LINE.indexOf(p.role), j=LINE.indexOf(q.role); // positionsangreb: bolden kører videre til næste mand
       if(i>=0&&j>=0){ const st=j-i; if(st===wave[p.team]) s+=2.0; else if(Math.abs(st)===1) s+=0.8; else s-=2.6*(Math.abs(st)-1);                  // lange tværafleveringer er sjældne
@@ -1096,15 +1121,15 @@ function bestTarget(p){
 function humanPassTarget(p){
   const jx=joy.x*FS(), jy=joy.y*FS(), jm=Math.hypot(jx,jy); let best=null,bs=-1e9; const opts=p.kick?kickOptions(p):null;
   for(const q of players){ if(q.team!==p.team||q===p||q.role==='GK'||(opts&&!opts.includes(q))) continue;
-    const dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy)||1; let s;
+    const dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy)||1; let s; const pvUp=q.role==='PV'&&L(p.team,p.x,p.y).d>11.2&&!(defendersAhead(q)===0&&openness(q)>2.5)?(jm>0.3?4:9):0;
     if(jm>0.3){ s=((dx*jx+dy*jy)/(d*jm))*10-d*0.12; } else s=openness(q)-Math.abs(d-7)*0.2-(laneBlocked(p,q)?3:0);
-    if(s>bs){bs=s;best=q;} }
+    s-=pvUp; if(s>bs){bs=s;best=q;} }
   return best;
 }
 
 /* ================= AI ================= */
 function aiCarrier(p,dt){
-  if(phase!=='play'||p.shot) return;
+  if(phase!=='play'||p.shot||p.pw) return;
   if(ctrl&&ctrl.hold&&ctrl.hold.c===p) return; // holdt fast: kan ikke spille bolden af
   const l=L(p.team,p.x,p.y);
   if(p.freeKick){ // frikast: skytten må ikke løbe med bolden – han spiller til en medspiller, og kun når tiden er ved at løbe ud, skyder han direkte
@@ -1115,8 +1140,8 @@ function aiCarrier(p,dt){
     if(p.sevenFake&&p.aiT<0.45&&!p.feint){ p.sevenFake=false; p.feint={type:'shot',t:0,dir:0,done:true,tired:1}; gkOf(1-p.team).faked=rnd()<0.45?time:0; } // skudfinte: målmanden kan bide på
     if(p.aiT<=0&&!p.feint) startShot(p,true,'stand'); return; }
   if(p.feint) return;
-  if(p.role!=='GK'&&!p.throwIn&&defendersAhead(p)===0&&l.d<(isWing(p)?6.9:8.8)){ startShot(p,true); return; } // fri: fløjene løber helt ind, før de hopper
-  if(freeRun(p)&&l.d>=(isWing(p)?6.9:8.8)&&!p.feint){ // fri bane: løb mod mål, spil kun bolden frem til en medspiller, der er længere fremme og fri
+  if(p.role!=='GK'&&!p.throwIn&&defendersAhead(p)===0&&(isWing(p)?r6(l)<1.0:l.d<8.8)){ startShot(p,true); return; } // fri: fløjene løber helt ind, før de hopper
+  if(freeRun(p)&&(isWing(p)?r6(l)>=1.0:l.d>=8.8)&&!p.feint){ // fri bane: løb mod mål, spil kun bolden frem til en medspiller, der er længere fremme og fri
     p.holdT=(p.holdT||0)+dt; const fwd=players.find(q=>q.team===p.team&&q!==p&&q.role!=='GK'&&defendersAhead(q)===0&&L(q.team,q.x,q.y).d<l.d-3.5&&!laneBlocked(p,q));
     if(fwd&&p.holdT>0.2&&rnd()<dt*2.5) doPass(p,fwd); return; }
   p.holdT=(p.holdT||0)+dt;
@@ -1258,7 +1283,7 @@ function targetFor(p,att){
 function steer(p,dvx,dvy,dt,acc){ const ax=dvx-p.vx, ay=dvy-p.vy, m=Math.hypot(ax,ay); const s=Math.min(1,acc*dt/(m||1)); p.vx+=ax*s; p.vy+=ay*s; }
 function updShot(p,dt){
   const s=p.shot, sp=SHOT[s.type]; s.t+=dt;
-  if(sp.air>0&&s.t<sp.air){ const u=s.t/sp.air; p.z=4*sp.h*u*(1-u); p.vx=s.dx*sp.fwd; p.vy=s.dy*sp.fwd; }
+  if(sp.air>0&&s.t<sp.air){ const u=s.t/sp.air; p.z=4*sp.h*u*(1-u); const fw=p.role==='PV'&&s.type==='jump'?0.35:sp.fwd; p.vx=s.dx*fw; p.vy=s.dy*fw; }
   else if(sp.air===0&&s.t<sp.rel){ p.vx=s.dx*sp.fwd; p.vy=s.dy*sp.fwd; }
   else { p.z=0; const dmp=s.type==='fall'?0.3:0.04; p.vx*=Math.pow(dmp,dt); p.vy*=Math.pow(dmp,dt); } // faldskud: glider frem på maven
   // manuelt fløjhop: spilleren skal selv skyde eller aflevere i luften
@@ -1267,6 +1292,7 @@ function updShot(p,dt){
   if(s.t>=sp.dur){ p.shot=null; p.z=0; if(s.type==='fall'){ p.down=0.55; p.belly=true; } }
 }
 function updPlayer(p,dt,att){
+  if(p.pw){ if(ball.holder!==p||phase!=='play'||p.shot||p.down>0) p.pw=null; else if((p.pw.t-=dt)<=0) passNow(p,p.pw.q); }
   if(p.thr>0) p.thr-=dt; if(p.feintCD>0) p.feintCD-=dt; if(p.feintN>0&&!p.feint) p.feintN=Math.max(0,p.feintN-dt*0.25); if(p.block>0) p.block-=dt;
   if(p.shot){ updShot(p,dt); }
   else if(p.feint){ updFeint(p,dt); }
@@ -1332,6 +1358,7 @@ function updPlayer(p,dt,att){
         if(lo.d>lp.d+0.25&&dist(o,p)<1.3){ p.burst=0.6; p.contact=null; } }              // gennembrud: forsvareren er passeret – et øjeblik med fri bane
       else p.contact=null; }
   }
+  if(p.role==='GK'&&p.V&&p.V.plC&&!p.V.plC.walk&&p.V.plC.t>p.V.plC.tk&&p.V.plC.t<p.V.plC.tk+(p.V.plC.dive?0.80:0.30)){ p.vx=0; p.vy=0; } /* ligger ned: glider ikke */
   p.x+=p.vx*dt; p.y+=p.vy*dt;
   if(!p.shot&&(p.z>0||p.vz>0)){ p.z+=p.vz*dt; p.vz-=G*dt; if(p.z<=0){p.z=0;p.vz=0;} }
   const sp=Math.hypot(p.vx,p.vy);
@@ -1343,9 +1370,11 @@ function updPlayer(p,dt,att){
   else if(sp<0.5&&!p.shot&&p.role!=='GK'){ const fx=ball.x-p.x; if(Math.abs(fx)>0.6) p.face=Math.sign(fx); }
 }
 function clampArea(p){
-  if(p.role==='GK'||p.inAreaOk||p.z>0.05) return;
+  if(p.role==='GK'||p.z>0.05) return;
+  if(p.inAreaOk){ if(!p.shot&&p.down<=0&&phase==='play') for(const t of [0,1]){ const l=L(t,p.x,p.y); if(l.d>0&&l.d<9){ const cx=clamp(l.lx,8.5,11.5), ex=l.lx-cx, r=Math.hypot(ex,l.d)||1; if(r<6.6){ const w=W(t,l.lx+ex/r*0.034,l.d+l.d/r*0.034); p.x=w.x; p.y=w.y; } } } return; } /* løber hurtigt ud af feltet igen */
   for(const t of [0,1]){
     const l=L(t,p.x,p.y), s=sixLine(l.lx);
+    if(l.d>-0.3){ const cx=l.lx<8.5?8.5:l.lx>11.5?11.5:l.lx, ex=l.lx-cx, r=Math.hypot(ex,Math.max(0,l.d)); if(r>6.01&&r<6.60){ const k=Math.min(0.05,(6.60-r)*0.25)/r, w=W(t,l.lx+ex*k,l.d+Math.max(0,l.d)*k); p.x=w.x; p.y=w.y; } } /* foden holdes uden for stregen */
     if(l.d<s&&l.d>-0.5){
       let nlx=l.lx, nd;
       if(l.lx>=8.5&&l.lx<=11.5) nd=6.02;
@@ -1420,7 +1449,7 @@ function updBall(dt){
   if(b.mode==='shot'){
     const k=gkOf(1-b.lastTeam);
     if(k.plan&&!k.plan.done&&(py-k.y)*(b.y-k.y)<=0){ k.plan.done=true;
-      if(k.plan.save){ k.plan.hit={x:b.x,y:b.y,z:b.z,t:time}; const pz=k.plan.cz, c=rnd()<(k.plan.walk?0.9:k.plan.star?0.4:pz<0.4?0.3:pz<1.5?0.8:0.55); saveBall(k,c); return; } } // i kroppen og højt holder han som regel bolden; lave bolde i siden giver oftere retur
+      if(k.plan.save){ b.y=k.y; k.plan.hit={x:b.x,y:b.y,z:b.z,t:time}; const pz=k.plan.cz, c=rnd()<(k.plan.walk?0.55:k.plan.star?0.02:(k.plan.diff<0.3&&pz>0.6&&pz<1.5)?0.35:0.05); saveBall(k,c); return; } } // i kroppen og højt holder han som regel bolden; lave bolde i siden giver oftere retur
     for(const q of players){ if(q.team===b.lastTeam||q.role==='GK'||b.checked.has(q)) continue;
       if(Math.abs(b.y-q.y)<0.4&&Math.abs(b.x-q.x)<(q.block>0?0.7:0.35)){ b.checked.add(q);
         const hq=hgt(q), top=q.z+(q.block>0?2.5:1.9)+(hq-190)/100;           // høje forsvarere dækker mere
@@ -1444,7 +1473,7 @@ function updBall(dt){
   }
   if(b.mode==='loose'&&b.z<1.5){
     let best=null,bd=0.6;
-    for(const q of players){ if(q.shot||q.down>0) continue; if(q.role!=='GK'&&inArea(q.x,q.y)) continue; if(q===b.noPick&&b.age<0.45) continue; const d=Math.hypot(q.x-b.x,q.y-b.y); if(d<bd){bd=d;best=q;} }
+    for(const q of players){ if(q.shot||q.down>0) continue; if(q.role!=='GK'&&(inArea(q.x,q.y)||inArea(b.x,b.y))) continue; if(q===b.noPick&&(b.age<0.45||(b.damp===q&&b.age<1.5&&(b.age<0.75||b.z>0.22)))) continue; /* bolden når at falde på gulvet */ const d=Math.hypot(q.x-b.x,q.y-b.y); if(d<bd){bd=d;best=q;} }
     if(best){ give(best); return; }
   }
   if(b.x<-0.15||b.x>20.15){ restart('throwin',1-b.lastTeam,b.x,b.y,'Indkast'); }
@@ -1620,7 +1649,7 @@ function step(dt){
   const wh=ball.holder;
   if(phase==='play'&&wh&&(wh.role==='LW'||wh.role==='RW')&&!wh.shot&&wh.z<=0&&wh.down<=0&&!(ctrl&&ctrl.hold&&ctrl.hold.c===wh)){
     const l=L(wh.team,wh.x,wh.y);
-    if((l.lx<5.2||l.lx>14.8)&&l.d<sixLine(l.lx)+0.3){
+    if((l.lx<5.6||l.lx>14.4)&&r6(l)<0.52+0.05*Math.hypot(wh.vx,wh.vy)&&r6(l)>0.05){
       const g=W(wh.team,10,1.4), gx=g.x-wh.x, gy=g.y-wh.y, gn=Math.hypot(gx,gy)||1;
       if((wh.vx*gx+wh.vy*gy)/gn>1.2) startShot(wh,wh!==ctrl||AUTO,'wing');
     }
@@ -1650,7 +1679,7 @@ function step(dt){
 }
 
 /* ================= TEGNING ================= */
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+let cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let DPR=1,VW=0,VH=0,SC=16;
 function resize(){ DPR=Math.min(2,window.devicePixelRatio||1); VW=innerWidth; VH=innerHeight; cv.width=Math.round(VW*DPR); cv.height=Math.round(VH*DPR); SC=Math.min(VW/20.6,VH/26); }
 function buildCrowd(){
@@ -1669,7 +1698,400 @@ function nineLine(gy){
   if(gy===0){ ctx.arc(8.5,0,9,Math.PI,Math.PI/2,true); ctx.lineTo(11.5,9); ctx.arc(11.5,0,9,Math.PI/2,0,true); }
   else { ctx.arc(8.5,40,9,Math.PI,Math.PI*1.5,false); ctx.lineTo(11.5,31); ctx.arc(11.5,40,9,Math.PI*1.5,Math.PI*2,false); }
 }
-function drawFloor(){
+/* ===== NY GRAFIK (skitse) ===== */
+let NEW=true, MODE='body'; const ctx0=ctx;
+const mk=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d')]};
+const [shC,shX]=mk(),[rfC,rfX]=mk(); let flC=null,flK='';
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16),q=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return `rgb(${q(n>>16)},${q(n>>8&255)},${q(n&255)})`};
+const rr=(s)=>{let x=s*7919%2147483647;return()=>(x=x*16807%2147483647)/2147483647};
+function newFloor(){
+  const S=SC*DPR, X0=-1.6,Y0=-12,W0=23.2,H0=64, key=S+floorKey+TEAMS[0].shirt+TEAMS[1].shirt;
+  if(flK!==key){ flK=key; const [c,g]=mk(); c.width=Math.ceil(W0*S); c.height=Math.ceil(H0*S); g.setTransform(S,0,0,S,-X0*S,-Y0*S); const old=ctx; ctx=g; paintFloor(); ctx=old; flC=c; }
+  drawCrowd(); const a=Math.max(0,Math.floor((vis[0]-Y0)*S)), e=Math.min(flC.height,Math.ceil((vis[1]-Y0)*S)); if(e>a) ctx.drawImage(flC,0,a,flC.width,e-a,X0,Y0+a/S,flC.width/S,(e-a)/S);
+}
+function paintFloor(){
+  const F=FLOORS[floorKey], R=rr(77), g=ctx;
+  
+  g.fillStyle=shade(F.field,-0.36); g.fillRect(-2,-2.9,25,45.8);
+  g.fillStyle=F.field; g.fillRect(0,0,20,40);
+  // brædder/vinylbaner under farven
+  for(let x=0;x<20;x+=0.5){ let y=-R()*3; while(y<40){ const l=2.4+R()*1.6; g.fillStyle=R()<.5?`rgba(255,255,255,${R()*.02})`:`rgba(0,10,40,${R()*.032})`; const a=Math.max(0,y); g.fillRect(x,a,.5,Math.min(40,y+l)-a); y+=l; } }
+  g.strokeStyle='rgba(0,15,50,.10)'; g.lineWidth=.02; g.beginPath(); for(let x=.5;x<20;x+=.5){ g.moveTo(x,0); g.lineTo(x,40);} g.stroke();
+  // målfelter med dybde
+  for(const gy of [0,40]){ const q=g.createRadialGradient(10,gy,1,10,gy,7.6); q.addColorStop(0,shade(F.area,.03)); q.addColorStop(1,shade(F.area,-.07)); g.fillStyle=q; areaPath(gy); g.fill();
+    g.save(); areaPath(gy); g.clip(); g.strokeStyle='rgba(60,10,0,.10)'; g.lineWidth=.02; g.beginPath(); for(let x=2.5;x<18;x+=.5){ g.moveTo(x,gy-7); g.lineTo(x,gy+7);} g.stroke(); g.restore(); }
+  g.save(); g.globalAlpha=.30; g.strokeStyle=F.line; g.lineWidth=.08; g.beginPath(); g.arc(10,20,1.6,0,7); g.stroke(); g.restore();
+  // streger
+  g.strokeStyle=F.line; g.lineWidth=.08; g.strokeRect(0,0,20,40); g.beginPath(); g.moveTo(0,20); g.lineTo(20,20); g.stroke(); areaPath(0); g.stroke(); areaPath(40); g.stroke();
+  g.save(); g.beginPath(); g.rect(0,0,20,40); g.clip(); g.setLineDash([.3,.25]); nineLine(0); g.stroke(); nineLine(40); g.stroke(); g.restore(); g.setLineDash([]);
+  g.beginPath(); for(const [a,b,c,d] of [[9.5,7,10.5,7],[9.5,33,10.5,33],[9.925,4,10.075,4],[9.925,36,10.075,36],[-.15,15.5,.15,15.5],[-.15,24.5,.15,24.5],[19.85,15.5,20.15,15.5],[19.85,24.5,20.15,24.5]]){ g.moveTo(a,b); g.lineTo(c,d);} g.stroke();
+  g.strokeStyle='rgba(255,255,255,.5)'; g.lineWidth=.05; g.setLineDash([.2,.15]); for(const t of [0,1]) g.strokeRect(19,benchY(t),1,4.2); g.setLineDash([]);
+  // skosværte
+  for(let i=0;i<150;i++){ const e=R()<.8, x=3+R()*14, y=e?(R()<.5?5+R()*7:28+R()*7):R()*40, a=R()*6.3, l=.12+R()*.4; g.strokeStyle=`rgba(5,10,30,${.05+R()*.10})`; g.lineWidth=.03+R()*.03; g.lineCap='round'; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a)*l*.6,y+Math.sin(a)*l*.3,x+Math.cos(a)*l,y+Math.sin(a)*l); g.stroke(); }
+  let v=g.createLinearGradient(-1,0,21,0); v.addColorStop(0,'rgba(0,8,30,.34)'); v.addColorStop(.2,'rgba(0,8,30,0)'); v.addColorStop(.8,'rgba(0,8,30,0)'); v.addColorStop(1,'rgba(0,8,30,.34)'); g.fillStyle=v; g.fillRect(-2,-2.9,25,45.8);
+  // LED-bander med højde og genskin
+  const SP=['KASTEKRAFT','STREGEN','BLOKHUSET','HALVLEG','NORDVIND','SKUDSIKKER'];
+  const led=(y,h)=>{ let i=0; for(let x=-1.9;x<22;x+=4){ const c=i%2?F.board[1]:F.board[0], tx=i%2?F.board[0]:F.board[1]; const q=g.createLinearGradient(0,y-h,0,y); q.addColorStop(0,shade(c.length>6?c:'#ffffff',.10)); q.addColorStop(1,shade(c,-.16)); g.fillStyle=q; g.fillRect(x,y-h,4,h);
+      g.fillStyle=tx; g.font='700 .56px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(SP[i%6],x+2,y-h/2+.03);
+      i++; }
+    g.fillStyle='rgba(255,255,255,.5)'; g.fillRect(-2,y-h,25,.045); g.fillStyle='rgba(0,0,0,.5)'; g.fillRect(-2,y-.03,25,.07); };
+  led(-2.75,.78); led(43.5,.7);
+}
+function newGoal(gi){
+  const gy=gi===0?0:40, dir=gi===0?-1:1, g=goals[flip?1-gi:gi], c=ctx, by=gy+dir*1.05, bh=1.55;
+  const sh=g.shake>0?Math.sin(time*70)*g.shake*.06:0;
+  c.fillStyle='rgba(0,5,20,.28)'; c.beginPath(); c.moveTo(8.5,gy); c.lineTo(11.5,gy); c.lineTo(12.0,by+.12); c.lineTo(8.8,by+.12); c.fill();
+  const bul=(x,z)=>{ if(!g.bulge) return 0; const bx=flip?20-g.bulge.x:g.bulge.x, a=g.bulge.t/.6; return Math.exp(-((x-bx)**2+(z-g.bulge.z*.75)**2)*2.2)*.42*a; };
+  const pt=(x,z)=>{ const [a,b]=P(x,by+dir*bul(x,z),z); return [a,b]; };
+  const net=()=>{ c.lineCap='round';
+    c.fillStyle=dir<0?'rgba(6,12,30,.42)':'rgba(6,12,30,.20)'; const poly=p=>{ c.beginPath(); p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q)); c.closePath(); c.fill(); };
+    poly([P(8.5,by,0),P(11.5,by,0),P(11.5,by,bh),P(11.5,gy,2),P(8.5,gy,2),P(8.5,by,bh)]);
+    c.strokeStyle='rgba(240,246,255,.62)'; c.lineWidth=.022; c.beginPath();
+    for(let i=0;i<=20;i++){ const x=8.5+i*.15; for(let j=0;j<=10;j++){ const q=pt(x,bh*j/10); j?c.lineTo(...q):c.moveTo(...q);} c.lineTo(...P(x,gy,2)); }
+    for(let j=0;j<=10;j++) for(let i=0;i<=20;i++){ const q=pt(8.5+i*.15,bh*j/10); i?c.lineTo(...q):c.moveTo(...q); }
+    for(let k=1;k<4;k++){ const y=by+(gy-by)*k/4, z=bh+(2-bh)*k/4; c.moveTo(...P(8.5,y,z)); c.lineTo(...P(11.5,y,z)); }
+    c.stroke();
+    c.strokeStyle='rgba(170,182,205,.8)'; c.lineWidth=.05; c.beginPath(); for(const x of [8.5,11.5]){ c.moveTo(...P(x,gy,0)); c.lineTo(...P(x,by,0)); c.lineTo(...P(x,by,bh)); c.lineTo(...P(x,gy,2)); } c.moveTo(...P(8.5,by,0)); c.lineTo(...P(11.5,by,0)); c.stroke(); };
+  const frame=()=>{ const A=P(8.46+sh,gy,0), T1=P(8.46+sh,gy,2.04), T2=P(11.54+sh,gy,2.04), B2=P(11.54+sh,gy,0), h=A[1]-T1[1], w=T2[0]-T1[0]; c.save(); c.lineCap='butt'; c.lineJoin='miter';
+    const line=(pts,lw,col)=>{ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q)); c.stroke(); }, all=[A,T1,T2,B2];
+    line([[A[0],A[1]+.03],T1,T2,[B2[0],B2[1]+.03]],.205,'#0e1424'); line(all,.145,'#f7f8fa');
+    const RED='#d32a28', q=.28; line([[A[0],T1[1]+q],T1,[T1[0]+q,T1[1]]],.145,RED); line([[T2[0]-q,T2[1]],T2,[T2[0],T2[1]+q]],.145,RED);      // hjørnerne: én farve i begge retninger, som på et rigtigt mål
+    for(let y=T1[1]+q+.2;y<A[1]-.01;y+=.4){ const e=Math.min(A[1],y+.2); line([[A[0],y],[A[0],e]],.145,RED); line([[B2[0],y],[B2[0],e]],.145,RED); }
+    const n=6, st=(w-2*q)/(2*n+1); for(let i=0;i<n;i++){ const x=T1[0]+q+st*(2*i+1); line([[x,T1[1]],[x+st,T1[1]]],.145,RED); }
+    line([[A[0]-.045,A[1]],[A[0]-.045,T1[1]-.045],[T2[0]+.045,T1[1]-.045]],.03,'rgba(255,255,255,.55)'); line([[A[0]+.05,A[1]],[A[0]+.05,T1[1]+.05],[T2[0]-.05,T1[1]+.05]],.035,'rgba(20,4,30,.25)'); line([[B2[0]+.05,B2[1]],[B2[0]+.05,T1[1]]],.035,'rgba(20,4,30,.28)'); c.restore(); };
+  if(dir<0){ net(); frame(); } else { frame(); net(); }
+}
+function newBall(x,y,r){ const c=ctx; c.fillStyle='#0c1220'; c.beginPath(); c.arc(x,y,r+.035,0,7); c.fill(); c.save(); c.beginPath(); c.arc(x,y,r,0,7); c.clip(); c.fillStyle='#fbf8ee'; c.fillRect(x-r,y-r,2*r,2*r);
+  c.translate(x,y); c.rotate(ballSpin); c.fillStyle='#1f5fc4'; c.beginPath(); c.moveTo(-r,-r*.2); c.quadraticCurveTo(-.1*r,-.3*r,.1*r,-r); c.lineTo(-r,-r); c.fill(); c.fillStyle='#e2322e'; c.beginPath(); c.moveTo(r,r*.1); c.quadraticCurveTo(.1*r,.2*r,-.1*r,r); c.lineTo(r,r); c.fill(); c.rotate(-ballSpin); c.translate(-x,-y);
+  const q=c.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r*1.1); q.addColorStop(0,'rgba(255,255,255,.55)'); q.addColorStop(.45,'rgba(255,255,255,0)'); q.addColorStop(1,'rgba(5,8,30,.45)'); c.fillStyle=q; c.fillRect(x-r,y-r,2*r,2*r); c.restore(); }
+function preLayers(){ // skygger og spejlinger samlet på hvert sit lag
+  const T=ctx.getTransform(), all=players.concat(refs), main=ctx; for(const p of all) rigUpdate(p); ballVis();
+  fpsGuard(); if(!LOWQ) for(const [cv2,g,m] of [[shC,shX,'shadow']]){ const hw=Math.ceil(cv.width/2), hh=Math.ceil(cv.height/2); if(cv2.width!==hw||cv2.height!==hh){ cv2.width=hw; cv2.height=hh; } g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv2.width,cv2.height); g.setTransform(T.a/2,0,0,T.d/2,T.e/2,T.f/2); ctx=g; MODE=m; for(const p of all) drawRig(p); }
+  ctx=main; MODE='body'; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=LOWQ?0:.33; if(!LOWQ) ctx.drawImage(shC,0,0,shC.width*2,shC.height*2); ctx.restore(); ctx.globalAlpha=1;
+  for(const p of all){ const x=flip?20-p.x:p.x,y=flip?40-p.y:p.y, z=Math.min(1,p.z); ctx.fillStyle=`rgba(3,6,24,${.36*(1-z*.6)})`; ctx.beginPath(); ctx.ellipse(x,y+.01,.34*(1-z*.35),.12*(1-z*.35),0,0,7); ctx.fill();
+    if(p===ctrl){ ctx.strokeStyle='rgba(255,190,50,.30)'; ctx.lineWidth=.2; ctx.beginPath(); ctx.ellipse(x,y+.01,.62,.27,0,0,7); ctx.stroke(); ctx.strokeStyle='#ffc64a'; ctx.lineWidth=.07; ctx.beginPath(); ctx.ellipse(x,y+.01,.62,.27,0,0,7); ctx.stroke(); const st=p.sta??1; ctx.fillStyle='rgba(6,11,19,.75)'; ctx.beginPath(); ctx.roundRect(x-.55,y+.42,1.1,.14,.07); ctx.fill(); ctx.fillStyle=st>.6?'#5fd17a':st>.4?'#f5b83d':'#e0503a'; ctx.beginPath(); ctx.roundRect(x-.52,y+.445,1.04*st,.09,.045); ctx.fill(); } }
+}
+
+/* ===== levende tilskuere: færdigtegnede små figurer i fem stillinger ===== */
+let CR=null, CRK=''; const cheer=[-99,-99]; let cs=[0,0], HYPE=0;
+function crowdInit(){ const S=Math.round(SC*DPR), key=S+TEAMS[0].shirt+TEAMS[1].shirt; if(CRK===key) return; CRK=key; const R=rr(41), looks=[], cw=Math.ceil(.72*S), ch=Math.ceil(1.15*S), [cv2,g]=mk(), NL=36, NF=7; cv2.width=cw*NL; cv2.height=ch*NF;
+  for(let i=0;i<NL;i++){ const t=i<16?0:i<32?1:2, T=TEAMS[Math.min(1,t)], col=t===2?['#e9e6dd','#3a465f','#7d8799','#b9a27a'][i-32]:[T.shirt,T.shirt,T.shirt,T.trim,'#e9e6dd'][i%5], sk=SKIN[Math.floor(R()*SKIN.length)], hr=HAIR[Math.floor(R()*HAIR.length)], w=R()<.45, sc=t<2&&R()<.3, cap=R()<.18, cc=t===2?'#444':T.shirt; looks.push(t);
+    for(let f=0;f<NF;f++){ g.setTransform(S,0,0,S,(i+.5)*cw,(f+1)*ch-.12*S); g.beginPath(); g.save(); g.beginPath(); g.rect(-.36,-1.03,.72,1.15); g.clip(); g.lineCap='round'; const up=f>=3?.16:0, L2=(a,b,w,k)=>{ g.strokeStyle=k; g.lineWidth=w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
+      const y=-.30-up, dk=shade2(col.length===7?col:'#888888',-.28); if(up){ g.fillStyle='#1c2536'; g.fillRect(-.12,-.30,.24,.36); }
+      g.fillStyle=col; g.beginPath(); g.roundRect(-.18,y-.06,.36,.40,.12); g.fill(); g.fillStyle='rgba(0,0,30,.20)'; g.beginPath(); g.roundRect(.03,y-.05,.15,.38,.09); g.fill();
+      if(w){ g.fillStyle=hr; g.beginPath(); g.roundRect(-.135,y-.33,.27,.31,.10); g.fill(); }
+      g.fillStyle=sk; g.beginPath(); g.ellipse(0,y-.185,.112,.128,0,0,7); g.fill(); g.fillStyle=cap?cc:hr; g.beginPath(); g.ellipse(0,y-.235,.122,.092,0,Math.PI,0); g.fill(); if(cap) g.fillRect(-.12,y-.24,.24,.03); g.fillStyle='#1a1f2c'; g.fillRect(-.05,y-.185,.025,.03); g.fillRect(.028,y-.185,.025,.03);
+      if(sc){ g.fillStyle=T.trim; g.fillRect(-.12,y-.07,.24,.07); g.fillStyle=T.shirt; for(let q=-1;q<2;q++) g.fillRect(q*.08-.02,y-.07,.04,.07); }
+      if(f===0){ L2([-.17,y+.06],[-.08,y+.28],.085,dk); L2([.17,y+.06],[.08,y+.28],.085,dk); }
+      if(f===1||f===2){ const q=f===1?.02:.10; L2([-.17,y+.06],[-.18,y+.18],.085,col); L2([-.18,y+.18],[-q,y+.08],.07,sk); L2([.17,y+.06],[.18,y+.18],.085,dk); L2([.18,y+.18],[q,y+.08],.07,sk); }
+      if(f===3||f===4){ const q=f===3?0:.07; if(sc){ L2([-.17,y+.04],[-.24,y-.36],.08,col); L2([.17,y+.04],[.24,y-.36],.08,dk); L2([-.27,y-.40+q],[.27,y-.40-q],.10,T.trim); for(let z=-1;z<=1;z++) L2([z*.18-.03,y-.40-z*q],[z*.18+.03,y-.40-z*q],.10,T.shirt); } else { L2([-.17,y+.04],[-.23,y-.16],.085,col); L2([-.23,y-.16],[-.17-q,y-.42],.068,sk); L2([.17,y+.04],[.23,y-.16],.085,dk); L2([.23,y-.16],[.17+q,y-.42],.068,sk); } g.fillStyle='#5a1616'; g.beginPath(); g.ellipse(0,y-.115,.035,.025+q*.2,0,0,7); g.fill(); }
+      if(f===5){ L2([-.17,y+.04],[-.12,y-.14],.085,col); L2([-.12,y-.14],[-.06,y-.27],.065,sk); L2([.17,y+.04],[.12,y-.14],.085,dk); L2([.12,y-.14],[.06,y-.27],.065,sk); }
+      if(f===6){ L2([-.17,y+.06],[-.08,y+.26],.085,dk); L2([.17,y+.04],[.21,y-.16],.085,dk); L2([.21,y-.16],[.13,y-.30],.065,sk); g.fillStyle='#0b0f18'; g.fillRect(.08,y-.38,.10,.14); g.fillStyle='#9fd0ff'; g.fillRect(.093,y-.365,.075,.11); }
+      g.restore(); } }
+  const seats=[], add=(y0,n,dir)=>{ for(let r=0;r<n;r++){ const y=y0-r*.74*dir; for(let x=-1.5+(r%2)*.27;x<22;x+=.55){ if((x>5.0&&x<5.65)||(x>14.35&&x<15)) continue; if(R()<.07) continue; const aw=x>15.2, q=R(); let l; do l=Math.floor(R()*NL); while(looks[l]!==(q<.13?2:aw?1:0)); seats.push({x:x+(R()-.5)*.05,y,l,t:looks[l],r:R(),s:R()*6.28,row:r,top:dir>0}); } } };
+  add(-3.62,13,1); add(44.5,11,-1); CR={cv:cv2,cw,ch,seats}; }
+let LOWQ=false, fT=0, fE=16, fN=0; const vis=[-99,99]; function fpsGuard(){ const t=performance.now(), d=t-fT; fT=t; if(d>4&&d<120){ fE+=(d-fE)*.02; if(++fN>240&&fE>25&&!AUTO) LOWQ=true; } } // kan telefonen ikke følge med, droppes de lange skygger
+ function viewY(){ const T=ctx.getTransform(); vis[0]=-T.f/T.d-.3; vis[1]=(cv.height-T.f)/T.d+.3; }
+function drawCrowd(){ viewY(); crowdInit(); const g=ctx; for(const t of [0,1]) if(score[t]>cs[t]){ cheer[t]=time; } cs=[score[0],score[1]]; const hot=(ball.mode==='shot'||(ball.holder&&ball.holder.shot))&&phase==='play'?1:0; HYPE+=(hot-HYPE)*.10;
+  const rows=(y0,n,dir)=>{ for(let i=0;i<n;i++){ const r=dir>0?n-1-i:i, y=y0-r*.74*dir; if(y+.3<vis[0]||y-1.4>vis[1]) continue; g.fillStyle=r%2?'#151e31':'#1a243a'; g.fillRect(-2,y-.66,25,.80); g.fillStyle='rgba(255,255,255,.08)'; g.fillRect(-2,y+.10,25,.045); g.fillStyle='rgba(190,205,235,.16)'; for(const x of [5.02,14.4]) g.fillRect(x,y-.62,.52,.72);
+      for(const q of (CR.by=CR.by||{})[dir+'_'+r]||(CR.by[dir+'_'+r]=CR.seats.filter(q=>q.top===(dir>0)&&q.row===r))){ const ca=time-(q.t<2?cheer[q.t]:-99)-q.r*.35; let f=0, h=Math.sin(time*1.6+q.s)*.012;
+        if(ca>0&&ca<3.6+q.r){ f=Math.sin(time*(9+q.r*4)+q.s)>0?3:4; h=Math.abs(Math.sin(time*(7.5+q.r*2)+q.s))*.17*(1-ca/6); } else if(q.t<2&&time-cheer[1-q.t]<2.5&&q.r<.35&&time-cheer[1-q.t]>.3) f=5; // hænderne til hovedet
+        else if(HYPE>.35&&q.r<HYPE*.75){ f=q.r<.3?5:3; h=.05; } else if(q.r>.94) f=6; else { const w=Math.sin(time*.55+q.s*3+q.x*.35); if(w>.35) f=Math.sin(time*(11+q.r*3)+q.s)>0?1:2; }
+        const W2=.72,H2=1.15; g.drawImage(CR.cv,q.l*CR.cw,f*CR.ch,CR.cw,CR.ch,q.x-W2/2,q.y-H2+.12-h,W2,H2); if(f===6&&Math.sin(time*2.1+q.s*7)>.985){ g.fillStyle='rgba(255,255,255,.95)'; g.beginPath(); g.arc(q.x+.13,q.y-.62,.10,0,7); g.fill(); g.fillStyle='rgba(220,235,255,.35)'; g.beginPath(); g.arc(q.x+.13,q.y-.62,.32,0,7); g.fill(); } }
+      g.fillStyle=`rgba(5,9,22,${Math.min(.72,.05+r*.062)})`; g.fillRect(-2,y-.62,25,.74); } };
+  g.fillStyle='#070c16'; g.fillRect(-2,-14,25,11); g.fillRect(-2,42.9,25,12); rows(-3.62,13,1); rows(44.5,11,-1); }
+
+/* ===== 3D-SKELET: [r,f,u] = højre, frem, op i meter set fra spilleren selv ===== */
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], vmul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], vlen=a=>Math.hypot(a[0],a[1],a[2])||1e-6, vmix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t], vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const smo=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const UPA=.30, FOA=.31, THI=.45, SHN=.46;
+function ik3(a,t,l1,l2,pole){ let d=vsub(t,a), L=vlen(d); const M=l1+l2-.012; if(L>M){ d=vmul(d,M/L); L=M; t=vadd(a,d);} const u=vmul(d,1/L), x=(l1*l1-l2*l2+L*L)/(2*L), h=Math.sqrt(Math.max(0,l1*l1-x*x)); let q=vsub(pole,vmul(u,vdot(pole,u))); q=vmul(q,1/vlen(q)); return [vadd(vadd(a,vmul(u,x)),vmul(q,h)),t]; }
+const base=()=>({hip:[0,0,.90],fL:[-.13,.02,0],fR:[.13,-.02,0],hL:[-.07,.08,-.53],hR:[.07,.08,-.53],pitch:.05,roll:0,tw:0,tip:0,bank:0});
+const KV=['hip','fL','fR','hL','hR'], KS=['pitch','roll','tw','tip','bank'];
+const pmix=(A,B,t)=>{const o={};for(const k of KV)o[k]=vmix(A[k],B[k],t);for(const k of KS)o[k]=A[k]+(B[k]-A[k])*t;return o};
+const kf=(t,K)=>{ if(t<=K[0][0]) return K[0][1]; for(let i=1;i<K.length;i++) if(t<=K[i][0]) return pmix(K[i-1][1],K[i][1],smo((t-K[i-1][0])/(K[i][0]-K[i-1][0]))); return K[K.length-1][1]; };
+// sæt arm/ben efter kastehånd: s=+1 højrehåndet
+const TA=(P,s,v)=>{P[s>0?'hR':'hL']=[v[0]*s,v[1],v[2]]}, OA=(P,s,v)=>{P[s>0?'hL':'hR']=[-v[0]*s,v[1],v[2]]}, TF=(P,s,v)=>{P[s>0?'fR':'fL']=[v[0]*s,v[1],v[2]]}, OF=(P,s,v)=>{P[s>0?'fL':'fR']=[-v[0]*s,v[1],v[2]]};
+const mkP=(s,o)=>{const P=base(); if(o.T)TA(P,s,o.T); if(o.O)OA(P,s,o.O); if(o.ft)TF(P,s,o.ft); if(o.fo)OF(P,s,o.fo); if(o.hip)P.hip=[o.hip[0]*s,o.hip[1],o.hip[2]]; if(o.pitch!=null)P.pitch=o.pitch; if(o.roll!=null)P.roll=o.roll*s; if(o.tw!=null)P.tw=o.tw*s; if(o.tip!=null)P.tip=o.tip; if(o.bank!=null)P.bank=o.bank*s; return P;};
+/* --- skud: nøglebilleder i sekunder (T = kastearm, O = anden arm, ft/fo = fødder) --- */
+function shotKeys(type,ctx2,s){
+  const m=o=>mkP(s,o);
+  let R1={T:[.31,.20,.42],O:[.18,.10,-.12],tw:.02,pitch:.10,roll:.04}, R2={T:[.22,.50,.02],O:[.22,-.18,-.28],tw:.42,pitch:.30};
+  if(ctx2==='over') R1={...R1,T:[.20,.12,.54],pitch:.0};
+  if(ctx2==='hip'){ R1={...R1,T:[.52,.22,-.10],roll:.34,pitch:.10,tw:.02}; R2={...R2,T:[.26,.50,-.05],roll:.2}; }
+  if(ctx2==='bounce'){ R1={...R1,T:[.30,.36,.30],pitch:.26}; R2={...R2,T:[.20,.44,-.26],pitch:.55}; }
+  if(ctx2==='lob'){ R1={...R1,T:[.24,.24,.48],pitch:.0,tw:.05}; R2={...R2,T:[.20,.36,.36],pitch:.02,tw:.2}; }
+  if(type==='stand') return [[0,m({hip:[0,-.05,.86],ft:[.15,-.30,0],fo:[.12,.22,.03],T:[.36,.0,.10],O:[.02,.42,.10],tw:-.22,pitch:0})],
+    [.17,m({hip:[.03,-.08,.84],ft:[.16,-.34,0],fo:[.10,.40,.02],T:[.40,-.22,.26],O:[.0,.46,.14],tw:-.38,pitch:-.12})],
+    [.27,m({hip:[-.02,.14,.84],ft:[.15,-.36,.03],fo:[.10,.40,0],...R1})],[.36,m({hip:[-.03,.22,.82],ft:[.12,-.34,.10],fo:[.10,.40,0],...R2})],
+    [.52,m({hip:[0,.24,.83],ft:[.16,.02,.05],fo:[.10,.36,0],T:[-.12,.26,-.40],O:[.16,-.05,-.45],tw:.5,pitch:.28})]];
+  if(type==='under') return [[0,m({hip:[0,0,.80],ft:[.2,-.22,0],fo:[.14,.28,0],T:[.40,.04,-.30],O:[.05,.36,-.1],tw:-.12,pitch:.16,roll:.24})],
+    [.18,m({hip:[-.02,.02,.60],ft:[.30,-.44,.02],fo:[.12,.50,0],T:[.50,-.20,-.20],O:[.05,.48,.10],tw:-.26,pitch:.24,roll:.66})],
+    [.30,m({hip:[-.03,.16,.57],ft:[.30,-.46,.05],fo:[.12,.54,0],T:[.56,.14,.04],O:[.30,.0,.05],tw:.0,pitch:.24,roll:.76})],
+    [.42,m({hip:[0,.24,.60],ft:[.18,-.50,.10],fo:[.12,.52,0],T:[.40,.40,.10],O:[.24,-.20,-.2],tw:.22,pitch:.26,roll:.44})],
+    [.56,m({hip:[0,.16,.78],ft:[.15,-.2,0],fo:[.12,.38,0],T:[-.1,.36,-.1],O:[.16,-.05,-.4],tw:.4,pitch:.2})]];
+  if(type==='fall') return [[0,m({hip:[0,0,.74],ft:[.14,-.20,0],fo:[.14,.20,0],T:[.36,.04,.06],O:[.05,.36,-.1],tw:-.12,pitch:.20})],
+    [.11,m({hip:[0,.08,.92],ft:[.14,-.24,.04],fo:[.12,-.04,0],T:[.42,-.16,.28],O:[.05,.46,.05],tw:-.32,pitch:.04,tip:.10})],
+    [.21,m({hip:[0,.14,.92],ft:[.14,-.12,.08],fo:[.12,.02,.04],T:[.42,.18,.38],O:[.12,.40,-.1],tw:.0,pitch:.10,tip:.32})],
+    [.33,m({hip:[0,.22,.72],ft:[.14,.10,-.06],fo:[.11,.20,-.02],T:[.32,.44,.12],O:[.14,.46,.0],tw:.18,pitch:.12,tip:.80})],
+    [.47,m({hip:[0,.26,.36],ft:[.14,.18,-.44],fo:[.11,.28,-.38],T:[.24,.40,.30],O:[.20,.40,.28],tw:.05,pitch:.0,tip:1.28})],
+    [.64,LIE(s)]];
+  const W1=type==='wing', rel=SHOT[type].rel, air=SHOT[type].air, up=.46;
+  if(W1) return [[0,m({hip:[0,-.06,.80],ft:[.10,-.42,.20],fo:[.09,.12,0],T:[.16,.16,-.12],O:[.02,.32,-.12],tw:-.15,pitch:.16})],
+    [.09,m({hip:[0,.04,.95],ft:[.12,.30,.46],fo:[.09,-.30,.02],T:[.26,-.18,.06],O:[.06,.42,.12],tw:-.35,pitch:.06})],
+    [rel-.13,m({hip:[0,.02,.96],ft:[.13,.34,.50],fo:[.09,-.40,.32],T:[.24,-.38,.26],O:[.04,.48,.22],tw:-.55,pitch:-.10})],
+    [rel-.05,m({hip:[0,.02,.96],ft:[.13,.26,.44],fo:[.09,-.38,.36],T:[.24,-.22,.44],O:[.08,.38,.06],tw:-.35,pitch:-.02})],
+    [rel,m({hip:[0,.0,.96],ft:[.14,.12,.34],fo:[.09,-.26,.30],T:[.22,.18,.50],O:[.14,.12,-.10],tw:-.05,pitch:.10})],[rel+.10,m({hip:[0,-.03,.94],ft:[.14,-.08,.26],fo:[.10,.06,.18],T:[.16,.50,.0],O:[.20,-.16,-.26],tw:.30,pitch:.28})],
+    [air,m({hip:[0,0,.84],ft:[.15,-.22,.12],fo:[.12,.18,0],T:[.06,.30,-.36],O:[.22,.0,-.32],tw:.25,pitch:.24})],
+    [air+.10,m({hip:[0,.04,.68],ft:[.16,.12,.10],fo:[.13,.02,0],T:[.08,.28,-.42],O:[.20,.10,-.38],tw:.12,pitch:.38})],[air+.20,m({hip:[0,.02,.80],ft:[.16,.24,.0],fo:[.13,-.16,0],T:[.10,.22,-.46],O:[.18,.12,-.42],tw:.05,pitch:.22})]];
+  return [[0,m({hip:[0,-.04,.78],ft:[.13,-.30,.05],fo:[.10,.16,0],T:[.28,.20,-.10],O:[.05,.34,-.14],tw:-.1,pitch:.20})],
+    [.13,m({hip:[0,.05,.96],ft:[.17,.24,up],fo:[.06,-.20,.02],T:[.38,-.04,.14],O:[.0,.44,.14],tw:-.25,pitch:.0,roll:W1?.14:0})],
+    [rel-.09,m({hip:[0,.02,.95],ft:[.26,.10,up+.04],fo:[.06,-.30,.16],T:[.40,-.20,.32],O:[-.02,.46,.20],tw:-.40,pitch:-.20,roll:W1?.22:.06})],
+    [rel,m({hip:[0,.0,.95],ft:[.22,-.04,.32],fo:[.08,-.14,.16],...R1})],
+    [rel+.09,m({hip:[0,-.02,.95],ft:[.18,-.26,.26],fo:[.10,.12,.10],...R2})],
+    [air-.06,m({hip:[0,-.02,.93],ft:[.16,-.28,.16],fo:[.10,.10,.0],T:[-.14,.32,-.34],O:[.24,-.12,-.30],tw:.55,pitch:.24})],
+    [air+.06,m({hip:[0,.02,.76],ft:[.16,-.16,.03],fo:[.10,.16,0],T:[-.06,.30,-.40],O:[.22,.05,-.40],tw:.25,pitch:.30})],
+    [air+.14,m({hip:[0,0,.84],ft:[.15,-.06,0],fo:[.12,.12,0],T:[.1,.18,-.45],O:[.12,.14,-.45],tw:.1,pitch:.15})]];
+}
+const LIE=s=>mkP(s,{hip:[0,.1,.13],ft:[.15,.04,-.70],fo:[.12,.14,-.64],T:[.16,.30,.46],O:[.20,.26,.40],pitch:-.10,tip:1.52});
+const cocked=s=>mkP(s,{hip:[0,-.02,.86],ft:[.17,-.20,0],fo:[.15,.22,0],T:[.34,-.08,.18],O:[.04,.42,-.02],tw:-.26,pitch:.02});
+/* --- løb/skridt: foden sætter af i jorden og føres frem, i den retning kroppen faktisk bevæger sig --- */
+function stride(P,v,mr,mf,ph,o){ const k=Math.min(1,v/5.5), A=o.A*(0.35+.65*k), duty=.46-.10*k;
+  const ft=(q)=>{ q=((q%1)+1)%1; if(q<duty) return [A-2*A*q/duty,0]; const w=(q-duty)/(1-duty); return [-A+2*A*smo(w),Math.sin(Math.PI*Math.pow(w,.75))*o.lift*(.3+.7*k)]; };
+  const a=ft(ph), b=ft(ph+.5); P.fL=[-o.w+mr*a[0],mf*a[0]+(P.fL[1]||0)*.3,a[1]]; P.fR=[o.w+mr*b[0],mf*b[0]+(P.fR[1]||0)*.3,b[1]];
+  P.hip=[P.hip[0],P.hip[1],P.hip[2]-.03*k+Math.abs(Math.sin(ph*2*Math.PI))*.05*k]; return b[0]/A; }
+// når han har kastet sig, flyttes selve målmanden hen, hvor kroppen er landet (så han ikke glider tilbage under sig selv)
+function moveGK(p,V,pl,w,at,dx){ if(w<at||pl.mv) return false; pl.mv=1; const K=KF(p); p.x+=dx*V.R[0]*K*(flip?-1:1); if(V.P) for(const k of ['hip','fL','fR']) V.P[k]=[V.P[k][0]-dx,V.P[k][1],V.P[k][2]]; return true; }
+function poseOf(p,V){ // V: visuel tilstand {F:[x,y] kigger-retning, R}
+  const s=p.ref?1:handOf(p)==='R'?1:-1, holding=ball.holder===p&&ball.mode==='held', gk=p.role==='GK', v=Math.hypot(p.vx,p.vy);
+  const vx=(flip?-p.vx:p.vx)/(v||1), vy=(flip?-p.vy:p.vy)/(v||1), mr=vx*V.R[0]+vy*V.R[1], mf=vx*V.F[0]+vy*V.F[1], ph=V.ph, k=Math.min(1,v/5.5);
+  const loc=(X,Y)=>{ const dx=(flip?-(X-p.x):X-p.x), dy=(flip?-(Y-p.y):Y-p.y); return [(dx*V.R[0]+dy*V.R[1])/1.08,(dx*V.F[0]+dy*V.F[1])/1.08]; };
+  const at=attTeam(), dOwn=L(1-Math.max(0,p.team),p.x,p.y).d; let P=base(), rate=16, B=null;
+  const reach=(P,side,X,Y,U)=>{ const F=fk0(P), sh=side>0?F.sR:F.sL, l=loc(X,Y), d=vsub([l[0],l[1],U],sh), c=Math.cos(P.tw), q=Math.sin(P.tw); return [d[0]*c+d[1]*q,-d[0]*q+d[1]*c,d[2]]; };
+  const runArms=(b,amp)=>{ P.hR=[.10,-.30*b*amp+.06,-.36+Math.max(0,-b)*.18]; P.hL=[-.10,.30*b*amp+.06,-.36+Math.max(0,b)*.18]; P.tw=-.22*b*amp; };
+  // ---------- grundtilstande ----------
+  if(p.ref){ if(v>.4) runArms(stride(P,v,mr,mf,ph,{A:.42,lift:.26,w:.09}),.7*k+.2); P.pitch=.10*k; if(p.gest==='arm') P.hR=[.05,.05,.60]; else if(p.gest==='point'){ P.hR=[.45,.35,.02]; } return {P,rate}; }
+  if(p.down>0){ if(p.belly) return {P:LIE(s),rate:20}; P=mkP(s,{hip:[0,.05,.48],ft:[.16,-.36,.02],fo:[.16,.30,0],T:[.12,.36,-.42],O:[.14,.30,-.34],pitch:.55}); return {P,rate:14}; }
+  if(p.shot){ const st=p.shot; P=kf(st.t,shotKeys(st.type,st.ctx,s)); if(holding&&!st.released) B={hand:s}; return {P,rate:60,B}; }
+  if(p.pw&&holding) return passPose(p,V,s);
+  const fa=foulAnim;
+  if(fa&&p===fa.c){ const u=smo(fa.t/.5), kd=fa.kind;
+    if(kd==='pull'||kd==='block') P=pmix(mkP(s,{T:[.35,.05,.35],O:[.35,.1,.25],hip:[0,-.05,.84],pitch:-.15,ft:[.15,.2,.05],fo:[.14,.05,0]}),mkP(s,{hip:[0,-.2,.20],ft:[.17,.30,.25],fo:[.14,.34,.06],T:[.34,-.18,-.05],O:[.36,-.12,-.1],tip:-1.05,pitch:.3}),u);
+    else if(kd==='arm') P=mkP(s,{hip:[0,0,.84-.28*u],ft:[.18,-.25,0],fo:[.15,.2,0],T:[.02,.22,-.28],O:[-.10,.30,-.24],pitch:.2+.25*u,tw:-.3});
+    else P=pmix(mkP(s,{hip:[0,.1,.84],T:[.25,.35,.2],O:[.25,.4,.15],ft:[.14,-.35,.2],fo:[.12,-.2,.05],pitch:.2}),LIE(s),u);
+    return {P,rate:30}; }
+  if(fa&&p===fa.f){ P=mkP(1,{hip:[0,.12,.80],ft:[.2,-.28,0],fo:[.18,.28,0],pitch:.30}); const c=fa.c, U=fa.kind==='trip'?.5:1.18; P.hR=reach(P,1,c.x,c.y,U+.1); P.hL=reach(P,-1,c.x,c.y,U-.15); if(fa.kind==='trip'){ P.hip=[0,-.1,.42]; P.fR=[.2,.75,.06]; P.hL=[-.3,-.15,-.3]; } return {P,rate:24}; }
+  if(p.feint){ const ft=p.feint, sd=ft.dir*(up(p.team)?1:-1)*FS(), lr=sd*V.R[0]||0; B={hand:s};
+    if(ft.type==='side'){ if(ft.t<.14) P=mkP(1,{hip:[-lr*.12,0,.74],ft:[.24,.02,0],fo:[.24,.02,0],pitch:.15}), P.roll=-lr*.34, P.tw=-lr*.3; else { P=mkP(1,{hip:[lr*.16,.05,.72],ft:[.24,0,0],fo:[.24,0,0],pitch:.24}); P.roll=lr*.42; P[lr>0?'fR':'fL']=[lr*.48,.12,.10]; P[lr>0?'fL':'fR']=[-lr*.34,-.05,0]; } TA(P,s,[.02,.30,-.24]); OA(P,s,[-.06,.30,-.22]); B={mid:1}; }
+    else { const w=ft.t<.2?ft.t/.2:Math.max(0,1-(ft.t-.2)/.2); P=pmix(cocked(s),mkP(s,{hip:[0,.1,.86],ft:[.16,-.30,0],fo:[.12,.36,0],T:[.24,.0,.42],O:[.02,.4,.05],tw:-.1,pitch:.12}),w); }
+    return {P,rate:26,B}; }
+  if(p.fooled&&p.fooled.t>0){ const lr=(p.fooled.dir*(up(1-p.team)?1:-1)*FS())*V.R[0]; P=mkP(1,{hip:[lr*.18,0,.70],ft:[.26,0,0],fo:[.26,0,0],T:[.4,.15,.05],O:[.4,.15,.05],pitch:.1}); P.roll=lr*.38; P[lr>0?'fR':'fL']=[lr*.56,.05,0]; return {P,rate:18}; }
+  if(p.tack){ const t=p.tack.t, c=ball.holder&&ball.holder.team!==p.team?ball.holder:V.tk; if(c) V.tk=c; const u=smo(t/.14);
+    P=mkP(1,{hip:[0,.10+.08*u,.80-.10*u],ft:[.20,-.42,.04],fo:[.18,.36,0],T:[.34,.32,.02],O:[.34,.32,-.05],pitch:.22+.26*u});
+    if(c&&Math.hypot(c.x-p.x,c.y-p.y)<1.5){ const l=loc(c.x,c.y), n=Math.hypot(l[0],l[1])||1, ox=-l[1]/n*.20, oy=l[0]/n*.20; const tgt=(sd,U)=>{ const F=fk0(P), sh=sd>0?F.sR:F.sL, d=vsub([l[0]-ox*sd,l[1]-oy*sd,U],sh), cc=Math.cos(P.tw), q=Math.sin(P.tw); return [d[0]*cc+d[1]*q,-d[0]*q+d[1]*cc,d[2]]; }; P.hR=vmix(P.hR,tgt(1,1.15),u); P.hL=vmix(P.hL,tgt(-1,.95),u); }
+    return {P,rate:30}; }
+  if(p.block>0&&!gk){ const j=Math.min(1,p.z/.12); P=mkP(1,{hip:[0,.02,.78+.17*j],ft:[.14,-.04-.12*j,.04*j],fo:[.13,.06-.12*j,.10*j],T:[.02+.05,.10,.58],O:[.05,.12,.57],pitch:.04-.06*j}); return {P,rate:26}; }
+  // ---------- målmanden ----------
+  if(!p.ref&&ball.mode==='loose'&&ball.z<.55&&!(gk&&V.plC)&&(gk||!inArea(ball.x,ball.y))){ const l=loc(ball.x,ball.y), bd=Math.hypot(l[0],l[1]); if(bd<1.15&&Math.hypot(ball.vx,ball.vy)<4){ P=mkP(1,{hip:[0,-.10,.56],ft:[.18,-.24,0],fo:[.18,.20,0],pitch:.72}); P.hR=[-.12+l[0]*.4,.36,-.44]; P.hL=[.12+l[0]*.4,.36,-.44]; return {P,rate:13}; } }
+  if(gk){ if(p.plan&&p.plan!==V.plO&&!p.plan.done){ V.plO=p.plan; V.plC={...p.plan}; V.pl0=time-p.plan.t; } if(V.plC&&p.plan===V.plO&&p.plan) V.plC.save=p.plan.save;
+    let pl=null; if(V.plC){ V.plC.t=time-V.pl0; if(V.plC.t-V.plC.tk<(V.plC.dive?1.05:V.plC.walk?.15:.55)) pl=V.plC; else V.plC=null; }
+    const ready=mkP(1,{hip:[0,.03,.82],ft:[.25,.02,0],fo:[.25,.02,0],T:[.30,.20,.22],O:[.30,.20,.22],pitch:.12}), relax=mkP(1,{hip:[0,0,.89],ft:[.15,0,0],fo:[.15,0,0],T:[.12,.16,-.46],O:[.12,.16,-.46],pitch:.06});
+    if(p.catchT&&time-p.catchT<.6&&holding&&!pl){ P=mkP(1,{hip:[0,-.03,.80],ft:[.2,-.1,0],fo:[.2,.14,0],T:[-.14,.26,-.18],O:[-.14,.26,-.26],pitch:.28}); return {P,rate:22,B:{mid:1}}; }
+    if(p.thr>0||V.thr<.40) return passPose(p,V,s);
+    const hb=holding?{B:{mid:1}}:null; if(holding&&!pl){ if(v>1.2){ runArms(stride(P,v,mr,mf,ph,{A:.42,lift:.28,w:.09}),.5); P.pitch=.12; TA(P,s,[.02,.30,-.18]); OA(P,s,[-.1,.30,-.2]); return {P,rate:16,B:{mid:1}}; } return {P:cocked(s),rate:12,B:{hand:s}}; }
+    if(phase==='goal'&&celebTeam>=0&&celebTeam!==p.team&&!(pl&&pl.dive&&pl.t-pl.tk<.45)){ P=mkP(1,{hip:[0,0,.88],T:[.10,-.03,-.40],O:[.10,-.03,-.40],pitch:.16}); return {P,rate:7}; }
+    if(pl&&pl.t>pl.react){ const sg=pl.dir*FS()*V.R[0]>0?1:-1, h=pl.cz, u=clamp((pl.t-pl.react)/Math.max(.1,pl.tk-pl.react),0,1), w=pl.t-pl.tk, e=smo(u*1.25), lat=Math.min(1.3,pl.diff);
+      const S=o=>mkP(sg,o); let T, rt=26;
+      const aim=(T,foot)=>{ const J=joints(T,1.05), W2=sg>0?J.wR:J.wL, A=sg>0?J.aR:J.aL, m=foot?vmix(W2,A,.45):[W2[0]+(W2[0]-(sg>0?J.eR:J.eL)[0])*.2,0,W2[2]], want=loc(pl.cx,p.y)[0]-(pl.save?0:.30*sg), dx=clamp(want-m[0],-1.25,1.25); T.hip=[T.hip[0]+dx,T.hip[1],T.hip[2]]; T.fL=[T.fL[0]+dx,T.fL[1],T.fL[2]]; T.fR=[T.fR[0]+dx,T.fR[1],T.fR[2]]; if(!foot){ const dz=clamp(h/1.08-m[2],-.28,.30); T.hip[2]=Math.max(.2,T.hip[2]+dz); if(dz>0){ T.fL[2]+=dz*.8; T.fR[2]+=dz*.8; } } return T; }; // sg: siden bolden kommer i. T/ft = arm og ben på boldsiden
+      if(pl.star) T=mkP(1,{hip:[0,.05,.98],ft:[.46,.10,.26],fo:[.46,.10,.26],T:[.44,.20,.26],O:[.44,.20,.26],pitch:-.05});
+      else if(pl.walk) T=mkP(1,{hip:[0,.03,.82],ft:[.22,.1,0],fo:[.22,-.02,0],T:[-.14,.42,clamp(h-1.38,-.5,.45)],O:[-.14,.42,clamp(h-1.38,-.5,.45)],pitch:h<.8?.5:.12}), h<.8&&(T.hip[2]=.62);
+      else if(pl.dive){ const low=h<.7, hi=h>1.5;
+        const fly=S({hip:[lat*.32,.03,low?.46:hi?.92:.74],ft:[lat*.32+.10,.10,(low?.46:hi?.92:.74)-.76],fo:[.10-lat*.32,-.10,(low?.46:hi?.92:.74)-.66],T:[.20,.14,.56],O:[.02,.24,.50],roll:.18,bank:low?1.12:hi?.62:.95});
+        const land=S({hip:[lat*.36+.1,.03,.17],ft:[lat*.36+.20,.14,-.60],fo:[-lat*.36+.02,-.06,-.62],T:[.14,.22,.54],O:[.0,.32,.42],roll:.05,bank:1.42});
+        const knee=S({hip:[.12,0,.50],ft:[.18,.30,0],fo:[.18,-.34,.02],T:[.22,.22,-.42],O:[.18,.3,-.1],pitch:.35});
+        aim(fly); { const dx=fly.hip[0]-lat*.32*sg; for(const Z of [land,knee]) for(const k2 of ['hip','fL','fR']) Z[k2]=[Z[k2][0]+dx+(Z===knee?lat*.36*sg:0),Z[k2][1],Z[k2][2]]; } moveGK(p,V,pl,w,.20,land.hip[0]); if(w<0) T=pmix(ready,fly,e); else if(w<.20) T=pmix(fly,land,smo(w/.2)); else if(w<.48) T=land; else if(w<.78) T=pmix(land,knee,smo((w-.48)/.3)); else T=pmix(knee,ready,smo((w-.78)/.3)); return {P:T,rate:40,...hb}; }
+      else if(h<.65) T=S({hip:[.20,.02,.40],ft:[.80,.10,.02],fo:[.16,-.26,.02],T:[.34,.26,-.40],O:[.34,.15,.20],roll:.30,pitch:.22});         // lav: spagat, hånd og fod følges ad
+      else if(h<1.35) T=S({hip:[.12,.02,.74],ft:[.50,.08,.05],fo:[.22,-.06,0],T:[.56,.18,clamp(h-1.42,-.32,.05)],O:[.32,.12,.26],roll:.26});       // midt: arm og ben ud til siden
+      else T=S({hip:[.12,.02,.99],ft:[.24,.06,.12],fo:[.20,-.08,.04],T:[.30,.14,.50],O:[-.02,.20,.50],roll:.28,bank:.14});                      // høj: hop, begge hænder mod hjørnet
+      if(!pl.star&&!pl.walk){ aim(T,h<.65); if(moveGK(p,V,pl,w,.16,T.hip[0])) aim(T,h<.65); } const up1=S({hip:[-.02,.02,.72],ft:[.34,.10,.03],fo:[.20,-.12,0],T:[.30,.26,-.16],O:[.28,.24,.02],pitch:.20}); return {P:w<0?pmix(ready,T,e):w<.22?T:h<.65&&!pl.star?(w<.42?pmix(T,up1,smo((w-.22)/.2)):pmix(up1,ready,smo((w-.42)/.2))):pmix(T,ready,smo((w-.22)/.35)),rate:rt,...hb}; }
+    const g=V.gd=(V.gd??0)+((at!==p.team?1:0)-(V.gd??0))*.12; P=pmix(relax,ready,g); if(v>.35){ const pr=P.hip[2]; stride(P,v,mr,mf,ph,{A:.24+.14*(1-g),lift:.12+.12*(1-g),w:.22-.10*(1-g)}); P.hip[2]=pr; }
+    P.hip=[P.hip[0]+Math.sin(time*3.1)*.015*g,P.hip[1],P.hip[2]+Math.sin(time*6.2)*.014*g]; return {P,rate:15}; }
+  // ---------- jubel ----------
+  if(phase==='goal'&&celebTeam===p.team){ const b=v>.4?stride(P,v,mr,mf,ph,{A:.42,lift:.28,w:.10}):0, w=Math.sin(time*13+p.num); if(p===celebBy) P.hR=[.14,.08,.54+.03*w],P.hL=[-.14,.08,.54-.03*w]; else if(p.num%3) { P.hR=[.12,.16,.46+.06*w]; P.hL=[-.1,.22,-.16]; } else runArms(b,.6); return {P,rate:12}; }
+  if(V.thr<.42&&!holding) return passPose(p,V,s);
+  // ---------- stregspilleren: ryggen mod målet, bredt og lavt, holder forsvareren på ryggen ----------
+  if(p.role==='PV'&&at===p.team&&!holding&&dOwnAtt(p)<9.6&&v<3.6&&phase==='play'){ const con=players.some(q=>q.team!==p.team&&q.role!=='GK'&&Math.hypot(q.x-p.x,q.y-p.y)<1.15), sw=Math.sin(time*2.3+p.num)*.03;
+    P=mkP(s,{hip:[sw,con?-.10:0,con?.66:.72],ft:[.36,.06,0],fo:[.36,-.02,0],T:[.24,.36,.24],O:[.42,con?-.16:.10,-.16],pitch:con?.02:.16,tw:-.12});
+    if(ball.mode==='pass'&&ball.passTo===p){ const l=loc(ball.x,ball.y), bd=Math.hypot(l[0],l[1]), u=smo(1.3-bd/5), z=clamp(ball.z-1.18,-.6,.45), a=clamp(l[0]/Math.max(.6,bd),-.8,.8)*.45; P.hR=vmix(P.hR,[-.10+a,.52,z],u); P.hL=vmix(P.hL,[.10+a,.52,z],u); }
+    if(v>.35){ const z=P.hip[2]; stride(P,v,mr,mf,ph,{A:.17,lift:.09,w:.33}); P.hip[2]=z; } return {P,rate:15}; }
+  if(p.role==='PV'&&holding&&dOwnAtt(p)<9.6&&!p.seven&&!p.throwIn&&V.hold<1.2){ P=mkP(s,{hip:[0,-.06,.68],ft:[.32,.05,0],fo:[.32,-.03,0],T:[-.06,.26,-.16],O:[-.06,.26,-.20],pitch:.24,tw:-.1}); if(v>.4){ const z=P.hip[2]; stride(P,v,mr,mf,ph,{A:.22,lift:.12,w:.26}); P.hip[2]=z+.05; } return {P,rate:17,B:{mid:1}}; }
+  // ---------- modtagning ----------
+  if(!holding&&ball.mode==='pass'&&ball.passTo===p){ const l=loc(ball.x,ball.y), bd=Math.hypot(l[0],l[1]); if(bd<5){ if(v>.5) stride(P,v,mr,mf,ph,{A:.42,lift:.26,w:.11}); else P.fL=[-.17,.14,0],P.fR=[.17,-.14,0]; const u=smo(1.25-bd/4.5), z=clamp(ball.z-1.38,-.55,.42), a=clamp(l[0]/Math.max(.6,bd),-.7,.7)*.4;
+      P.hR=vmix([.12,.30,-.20],[-.10+a,.50,z],u); P.hL=vmix([-.12,.30,-.20],[.10+a,.50,z],u); P.pitch=.12; P.hip[2]-=.03; return {P,rate:18}; } }
+  // ---------- boldholder ----------
+  if(holding){ const gr=players.find(q=>q.grab===p);
+    if(p.throwIn||p.seven){ return {P:cocked(s),rate:12,B:{hand:s}}; }
+    if(V.hold<.20){ if(v>.5) stride(P,v,mr,mf,ph,{A:.42,lift:.26,w:.10}); { const w=1-smo(V.hold/.2); TA(P,s,[-.10,.30+.18*w,-.16+.10*w]); OA(P,s,[-.10,.30+.18*w,-.16+.10*w]); } P.pitch=.10; return {P,rate:20,B:{mid:1}}; } // griber: begge hænder på bolden
+    if(gr){ P=mkP(s,{hip:[0,-.04,.80],ft:[.20,-.22,0],fo:[.18,.22,0],T:[.26,-.26,.26],O:[.16,.34,-.06],tw:-.75,pitch:.10}); if(v>.6) stride(P,v,mr,mf,ph,{A:.25,lift:.14,w:.17}); return {P,rate:16,B:{hand:s}}; } // skærmer bolden væk fra forsvareren
+    if(v>1.6){ const b=stride(P,v,mr,mf,ph,{A:.46,lift:.34,w:.09}); P.pitch=.10+.14*k; runArms(b,.7);
+      if(V.hold<.62||dOwnAtt(p)<9.5){ TA(P,s,[.10,.26,-.20]); OA(P,s,[-.12,.30,-.16]); return {P,rate:18,B:{mid:1}}; }        // de første skridt: bolden i hænderne
+      const q=((V.dr%1)+1)%1, bz=q<.36?.88-.77*smo(q/.36*1.0)*1:q<.74?.11+.79*Math.sin((q-.36)/.38*Math.PI/2):.90-.02*Math.sin((q-.74)/.26*Math.PI), hz=q<.14?bz+.11:q<.62?.80+.04*Math.sin(q*6):Math.max(.84,bz+.10);
+      const F=fk0(P), sh=s>0?F.sR:F.sL, d=vsub([s*.36,.40,hz],sh), c=Math.cos(P.tw), z=Math.sin(P.tw); P[s>0?'hR':'hL']=[d[0]*c+d[1]*z,-d[0]*z+d[1]*c,d[2]]; return {P,rate:26,B:{at:[s*.36,.42,bz]}}; }
+    P=cocked(s); if(v>.4) stride(P,v,mr,mf,ph,{A:.32,lift:.18,w:.14}); P.hip[2]+=Math.sin(time*5+p.num)*.012; return {P,rate:13,B:{hand:s}}; }
+  // ---------- forsvar ----------
+  const h=ball.holder, near=h&&h.team!==p.team?Math.hypot(h.x-p.x,h.y-p.y):99;
+  if(p.grab&&p.grab.team!==p.team&&at!==p.team){ const c=p.grab, cs=handOf(c)==='R'?1:-1; P=mkP(1,{hip:[0,.05,.79],ft:[.24,-.18,0],fo:[.22,.14,0],pitch:.22}); if(v>.4) stride(P,v,mr,mf,ph,{A:.20,lift:.10,w:.22}); // en hånd på kastearmen, en på hoften
+    const hi=(V.gs??(V.gs=((c.x-p.x)*V.R[0]>=0?1:-1)))>0?1:-1; P[hi>0?'hR':'hL']=reach(P,hi,c.x,c.y,1.42); P[hi>0?'hL':'hR']=reach(P,-hi,c.x,c.y,.98); return {P,rate:18}; } V.gs=null;
+  if(at!==p.team&&at>=0&&dOwn<11.5&&phase==='play'){ const c=clamp(1-(near-1.2)/3.2,0,1); P=mkP(1,{hip:[0,.02,.80-.03*c],ft:[.25,.05,0],fo:[.25,-.05,0],T:[.24+.03*c,.22+.06*c,-.02+.28*c],O:[.24+.03*c,.22+.06*c,-.08+.28*c],pitch:.17});
+    if(near<2.6&&h){ const l=loc(h.x,h.y); P[l[0]>0?'hR':'hL'][2]+=.10; P[l[0]>0?'hR':'hL'][1]+=.08; }
+    if(v>3.6&&mf>.6){ P.hip[2]=.86; const b=stride(P,v,mr,mf,ph,{A:.42,lift:.28,w:.12}); runArms(b,.8); P.pitch=.2; } else if(v>.35) { const z=P.hip[2]; stride(P,v,mr,mf,ph,{A:.17,lift:.09,w:.25}); P.hip[2]=z+Math.abs(Math.sin(ph*6.28))*.02; } else P.hip[2]+=Math.sin(time*6+p.num)*.010;
+    return {P,rate:15}; }
+  // ---------- angriber uden bold / almindeligt løb ----------
+  if(v>2.0){ const b=stride(P,v,mr,mf,ph,{A:.48,lift:.36,w:.08}); runArms(b,.55+.45*k); P.pitch=.08+.16*k*Math.max(-.3,mf); return {P,rate:18}; }
+  if(p.role==='PV'&&at===p.team&&dOwnAtt(p)<10){ P=mkP(1,{hip:[0,.02,.78],ft:[.27,.04,0],fo:[.27,-.04,0],T:[.36,.16,-.12],O:[.36,.16,-.18],pitch:.18}); TA(P,s,[.20,.30,.16]); if(v>.35) stride(P,v,mr,mf,ph,{A:.18,lift:.10,w:.25}); return {P,rate:13}; }
+  if(phase==='half'||phase==='over'||at!==p.team){ if(v>.35) runArms(stride(P,v,mr,mf,ph,{A:.34,lift:.20,w:.10}),.4); return {P,rate:12}; }
+  P=mkP(1,{hip:[0,.0,.85],ft:[.18,-.12,0],fo:[.18,.12,0],T:[.06,.30,-.24],O:[.06,.30,-.24],pitch:.13}); if(v>.35) stride(P,v,mr,mf,ph,{A:.32,lift:.18,w:.14}); P.hip[2]+=Math.sin(time*4+p.num)*.012; return {P,rate:13};
+}
+const dOwnAtt=p=>L(p.team,p.x,p.y).d;
+const PW=.17;
+function passPose(p,V,s){ const T=p.pw?PW-p.pw.t:V.thr+(V.T0??.09), m=o=>mkP(s,o), low=V.lowP;
+  const K=low?[[0,m({hip:[0,.02,.82],ft:[.17,-.18,0],fo:[.15,.22,0],T:[.10,.24,-.22],O:[.04,.28,-.22],tw:-.15,pitch:.18})],[.09,m({hip:[0,.04,.78],ft:[.17,-.26,0],fo:[.14,.30,0],T:[.32,-.14,-.26],O:[.10,.26,-.16],tw:-.42,pitch:.26})],[.17,m({hip:[0,.12,.75],ft:[.16,-.30,.02],fo:[.14,.36,0],T:[.36,.34,-.24],O:[.18,.06,-.26],tw:.10,pitch:.34})],[.29,m({hip:[0,.14,.78],ft:[.15,-.28,.04],fo:[.13,.36,0],T:[.20,.50,-.02],O:[.2,-.02,-.36],tw:.36,pitch:.28})],[.52,m({hip:[0,.05,.86],ft:[.16,-.05,0],fo:[.15,.2,0],T:[.09,.2,-.42],O:[.1,.12,-.45],tw:.1,pitch:.12})]]
+    :[[0,m({hip:[0,.01,.86],ft:[.17,-.18,0],fo:[.15,.22,0],T:[.28,.10,.08],O:[.04,.32,-.10],tw:-.14,pitch:.05})],[.09,m({hip:[0,.02,.86],ft:[.17,-.26,0],fo:[.14,.28,0],T:[.37,-.14,.24],O:[.04,.38,-.02],tw:-.30,pitch:.0})],[.17,m({hip:[-.01,.11,.86],ft:[.16,-.30,.02],fo:[.13,.33,0],T:[.31,.30,.34],O:[.16,.08,-.18],tw:.0,pitch:.12})],[.22,m({hip:[-.02,.14,.86],ft:[.16,-.29,.03],fo:[.13,.34,0],T:[.26,.44,.12],O:[.18,.0,-.26],tw:.18,pitch:.18})],[.29,m({hip:[-.02,.16,.85],ft:[.15,-.28,.05],fo:[.13,.34,0],T:[.20,.48,-.12],O:[.2,-.06,-.32],tw:.32,pitch:.22})],[.42,m({hip:[-.01,.13,.86],ft:[.15,-.18,.03],fo:[.14,.28,0],T:[.08,.36,-.26],O:[.17,.02,-.42],tw:.32,pitch:.18})],[.58,m({hip:[0,.05,.87],ft:[.16,-.05,0],fo:[.15,.18,0],T:[.08,.2,-.42],O:[.1,.12,-.45],tw:.1,pitch:.11})]];
+  const P=kf(T,K), v=Math.hypot(p.vx,p.vy); if(v>1.4){ const hz=P.hip[2]; stride(P,v,(flip?-p.vx:p.vx)/v*V.R[0]+(flip?-p.vy:p.vy)/v*V.R[1],(flip?-p.vx:p.vx)/v*V.F[0]+(flip?-p.vy:p.vy)/v*V.F[1],V.ph,{A:.38,lift:.24,w:.11}); P.hip[2]=(P.hip[2]+hz)/2; }
+  return {P,rate:p.pw&&p.pw.t>.09?34:70,B:ball.holder===p&&ball.mode==='held'?{hand:s}:null}; }
+/* --- fremadrettet kinematik --- */
+function fk0(P){ const sp=[Math.sin(P.roll),Math.sin(P.pitch),0]; sp[2]=Math.sqrt(Math.max(.05,1-sp[0]**2-sp[1]**2)); const C=vadd(P.hip,vmul(sp,.50)); let r=[Math.cos(P.tw),Math.sin(P.tw),0]; r=vsub(r,vmul(sp,vdot(r,sp))); r=vmul(r,1/vlen(r)); return {C,sp,r,sR:vadd(C,vmul(r,.195)),sL:vadd(C,vmul(r,-.195))}; }
+function joints(P,b){ const F=fk0(P), c=Math.cos(P.tw), q=Math.sin(P.tw), bw=.195*b, sR=vadd(F.C,vmul(F.r,bw)), sL=vadd(F.C,vmul(F.r,-bw)), rt=h=>[h[0]*c-h[1]*q,h[0]*q+h[1]*c,h[2]];
+  const hc=Math.cos(P.tw*.35), hq=Math.sin(P.tw*.35), hpR=vadd(P.hip,[.095*hc,.095*hq,0]), hpL=vadd(P.hip,[-.095*hc,-.095*hq,0]);
+  const arm=(S,h,s)=>{ const up=smo((h[2]+.25)/.6), pole=rt([s*(.5+.5*up),-.9+.65*up,-.25-.35*up]); return ik3(S,vadd(S,rt(h)),UPA,FOA,pole); };
+  const leg=(H,f,s)=>ik3(H,[f[0],f[1],f[2]+.08],THI,SHN,[s*.22+(f[0]-H[0])*.8,1,.1]);
+  const [eR,wR]=arm(sR,P.hR,1),[eL,wL]=arm(sL,P.hL,-1),[kR,aR]=leg(hpR,P.fR,1),[kL,aL]=leg(hpL,P.fL,-1);
+  const cf=[F.sp[1]*F.r[2]-F.sp[2]*F.r[1],F.sp[2]*F.r[0]-F.sp[0]*F.r[2],F.sp[0]*F.r[1]-F.sp[1]*F.r[0]], at3=(u,d)=>vadd(vadd(P.hip,vmul(F.sp,u)),vmul(cf,d));
+  const J={cf1:at3(.40,.085*b),cb1:at3(.40,-.095*b),bf1:at3(.14,.070*b),bb1:at3(.14,-.060*b),gl:at3(-.02,-.095*b),hf:at3(-.02,.045*b),hip:P.hip,C:F.C,sR,sL,eR,wR,eL,wL,hpR,hpL,kR,aR,kL,aL,neck:vadd(F.C,vmul(F.sp,.08)),head:vadd(vadd(F.C,vmul(F.sp,.275)),[0,.02,0])};
+  if(P.tip||P.bank){ const O=P.hip, ct=Math.cos(P.tip), st=Math.sin(P.tip), cb=Math.cos(P.bank), sb=Math.sin(P.bank); for(const k in J){ let v=vsub(J[k],O); v=[v[0],v[1]*ct+v[2]*st,-v[1]*st+v[2]*ct]; v=[v[0]*cb+v[2]*sb,v[1],-v[0]*sb+v[2]*cb]; J[k]=vadd(O,v); } let lo=9; for(const k in J) lo=Math.min(lo,J[k][2]-(k==='head'?.13:.07)); if(lo<0) for(const k in J) J[k]=[J[k][0],J[k][1],J[k][2]-lo]; }
+  return J; }
+/* --- hvor kigger spilleren hen --- */
+const KF=p=>1.10*(1+(hgt(p)-190)/330)*(p.role==='PV'?1.04:1);
+const l2w=(p,V,q)=>{ const K=KF(p), X=(q[0]*V.R[0]+q[1]*V.F[0])*K, D=(q[0]*V.R[1]+q[1]*V.F[1])*.5*K; return {x:p.x+(flip?-X:X),y:p.y+(flip?-D:D),z:(q[2]*K+p.z)*.94/ZF}; };
+const handTip=(V,s)=>{ const E=s>0?V.J.eR:V.J.eL, W2=s>0?V.J.wR:V.J.wL; return [0,1,2].map(i=>W2[i]+(W2[i]-E[i])*.34); };
+function relHand(p){ if(p.V) rigUpdate(p); const V=p.V; if(!V||!V.J) return {x:p.x,y:p.y,z:1.6}; const q=l2w(p,V,handTip(V,handOf(p)==='R'?1:-1)); if(Math.hypot(q.x-p.x,q.y-p.y)>1.1) return {x:p.x,y:p.y,z:1.6}; return q; }
+function ballHand(p,V){ if(V.B.at) return l2w(p,V,[V.B.at[0],V.B.at[1],V.B.at[2]-p.z/KF(p)]); if(V.B.mid){ const m=vmix(V.J.wR,V.J.wL,.5); m[1]+=.05; return l2w(p,V,m); } return l2w(p,V,handTip(V,V.B.hand)); }
+/* boldens synlige bane: sidder i hånden, til armen er fremme, og flyver derfra ind i den rigtige bane */
+const VB={x:10,y:20,z:0,h:[],rel:null,c:null,mode:'',holder:null};
+function ballVis(){ const b=ball, held=b.mode==='held'&&b.holder; const mixB=(A,B,t)=>({x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t,z:A.z+(B.z-A.z)*t}); let q;
+  if(held){ if(VB.holder!==b.holder){ VB.c={t:time,x:VB.x,y:VB.y,z:VB.z}; } VB.holder=b.holder; VB.rel=null; const h=b.holder.V&&b.holder.V.hb||{x:b.x,y:b.y,z:1.2}; const u=VB.c?(time-VB.c.t)/.16:1; q=u<1&&u>=0&&Math.hypot(VB.c.x-h.x,VB.c.y-h.y)<2.2?mixB(VB.c,h,smo(u)):h; }
+  else { if(VB.holder){ const p=VB.holder, sp=Math.hypot(b.vx,b.vy)||1, thr=(b.mode==='pass'&&b.passer===p)||(b.mode==='shot'&&b.shooter===p); VB.rel=thr&&p.V?{p,t:time,pass:b.mode==='pass',s:handOf(p)==='R'?1:-1,D:b.mode==='pass'?Math.max(.10,Math.min(.34,.8*Math.hypot(b.tx-p.x,b.ty-p.y)/sp)):.22}:null; VB.holder=null; }
+    q={x:b.x,y:b.y,z:b.z}; const r=VB.rel; if(r){ const t=time-r.t, h0=r.pass?Math.max(0,PW-(r.p.V.T0??.09)):0; if(t>=r.D||(b.mode!=='pass'&&b.mode!=='shot')) VB.rel=null; else { if(t<=h0||!r.H) r.H=l2w(r.p,r.p.V,handTip(r.p.V,r.s)); const u=clamp((t-h0)/(r.D-h0),0,1); q=mixB(r.H,q,1-(1-u)*(1-u)); } } }
+  VB.x=q.x; VB.y=q.y; VB.z=q.z; VB.h.push({x:q.x,y:q.y,z:q.z,t:time,m:b.mode}); while(VB.h.length>40||(VB.h.length&&time-VB.h[0].t>.12)) VB.h.shift(); }
+function lookDir(p,V){ const S=(x,y)=>{ const d=Math.hypot(x,y)||1; return flip?[-x/d,-y/d]:[x/d,y/d]; }, v=Math.hypot(p.vx,p.vy), hold=ball.holder===p&&ball.mode==='held', g=p.team>=0?W(p.team,10,0):{x:10,y:20};
+  if(p.ref) return S(ball.x-p.x,ball.y-p.y); if(p.pw&&hold) return S(p.pw.q.x-p.x,p.pw.q.y-p.y);
+  if(p.role==='GK'){ if(V.plC) return S(0,20-p.y); if(phase==='goal'||(ball.y-p.y)*(20-p.y)<0) return S((ball.x-p.x)*.3,20-p.y); if(v>3&&attTeam()===p.team&&hold) return S(p.vx,p.vy); return S((ball.x-p.x)*.7,ball.y-p.y); }
+  if(p.shot){ const dy=g.y-p.y||1, ady=Math.abs(dy); if(p.shot.type==='wing') return S(10-p.x,dy*.42); return S(clamp((10-p.x)*.12,-.18*ady,.18*ady),dy); } if(V.thr<.34&&V.td) return S(V.td[0],V.td[1]);
+  if(p.role==='PV'&&attTeam()===p.team&&L(p.team,p.x,p.y).d<9.6&&v<3.6&&phase==='play'&&(!hold||V.hold<.9)){ const bd=Math.hypot(ball.x-p.x,ball.y-p.y)||1, n=Math.hypot(g.x-p.x,g.y-p.y)||1, k=hold?0:.9; return S(k*(ball.x-p.x)/bd-(g.x-p.x)/n,k*(ball.y-p.y)/bd-(g.y-p.y)/n); } // stregspilleren: ryggen mod målet
+  if(p.tack) return S(p.tack.dx,p.tack.dy); if(p.down>0||p.fooled||(foulAnim&&foulAnim.c===p)) return null; if(foulAnim&&foulAnim.f===p) return S(foulAnim.c.x-p.x,foulAnim.c.y-p.y);
+  if(hold){ if(p.throwIn) return S(10-p.x,(g.y-p.y)*.3); const n=Math.hypot(g.x-p.x,g.y-p.y)||1, w=Math.min(1,v/6)*.8; return S((g.x-p.x)/n+p.vx/(v||1)*w,(g.y-p.y)/n+p.vy/(v||1)*w); }
+  if(p.grab&&p.grab.team!==p.team) return S(p.grab.x-p.x,p.grab.y-p.y);
+  if(ball.mode==='pass'&&ball.passTo===p) return S(ball.x-p.x+p.vx*.2,ball.y-p.y+p.vy*.2);
+  const at=attTeam(); if(phase==='goal'&&celebTeam===p.team&&p===celebBy&&v<1) return S(0,p.y<20?1:-1);
+  if(at!==p.team&&at>=0&&L(1-p.team,p.x,p.y).d<11.5&&v<4.2){ const o=ball.holder||ball; return S(o.x-p.x,o.y-p.y); }
+  if(v>2.4) return S(p.vx,p.vy); const bd=Math.hypot(ball.x-p.x,ball.y-p.y)||1, n=Math.hypot(g.x-p.x,g.y-p.y)||1, w=at===p.team?.45:0; return S((ball.x-p.x)/bd+w*(g.x-p.x)/n,(ball.y-p.y)/bd+w*(g.y-p.y)/n); }
+function rigUpdate(p){ let V=p.V; if(!V){ const a=p.team===1?Math.PI/2:-Math.PI/2; V=p.V={a,ph:(p.num*.37)%1,dr:0,hold:9,thr:9,t:time,P:null,F:[Math.cos(a),Math.sin(a)],pt:p.passT}; }
+  let dt=time-V.t; V.t=time; if(dt<0||dt>.3) dt=.3; const v=Math.hypot(p.vx,p.vy), hold=ball.holder===p&&ball.mode==='held';
+  V.ph=(V.ph+v*dt/(1.05+.24*v))%1; if(hold&&V.hold>=.62) V.dr+=dt*2.15; V.hold=hold?(V.wasH?V.hold+dt:0):0; if(!hold) V.dr=.8; V.wasH=hold; if(p.pw){ V.pwOn=true; V.lowP=p.pw.q.role==='PV'&&posAtt(p.team)&&p.role!=='GK'; } else if(p.passT===V.pt) V.pwOn=false; if(p.passT!==V.pt){ V.pt=p.passT; V.thr=0; V.T0=V.pwOn?PW:.09; V.pwOn=false; V.td=[ball.vx,ball.vy]; V.lowP=!!(ball.bounce&&ball.mode==='pass'); } else V.thr+=dt;
+  const d=lookDir(p,V); if(d){ let g=Math.atan2(d[1],d[0])-V.a; g=Math.atan2(Math.sin(g),Math.cos(g)); const r=(p.shot||p.tack)?18:(V.thr<.3||p.pw)?15:9; V.a+=g*(1-Math.exp(-dt*r)); } V.F=[Math.cos(V.a),Math.sin(V.a)]; V.R=[-V.F[1],V.F[0]];
+  const o=poseOf(p,V); V.B=o.B; V.P=V.P&&!V.snap?pmix(V.P,o.P,1-Math.exp(-dt*o.rate)):o.P;
+  const br=p.role==='PV'?1.27:(p.role==='LW'||p.role==='RW')?.93:p.role==='GK'?1.05:1; { const k=1-Math.exp(-dt*9), vv=Math.min(v,6)*.0095, sx=(flip?-p.vx:p.vx)/(v||1), sy=(flip?-p.vy:p.vy)/(v||1), hz=Math.sin(V.ph*12.57)*.012*Math.min(1,v/4); V.sw=V.sw||[0,0]; V.sw=[V.sw[0]+(-(sx*V.R[0]+sy*V.R[1])*vv+hz-V.sw[0])*k,V.sw[1]+(-(sx*V.F[0]+sy*V.F[1])*vv-V.sw[1])*k]; }
+  V.br=br; V.J=joints(V.P,br);
+  if(p.role==='GK'&&V.plC&&V.plC.save&&!V.plC.walk){ const pl=V.plC, w=smo((pl.t-pl.tk+.15)/.11)*(1-smo((pl.t-pl.tk-.09)/.12)); if(w>0){ const K=KF(p), J=V.J, hx=pl.hit?pl.hit.x:pl.cx, X=(flip?-(hx-p.x):(hx-p.x))/K, sd=X*V.R[0]>=0?1:-1, T=[X*V.R[0],X*V.F[0]+.06,((pl.hit?pl.hit.z:pl.cz)*ZF/K-.94*p.z/K+.5*(.06*V.F[1]))/.94], low=!pl.dive&&pl.cz<.62;
+      const S0=low?(sd>0?'hpR':'hpL'):(sd>0?'sR':'sL'), Md=low?(sd>0?'kR':'kL'):(sd>0?'eR':'eL'), En=low?(sd>0?'aR':'aL'):(sd>0?'wR':'wL'), l1=low?THI:UPA, l2=low?SHN:FOA, d=vsub(T,J[S0]), L0=vlen(d), mxl=l1+l2-.03; let sh=[0,0,0]; if(L0>mxl) sh=vmul(d,(L0-mxl)/L0); sh=[sh[0]*w,0,Math.max(-.35,sh[2])*w];
+      for(const k in J) J[k]=[J[k][0]+sh[0],J[k][1],Math.max(.05,J[k][2]+sh[2])]; const tg=vmix(J[En],T,w), old=J[Md], r=ik3(J[S0],tg,l1,l2,vsub(old,vmix(J[S0],J[En],.5))); J[Md]=r[0]; J[En]=r[1]; } }
+  if(V.B&&ball.holder===p&&ball.mode==='held') V.hb=ballHand(p,V);
+  let hd=p.ref||p.down>0?0:Math.atan2((flip?-(ball.y-p.y):ball.y-p.y),(flip?-(ball.x-p.x):ball.x-p.x))-V.a; hd=clamp(Math.atan2(Math.sin(hd),Math.cos(hd)),-1.0,1.0); if(p.shot) hd=0; V.ha=(V.ha||0)+(hd-(V.ha||0))*(1-Math.exp(-dt*9)); }
+function drawRig(p){ const V=p.V, J=V.J, F=V.F, R=V.R, T=p.ref?REFKIT:TEAMS[p.team], gk=p.role==='GK', c=ctx, mono=MODE==='shadow', refl=MODE==='reflect';
+  const px=flip?20-p.x:p.x, py=flip?40-p.y:p.y; if(py<vis[0]-1||py-3.6>vis[1]) return; const K=KF(p), z=p.z/K, sk=p.skin, shirt=gk?T.gk:T.shirt, trim=gk?T.gkTrim:T.trim, shorts=gk?T.gkTrim:T.shorts, br=V.br, OUT='#131a2b', BW=.027;
+  const rn2=rr(p.num*53+p.team*11+5); rn2(); const rn=rr(p.num*31+p.team*7+3), lw=p.role==='PV'?1.17:gk?1.06:(p.role==='LW'||p.role==='RW')?.95:1, beard=rn()<.38, band=rn()<.16, kneeP=rn()<.4, slv=rn()<.2||gk;
+  const pr=j=>{ const X=j[0]*R[0]+j[1]*F[0], D=j[0]*R[1]+j[1]*F[1], u=j[2]+z; return mono?[X+u*.40,D*.5-u*.17,D]:refl?[X,D*.5+u*.62,D]:[X,D*.5-u*.94,D]; }, Q={}; for(const k in J) Q[k]=pr(J[k]);
+  c.save(); c.translate(px,py); c.scale(K,K); c.lineCap='round'; c.lineJoin='round'; const mx=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const segB=(a,b,w,col)=>{ c.lineCap='butt'; c.strokeStyle=mono?'#000':col; c.lineWidth=w; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke(); c.lineCap='round'; };
+  const seg=(pts,w,col)=>{ c.strokeStyle=mono?'#000':col; c.lineWidth=w; c.beginPath(); c.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); if(pts.length===2&&Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1])<.004) c.lineTo(pts[1][0]+.004,pts[1][1]); c.stroke(); };
+  const DIM='rgba(6,8,34,.24)', LIT='rgba(255,255,255,.20)';
+  const hand=(E,Wr,side,far,mode)=>{ let ux=Wr[0]-E[0], uy=Wr[1]-E[1], n=Math.hypot(ux,uy); if(n<.07){ ux=ux*.5; uy=(J[side>0?'wR':'wL'][2]>J[side>0?'eR':'eL'][2]?-1:1)*.1; n=Math.hypot(ux,uy)||1; } ux/=n; uy/=n; const nx=-uy, ny=ux, tm=((Q.C[0]-Wr[0])*nx+(Q.C[1]-Wr[1])*ny)>=0?1:-1, at=(a,b)=>[Wr[0]+ux*a+nx*b,Wr[1]+uy*a+ny*b], col=far?shade2(sk,-.16):sk, dk=shade2(sk,-.30);
+    const len=mode==='open'?.092:mode==='grip'?.080:.046, sp=mode==='open'?.017:mode==='grip'?.020:.002, L2=[]; for(const [k,q] of [[-1.5,.80],[-.5,1],[.5,.97],[1.5,.80]]) L2.push([at(.066,k*.0215),at(.066+len*q,k*(.0215+sp)),.027]);
+    const th=mode==='open'?[at(.012,tm*.034),at(.058,tm*.086),.031]:mode==='grip'?[at(.012,tm*.034),at(.062,tm*.082),.031]:[at(.012,tm*.030),at(.066,tm*.046),.031], pm=[at(-.012,0),at(.058,0),.084];
+    for(const s of [pm,th,...L2]) seg([s[0],s[1]],s[2]+BW*1.5,OUT); seg([th[0],th[1]],th[2],col); for(const s of L2) seg([s[0],s[1]],s[2],col); seg([pm[0],pm[1]],pm[2],col);
+    if(mode==='rest') for(const k of [-1,0,1]) seg([at(.072,k*.0215),at(.104,k*.0215)],.008,dk); else for(const k of [-1,0,1]) seg([at(.060,k*.0215),at(.078,k*.0225)],.007,dk); };
+  const arm=(S,E,Wr,far,side)=>{ if(mono){ seg([S,E],.128*lw,'#000'); seg([E,Wr],.100*lw,'#000'); const a=[Wr[0]+(Wr[0]-E[0])*.3,Wr[1]+(Wr[1]-E[1])*.3]; seg([Wr,a],.075,'#000'); return; }
+    const jw=J[side>0?'wR':'wL'], spd=Math.hypot(p.vx,p.vy), mode=V.B&&(V.B.hand===side||V.B.mid)?'grip':(gk||p.block>0||jw[2]>1.02||(spd<3.4&&attTeam()!==p.team&&phase==='play')||(ball.mode==='pass'&&ball.passTo===p)||V.thr<.3||(p.shot&&p.shot.released))?'open':'rest';
+    seg([mx(S,E,.30),E,Wr],.118*lw+BW*2,OUT); if(!refl) hand(E,Wr,side,far,mode); else seg([Wr,[Wr[0]+(Wr[0]-E[0])*.3,Wr[1]+(Wr[1]-E[1])*.3]],.08,sk);
+    if(!slv) segB(mx(S,E,.42),mx(S,E,.84),.180*lw+BW*2,OUT); if(!far) seg([S,mx(S,E,.55)],.165*lw+.026,'rgba(6,8,34,.22)');
+    seg([S,E],.128*lw,slv?shirt:sk); seg([E,mx(E,Wr,.45)],.108*lw,slv?shirt:sk); seg([E,Wr],.088*lw,slv?shirt:sk); if(!slv){ const cu=mx(S,E,.80), c0=mx(S,E,.70); seg([S,S],.165*lw,shirt); segB(S,cu,.165*lw,shirt); segB(mx(S,E,.45),cu,.180*lw,shirt); segB(c0,cu,.182*lw,trim); } else seg([S,mx(S,E,.5)],.155,shirt);
+    if(far) seg([mx(S,E,.1),E,Wr],.100,DIM); else seg([[mx(S,E,.2)[0]-.03,mx(S,E,.2)[1]-.02],[mx(S,E,.9)[0]-.03,mx(S,E,.9)[1]-.02]],.03,LIT); };
+  const leg=(H,Kn,A,far,right)=>{ const fd=[F[0]*.15,F[1]*.5*.15], heel=[A[0]-fd[0]*.45,A[1]+(refl?-.045:.045)-fd[1]*.45], toe=[A[0]+fd[0],A[1]+(refl?-.045:.045)+fd[1]];
+    if(!mono){ seg([mx(H,Kn,.32),Kn,A],.138*lw+BW*2,OUT); seg([heel,toe],.098+BW*1.8,OUT); }
+    seg([H,Kn],.178*lw,gk||p.ref&&0?shorts:sk); seg([Kn,A],.128*lw,gk?shorts:sk); if(mono){ seg([heel,toe],.1,'#000'); return; }
+    if(!gk){ segB(mx(H,Kn,.3),mx(H,Kn,.74),.226*lw+BW*2,OUT); seg([H,H],.205*lw,shorts); segB(H,mx(H,Kn,.72),.216*lw,shorts); segB(mx(H,Kn,.4),mx(H,Kn,.72),.226*lw,shorts); segB(mx(Kn,A,.30),A,.134*lw,T.sock); seg([mx(Kn,A,.5),A],.132*lw,T.sock); } else seg([H,mx(H,Kn,.4)],.19,shorts);
+    if(!gk){ const a=mx(Kn,A,.26), b2=mx(Kn,A,.52), ox=-F[0]*.022, oy=-F[1]*.011; seg([[a[0]+ox,a[1]+oy],[b2[0]+ox,b2[1]+oy]],.128*lw,T.sock); }
+    if(far) seg([mx(H,Kn,.15),Kn,A],.13,DIM); else { const a=mx(H,Kn,.6), b=mx(H,Kn,.95); seg([[a[0]-.035,a[1]],[b[0]-.035,b[1]]],.03,LIT); }
+    seg([heel,toe],.090,'#f4f5f8'); seg([[heel[0],heel[1]+.03],[toe[0],toe[1]+.03]],.022,'#39415a'); seg([mx(heel,toe,.35),mx(heel,toe,.6)],.035,trim==='#ffffff'?shirt:trim); };
+  const hull=q=>{ const s=q.map(a=>[a[0],a[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]), x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]), H=pts=>{ const h=[]; for(const p of pts){ while(h.length>1&&x(h[h.length-2],h[h.length-1],p)<=0) h.pop(); h.push(p); } h.pop(); return h; }; return H(s).concat(H(s.slice().reverse())); };
+  const nrm=v=>vmul(v,1/vlen(v)), crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const R0=nrm(vsub(J.sR,J.sL)), H0=nrm(vsub(J.hpR,J.hpL)), UP=nrm(vsub(J.C,J.hip)), bz=1+(br-1)*.8, NP=MODE==='body'?16:9;
+  const sw=V.sw||[0,0], ring=(u,hw,hd,off,t,sk2=0,wv=0)=>{ const r=nrm(vmix(H0,R0,t)), f=crs(UP,r), o=vadd(vadd(vadd(J.hip,vmul(UP,u)),vmul(f,off)),[sw[0]*sk2,sw[1]*sk2,0]), a=[]; for(let i=0;i<NP;i++){ const q=i/NP*6.2832, cq=Math.cos(q), sq=Math.sin(q); a.push(pr(vadd(o,vadd(vadd(vmul(r,hw*br*Math.sign(cq)*Math.pow(Math.abs(cq),.8)),vmul(f,hd*bz*Math.sign(sq)*Math.pow(Math.abs(sq),.8))),wv?vmul(UP,wv*Math.sin(q*3+p.num+V.ph*12.57)):[0,0,0])))); } return a; };
+  const shell=rs=>{ const P2=new Path2D(); for(let i=1;i<rs.length;i++){ hull(rs[i-1].concat(rs[i])).forEach((q,k)=>k?P2.lineTo(q[0],q[1]):P2.moveTo(q[0],q[1])); P2.closePath(); } return P2; };
+  const body=()=>{ const rs=[ring(-.095,.178,.122,-.004,0,1,.004),ring(.02,.171,.116,.004,.15,.7),ring(.15,.166,.112,.008,.45,.35),ring(.31,.193,.134,.014,.9,.08),ring(.42,.204,.128,.002,1),ring(.490,.176,.100,-.008,1),ring(.535,.110,.070,-.012,1),ring(.565,.070,.058,-.010,1)], hp=[ring(-.19,.186,.124,0,0,.5),ring(.0,.168,.112,0,0)], shp=shell(rs), hps=shell(hp);
+    const pt=(P2,lw,col)=>{ c.fillStyle=c.strokeStyle=mono?'#000':col; c.lineWidth=lw; c.fill(P2); c.stroke(P2); };
+    if(!mono){ pt(hps,.03+BW*2,OUT); pt(shp,.02+BW*2,OUT); }
+    pt(hps,.03,shorts); pt(shp,.02,shirt); if(mono) return;
+    const wl=mx(Q.hip,Q.C,.16), ux=(Q.sR[0]-Q.sL[0]), uy=(Q.sR[1]-Q.sL[1]), dx=(wl[0]-Q.C[0]), dy=(wl[1]-Q.C[1]);
+    c.save(); c.clip(shp);
+    if(T.check&&!gk){ c.save(); c.transform(ux,uy,dx,dy,Q.C[0],Q.C[1]); c.fillStyle=T.trim; for(let i=-4;i<4;i++)for(let j=-1;j<6;j++) if((i+j)&1) c.fillRect(i*.2,j*.22-.1,.2,.22); c.restore(); }
+    const xs=rs[3].concat(rs[0]).map(q=>q[0]), x0=Math.min(...xs), x1=Math.max(...xs), g=c.createLinearGradient(x0,0,x1,0); g.addColorStop(0,'rgba(5,7,34,.16)'); g.addColorStop(.20,'rgba(255,255,255,.17)'); g.addColorStop(.50,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(5,7,34,.38)'); c.fillStyle=g; c.fillRect(x0-.2,-3,x1-x0+.4,4);
+    if(!refl){ // folder i stoffet og skygge ved kanten
+      const low=rs[0].slice().sort((a,b)=>b[1]-a[1]).slice(0,NP>>1).sort((a,b)=>a[0]-b[0]); 
+      const at=(i,k)=>rs[i][((k%NP)+NP)%NP], fold=(a,m,b,w,col)=>{ c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(a[0],a[1]); c.quadraticCurveTo(m[0],m[1],b[0],b[1]); c.stroke(); }, L0=low[0], L9=low[low.length-1], TL=mx(rs[4].reduce((a,b)=>b[0]<a[0]?b:a),Q.C,.18), TR=mx(rs[4].reduce((a,b)=>b[0]>a[0]?b:a),Q.C,.18), wst=mx(Q.hip,Q.C,.30), S1='rgba(5,7,34,.13)', S2='rgba(255,255,255,.13)';
+      fold(TL,mx(TL,wst,.30),mx(TL,wst,.52),.020,S1); fold(TR,mx(TR,wst,.28),mx(TR,wst,.48),.020,S1); fold(mx(wst,L0,.80),mx(wst,L0,.45),mx(wst,mx(L0,L9,.35),.35),.020,S1); fold(mx(wst,L9,.85),mx(wst,L9,.5),mx(wst,mx(L0,L9,.6),.42),.018,S1); fold(mx(wst,mx(L0,L9,.5),.95),mx(wst,mx(L0,L9,.52),.7),mx(wst,mx(L0,L9,.46),.5),.016,S2);
+      // kun nummer bagpå: ligger på ryggens flade og drejer med kroppen
+      const rr0=nrm(vmix(H0,R0,.85)), ff=crs(UP,rr0), vis=-(ff[0]*R[1]+ff[1]*F[1])*.94-ff[2]*.5; if(!p.ref&&vis>.22){ const o=pr([0,0,0]), li=v=>{ const q=pr(v); return [q[0]-o[0],q[1]-o[1]]; }, m=pr(vadd(vadd(J.hip,vmul(UP,.285)),vmul(ff,-.125*bz))), X=li(rr0), Y=li(vmul(UP,-1)); c.save(); c.transform(X[0],X[1],Y[0],Y[1],m[0],m[1]); const s2=String(p.num); c.font='700 .345px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=.035; c.strokeStyle='rgba(8,12,28,.35)'; c.strokeText(s2,0,.01); c.fillStyle=gk?'#fff':T.num; c.fillText(s2,0,.01); c.restore(); } }
+    c.restore(); if(!refl){ const col=rs[7].concat([rs[7][0]]); seg(col,.020,trim); } };
+  const head=()=>{ const h=Q.head, a=V.a+(V.ha||0), hx=Math.cos(a), hy=Math.sin(a), rh=.146, st=p.hs||'s', bd2=p.bd||'0'; if(mono||refl){ c.fillStyle='#000'; c.beginPath(); c.arc(h[0],h[1],rh,0,7); c.fill(); return; }
+    const el=(x,y,a2,b2,col)=>{ c.fillStyle=col; c.beginPath(); c.ellipse(x,y,a2,b2,0,0,7); c.fill(); }, tl=Math.atan2(h[0]-Q.C[0],-(h[1]-Q.C[1])), hr=p.hair, bald=st==='b', buzz=st==='q', curly=st==='c';
+    const loc2=()=>{ c.translate(h[0],h[1]); if(Math.abs(tl)>.45) c.rotate(tl*.85); }, bumps=curly?[-2.9,-2.4,-1.95,-1.5,-1.1,-.65,-.2]:[];
+    c.save(); loc2(); if(st==='l'&&hy<.75) el(-hx*.15,.0-Math.max(0,-hy)*-.02,.060+BW,.060+BW,OUT); el(0,0,rh+BW,rh+BW,OUT); for(const q of bumps) el(Math.cos(q)*.13,Math.sin(q)*.13,.042+BW,.042+BW,OUT); c.restore();
+    seg([mx(Q.C,Q.neck,.85),mx(Q.neck,h,.55)],.125,shade2(sk,-.13));                 // halsen går helt op i hovedet, uden sort kant
+    c.save(); loc2(); if(st==='l'&&hy<.75) el(-hx*.15,0,.060,.060,hr); for(const q of bumps) el(Math.cos(q)*.13,Math.sin(q)*.13,.042,.042,hr);
+    c.save(); c.beginPath(); c.arc(0,0,rh,0,7); for(const q of bumps){ c.moveTo(Math.cos(q)*.13+.04,Math.sin(q)*.13); c.arc(Math.cos(q)*.13,Math.sin(q)*.13,.04,0,7); } c.clip();
+    c.fillStyle=bald?sk:buzz?mixHex(hr,sk,.28):hr; c.fillRect(-.2,-.2,.4,.4);
+    if(hy<-.3) el(0,.158,.075,.040,sk);
+    if(hy>-.55){ const fx=hx*.052, fy=.026+hy*.012, fr2=.119*(.80+.20*Math.max(0,hy)); if(!bald) el(fx,fy,fr2,.119,sk);
+      if(st==='w'){ c.fillStyle=hr; c.beginPath(); c.moveTo(fx-.13,-.10); c.lineTo(fx+.13,-.10); c.lineTo(fx+.12,-.018); c.quadraticCurveTo(fx+.02,-.075,fx-.12,-.040); c.closePath(); c.fill(); }
+      if(bd2!=='0'){ c.save(); c.beginPath(); c.ellipse(bald?hx*.03:fx,fy,bald?.14:fr2,bald?.14:.119,0,0,7); c.clip(); c.globalAlpha=bd2==='F'?.92:.34; c.fillStyle=bald&&hr==='#a7a39b'?'#5a4a3e':hr; c.beginPath(); c.moveTo(-.2,.052); c.quadraticCurveTo(fx+hx*.05,.072,.2,.052); c.lineTo(.2,.2); c.lineTo(-.2,.2); c.closePath(); c.fill(); c.restore(); if(bd2==='F'&&hy>-.1){ c.strokeStyle='rgba(120,50,45,.75)'; c.lineWidth=.013; c.beginPath(); c.moveTo(fx+hx*.05-.026*Math.max(.3,hy),.094); c.lineTo(fx+hx*.05+.026*Math.max(.3,hy),.094); c.stroke(); } } }
+    if(p.hb2||band&&!p.look){ c.fillStyle=p.hb2?'#15181f':trim; c.fillRect(-.2,-.076,.4,.032); }
+    const g=c.createLinearGradient(-.15,0,.15,0); g.addColorStop(0,'rgba(255,255,255,.10)'); g.addColorStop(.5,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(5,7,34,.20)'); c.fillStyle=g; c.fillRect(-.2,-.2,.4,.4); c.restore();
+    if(hy>-.5){ const bl=((time*.31+p.num*.137+(p.team+1)*.41)%1)<.02; for(const q of [-1,1]){ const an=a+q*.46, dp=Math.sin(an); if(dp<.02) continue; const ex=Math.cos(an)*.104, w=.036*(.55+.45*Math.min(1,dp*1.25)), hh=bl?.010:.044; c.fillStyle='#1c1614'; c.beginPath(); c.roundRect(ex-w/2,.010-hh/2+(bl?.01:0),w,hh,.010); c.fill(); } }
+    c.restore(); };
+  const dA=(E,Wr)=>E[2]*.4+Wr[2]*.6+.015, parts=[[ -.001*0+Q.hip[2]*.0-.0,()=>{},0]];
+  parts.length=0; const armR=dA(Q.eR,Q.wR), armL=dA(Q.eL,Q.wL), lR=Q.kR[2]*.5+Q.aR[2]*.5, lL=Q.kL[2]*.5+Q.aL[2]*.5, bd=(Q.C[2]+Q.hip[2])/2;
+  parts.push([Math.min(lR-.5,bd-.02),()=>leg(Q.hpR,Q.kR,Q.aR,lR<lL,true)],[Math.min(lL-.5,bd-.02),()=>leg(Q.hpL,Q.kL,Q.aL,lL<=lR,false)],[bd,body],[Q.head[2]+.02+(Q.head[2]>=bd-.12?.02:-.0),head],[armR,()=>arm(Q.sR,Q.eR,Q.wR,armR<bd,1)],[armL,()=>arm(Q.sL,Q.eL,Q.wL,armL<bd,-1)]);
+  // bolden i hånden
+  if(V.B&&ball.holder===p&&ball.mode==='held'){ let b,d; const ext=(E,Wr)=>[0,1,2].map(i=>Wr[i]+(Wr[i]-E[i])*.36);
+    if(V.B.at){ const l=pr([V.B.at[0],V.B.at[1],V.B.at[2]-p.z]); b=l; d=l[2]+.05; if(!mono&&!refl){ const g=[l[0],V.B.at[0]*R[1]*.5+V.B.at[1]*F[1]*.5]; c.fillStyle='rgba(3,6,24,.35)'; c.beginPath(); c.ellipse(g[0],g[1]+.02,.11,.05,0,0,7); c.fill(); } }
+    else if(V.B.mid){ const m=vmix(J.wR,J.wL,.5); m[1]+=.05; b=pr(m); d=b[2]+.12; }
+    else { const E=V.B.hand>0?J.eR:J.eL, Wr=V.B.hand>0?J.wR:J.wL; b=pr(ext(E,Wr)); d=(V.B.hand>0?armR:armL)+.01; }
+    { const u=VB.c&&VB.holder===p?(time-VB.c.t)/.16:1; if(!mono&&!refl&&u<1) b=[((flip?20-VB.x:VB.x)-px)/K,((flip?40-VB.y:VB.y)-py-VB.z*ZF)/K]; }
+    parts.push([d,()=>{ if(mono){ c.fillStyle='#000'; c.beginPath(); c.arc(b[0],b[1],.10,0,7); c.fill(); } else { newBall(b[0],b[1],.105); if(!refl&&!(VB.c&&VB.holder===p&&time-VB.c.t<.16)) for(const [E,Wr,on] of [[Q.eR,Q.wR,V.B.hand===1||V.B.mid],[Q.eL,Q.wL,V.B.hand===-1||V.B.mid]]){ if(!on) continue; const vx=b[0]-Wr[0], vy=b[1]-Wr[1], n=Math.hypot(vx,vy)||1, ux=vx/n, uy=vy/n; if(n<.10) continue; for(const k of [-1,1]){ const a=[Wr[0]+ux*(n-.085)-uy*k*.062,Wr[1]+uy*(n-.085)+ux*k*.062], q=[Wr[0]+ux*(n-.012)-uy*k*.088,Wr[1]+uy*(n-.012)+ux*k*.088]; seg([a,q],.028+.034,OUT); seg([a,q],.030,sk); } } } }]); }
+  parts.sort((a,b)=>a[0]-b[0]); for(const q of parts) q[1](); c.restore();
+  if(MODE!=='body'||NOLAB) return;
+  const top=py-(p.z+0)*.94-2.02*K, lab=(t,col,y)=>{ c.font='700 .44px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; const w=c.measureText(t).width+.36, lx=clamp(px,w/2-.35,20.35-w/2); c.fillStyle='rgba(7,12,24,.80)'; c.beginPath(); c.roundRect(lx-w/2,y-.29,w,.56,.14); c.fill(); c.fillStyle=col; c.fillText(t,lx,y+.01); };
+  const nm=p.num+(p.name?' '+p.name.toUpperCase():''); if(gk&&p!==ctrl) lab(nm,'#eef3ff',py<20?py+.62:top-.25); if(p===ctrl) lab(nm,'#ffc64a',top-(p.shot||p.block>0?.75:.35));
+}
+const mixHex=(a,b,t)=>{ const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), A=f(a), B=f(b); return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join()+')'; };
+let NOLAB=false; const shade2=(h,k)=>h[0]==='#'&&h.length===7?shade(h,k):h;
+
+function drawNewBall(){ const X=q=>flip?20-q.x:q.x, Y=q=>flip?40-q.y:q.y, h=VB.h, sp=Math.hypot(ball.vx,ball.vy); if(h.length>1&&(ball.mode==='shot'||ball.mode==='pass')&&sp>12){ ctx.lineCap='round'; const T=ball.mode==='shot'?.075:.035, k=ball.mode==='shot'?Math.min(1,(sp-10)/15):.4; for(let i=1;i<h.length;i++){ const w=1-(time-h[i].t)/T; if(w<=0||h[i-1].m!==ball.mode) continue; ctx.strokeStyle=`rgba(255,250,235,${.5*k*w})`; ctx.lineWidth=.05+.17*w; ctx.beginPath(); ctx.moveTo(X(h[i-1]),Y(h[i-1])-h[i-1].z*ZF); ctx.lineTo(X(h[i]),Y(h[i])-h[i].z*ZF); ctx.stroke(); } }
+  newBall(X(VB),Y(VB)-VB.z*ZF,.125*(1+Math.min(.3,Math.max(0,VB.z-.1)*.06))); }
+
+
+function drawFloor(){ if(NEW){ newFloor(); preLayers(); return; }
   const F=FLOORS[floorKey];
   ctx.fillStyle=F.out; ctx.fillRect(-60,-60,140,160);
   // tilskuere
@@ -1717,7 +2139,7 @@ function drawFloor(){
   for(const yy of [19.3,20.6]){ ctx.fillStyle='#8a93a6'; ctx.fillRect(20.8,yy,0.55,0.36); ctx.fillStyle='#e8b48c'; ctx.beginPath(); ctx.arc(21.07,yy-0.04,0.12,0,7); ctx.fill(); }
 }
 const P=(x,y,z)=>[x,y-z*ZF];
-function drawGoal(gi){ // gi = mål i visningen (0 = øverst)
+function drawGoal(gi){ if(NEW) return newGoal(gi); // gi = mål i visningen (0 = øverst)
   const gy=gi===0?0:40, dir=gi===0?-1:1, g=goals[flip?1-gi:gi];
   const sh=g.shake>0?Math.sin(time*70)*g.shake*0.06:0;
   const net=()=>{
@@ -1751,7 +2173,7 @@ function drawTrail(){ const tr=ball.trail; if(!tr||tr.length<2) return; ctx.line
   for(let i=1;i<tr.length;i++){ const a=tr[i-1], c=tr[i], A=P(flip?20-a[0]:a[0],flip?40-a[1]:a[1],a[2]), B=P(flip?20-c[0]:c[0],flip?40-c[1]:c[1],c[2]);
     ctx.strokeStyle=`rgba(255,240,200,${0.5*i/tr.length})`; ctx.lineWidth=0.06+0.08*i/tr.length; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); } }
 let ballSpin=0;
-function drawBallAt(x,y,r=0.14){
+function drawBallAt(x,y,r=0.14){ if(NEW) return newBall(x,y,r*1.05);
   ctx.fillStyle='#f6f2e4'; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
   ctx.save(); ctx.translate(x,y); ctx.rotate(ballSpin); ctx.translate(-x,-y);  // bolden roterer
   ctx.strokeStyle='#2a5fa8'; ctx.lineWidth=r*0.32; ctx.beginPath(); ctx.arc(x-r*0.4,y,r*0.75,-0.9,0.9); ctx.stroke();
@@ -1809,14 +2231,14 @@ function gkPose(p,pl,f){
   }
   return toL(S);
 }
-function drawPlayer(p){
+function drawPlayer(p){ if(NEW) return drawRig(p);
   const px=flip?20-p.x:p.x, py=flip?40-p.y:p.y, f=flip?-p.face:p.face;
   const T=p.ref?REFKIT:TEAMS[p.team], gk=p.role==='GK';
   const ds=(1+clamp((py-camY)*0.004,-0.04,0.04))*(p.ref?1:1+clamp((hgt(p)-190)/400,-0.03,0.04)); // dybde og spillerens højde                         // svag dybde: lidt større tæt på kameraet
   const shirt=gk?T.gk:T.shirt, trim=gk?T.gkTrim:T.trim, shorts=gk?T.gkTrim:T.shorts;
   // skygge
-  ctx.fillStyle='rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(px,py+0.03,Math.max(0.18,0.38-p.z*0.12)*ds,0.13*ds,0,0,7); ctx.fill();
-  if(p===ctrl){ ctx.strokeStyle='#f5b83d'; ctx.lineWidth=0.07; ctx.beginPath(); ctx.ellipse(px,py+0.03,0.55,0.22,0,0,7); ctx.stroke(); }
+  if(!NEW) ctx.fillStyle='rgba(0,0,0,.28)', ctx.beginPath(), ctx.ellipse(px,py+0.03,Math.max(0.18,0.38-p.z*0.12)*ds,0.13*ds,0,0,7), ctx.fill();
+  if(p===ctrl&&!NEW){ ctx.strokeStyle='#f5b83d'; ctx.lineWidth=0.07; ctx.beginPath(); ctx.ellipse(px,py+0.03,0.55,0.22,0,0,7); ctx.stroke(); }
   let rot=0, lift=p.z, ox=0, oy=0;
   const s=Math.sin(p.phase), c=Math.cos(p.phase), run=p.run;
   let lf=[-0.09+s*0.26*run,-Math.max(0,c)*0.13*run], rf=[0.09-s*0.26*run,-Math.max(0,-c)*0.13*run];
@@ -1944,13 +2366,13 @@ function render(){
   ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*(VW/2-(10-sx)*SC),DPR*(VH*0.44-(camY-sy)*SC));
   drawFloor();
   // boldskygge
-  const bx=flip?20-ball.x:ball.x, by=flip?40-ball.y:ball.y;
+  const _b=NEW&&ball.mode!=='held'?VB:ball, bx=flip?20-_b.x:_b.x, by=flip?40-_b.y:_b.y;
   if(ball.mode!=='held'){ const zz=Math.max(0,ball.z-0.1), sk=1-Math.min(0.55,zz*0.14); ctx.fillStyle=`rgba(0,0,0,${0.32*(1-Math.min(0.6,zz*0.16))})`; ctx.beginPath(); ctx.ellipse(bx,by,0.15*sk,0.075*sk,0,0,7); ctx.fill(); } // skyggen skrumper, når bolden er højt oppe
   const ents=players.concat(refs).map(p=>({y:flip?40-p.y:p.y,f:()=>drawPlayer(p)}));
   ents.push({y:-0.001,f:()=>drawGoal(0)},{y:40.001,f:()=>drawGoal(1)});
   // det nederste mål er nærmest kameraet: bolden foran mållinjen skal tegnes oven på nettet, bolden inde i nettet bagved
   const bKey=by>38&&by<40?40.002:by>40&&by<41.5?39.999:by;
-  if(ball.mode!=='held') ents.push({y:bKey,f:()=>{ drawTrail(); drawShotStreak();
+  if(ball.mode!=='held') ents.push({y:bKey+(NEW?.12:0),f:()=>{ if(NEW) return drawNewBall(); drawTrail(); drawShotStreak();
     const bsp=Math.hypot(ball.vx,ball.vy); if(bsp>13&&ball.mode==='pass'){ const ux=(flip?-ball.vx:ball.vx)/bsp, uy=(flip?-ball.vy:ball.vy)/bsp, k=Math.min(1,(bsp-13)/10); // fartslør ved hårde skud
       for(let i=3;i>=1;i--){ ctx.fillStyle=`rgba(246,242,228,${0.16*k*(4-i)/3})`; ctx.beginPath(); ctx.arc(bx-ux*i*0.13,by-uy*i*0.13-(ball.z-ball.vz*i*0.006)*ZF,0.13,0,7); ctx.fill(); } }
     drawBallAt(bx,by-ball.z*ZF,0.14*(1+Math.min(0.35,Math.max(0,ball.z-0.1)*0.07))); }}); // bolden bliver lidt større, jo højere den er
