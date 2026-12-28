@@ -2,6 +2,17 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.32.0 – 2026-12-29 – VM 2027
+- Ny turnering direkte fra hovedmenuen: VM 2027 i Tyskland med alle 32 hold, de rigtige 8 puljer, haller og spilledage
+- Rigtigt format: top 3 går videre til 4 mellemrundegrupper (point tages med), kvartfinaler, semifinaler, placeringskampe, bronzekamp og finale. Nr. 4 spiller Presidents Cup
+- 17 nye hold. Uruguay, Kuwait, Tyrkiet og Grækenland følger IHF's foreløbige VM-lister med officiel højde og vægt. De øvrige 13 er sat ud fra kendskab og er ikke tjekket mod listerne. Rygnumre på nye hold og detaljer i trøjer er skøn
+- Danmarks trup følger udtagelsen 17. december 2026. Øvrige EM-hold bruger EM 2026-truppen
+- Seks haller med hver sin tribune, farver, lysbånd, tag og bander: München, Stuttgart, Kiel, Magdeburg, Hannover og Köln. Kapacitet og navne er rigtige, sædefarver og detaljer er en fortolkning
+- Kameraet starter over hallen og dykker ned gennem taget, og det viser hele hallen i pausen og efter kampen
+- Tribunerne kan ses hele vejen rundt og fylder mere, når der angribes
+- Målmanden jubler ikke længere, så spillet stopper ikke efter en redning
+- Testet i simulation, ikke på iPhone
+
 ## v0.31.0 – 2026-12-29 – Fløjspil, nye bevægelser og landsholdsspillere
 - Fløjspil: forsvarets fløj trækker nogle gange ind og hjælper, og angriberens fløj starter sit løb og spilles i løb. Bliver han lukket af, spilles bolden ud igen
 - Skrueskud kun nede fra hjørnet og oftest langt i målet. Fløjen sætter altid af uden for stregen
