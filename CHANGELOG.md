@@ -2,6 +2,17 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.31.0 – 2026-12-29 – Fløjspil, nye bevægelser og landsholdsspillere
+- Fløjspil: forsvarets fløj trækker nogle gange ind og hjælper, og angriberens fløj starter sit løb og spilles i løb. Bliver han lukket af, spilles bolden ud igen
+- Skrueskud kun nede fra hjørnet og oftest langt i målet. Fløjen sætter altid af uden for stregen
+- Målmanden går nogle gange ud og møder fløjen, og kun da kan der lobbes. Nogle lob går over eller forbi
+- Hopskud: tilløb, armen trækkes tilbage og holdes ude fra kroppen, og spilleren læner sig let til den side, han går udenom
+- To forsvarere kan blokere sammen, stregspiller og forsvarer kæmper om pladsen, og forsvaret kan erobre afleveringer
+- Målmanden løber hen til bolden og samler den op. Langt udkast gribes over hovedet i løb. Målmanden jubler efter store redninger
+- Mere realistiske ansigter og hår, nye tilskuere og et bredere mål
+- Startopstillingerne for de 10 bedste landshold ved EM 2026 har højde og vægt fra EHF's officielle trupper samt eget ansigt, hår og skæg. 21 af de 70 er skøn, og ingen er tjekket mod billeder
+- Testet i simulation, ikke på iPhone
+
 ## v0.30.0 – 2026-12-28 – Ny grafik og nye bevægelser
 - Spillerne er tegnet helt om: rigtige arme, ben og hænder, trøjer med ærmer og krave, kun nummer på ryggen og ansigter i samme enkle stil som Sensible
 - Udseende (hud, hår og skæg) er sat for landsholdenes startopstillinger. Ca. 70 spillere er sat ud fra kendskab, resten er skøn og ikke tjekket mod billeder
