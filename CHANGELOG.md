@@ -2,6 +2,9 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.32.1 – 2026-12-29 – Rettet form på hallerne
+- Tribunerne buler ikke længere nedad bag det øverste mål. Enderne er lige med runde hjørner i alle haller
+
 ## v0.32.0 – 2026-12-29 – VM 2027
 - Ny turnering direkte fra hovedmenuen: VM 2027 i Tyskland med alle 32 hold, de rigtige 8 puljer, haller og spilledage
 - Rigtigt format: top 3 går videre til 4 mellemrundegrupper (point tages med), kvartfinaler, semifinaler, placeringskampe, bronzekamp og finale. Nr. 4 spiller Presidents Cup

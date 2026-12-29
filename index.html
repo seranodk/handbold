@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.32.0</title>
+<title>Håndbold v0.32.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -219,7 +219,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.32.0';
+const VERSION='0.32.1';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -1974,7 +1974,7 @@ const AX=-1.35, AY0=-2.2, AY1=43.08;
 const arEnd=u=>1.42+.74*u, arSide=u=>1.25+.68*u, arLift=u=>.42*u;
 function arPoint(u,side,k){ // side 0 venstre,1 top,2 højre,3 bund; k = position langs siden i meter
   if(side===0) return [AX-arSide(u),k-arLift(u)]; if(side===2) return [20-AX+arSide(u),k-arLift(u)]; if(side===1) return [k,AY0-arEnd(u)]; return [k,AY1+arEnd(u)]; }
-function arCorner(c,u,a){ const L=c===0||c===3, T=c<2, x=(L?AX:20-AX)+(L?-1:1)*arSide(u)*Math.cos(a), y=(T?AY0-arEnd(u)*Math.sin(a):AY1+arEnd(u)*Math.sin(a))-arLift(u)*Math.cos(a); return [x,y]; }
+function arCorner(c,u,a){ const L=c===0||c===3, T=c<2, x=(L?AX:20-AX)+(L?-1:1)*arSide(u)*Math.cos(a), y=(T?AY0-arEnd(u)*Math.sin(a):AY1+arEnd(u)*Math.sin(a))-arLift(u)*(1-Math.sin(a)); return [x,y]; }   /* løftet aftager blødt mod enden, så hjørnet aldrig rager over midten */
 function arPath(g,u,corner){ g.beginPath(); const n=10, go=(p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);
   if(corner){ const P=[]; for(let i=0;i<=n;i++) P.push(arCorner(0,u,i/n*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(1,u,(1-i/n)*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(2,u,i/n*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(3,u,(1-i/n)*Math.PI/2)); P.forEach(go); g.closePath(); }
   else { go(arPoint(u,0,-1.6),0); go(arPoint(u,0,42.6),1); go(arPoint(u,1,-1.2),0); go(arPoint(u,1,21.2),1); go(arPoint(u,2,-1.6),0); go(arPoint(u,2,42.6),1); go(arPoint(u,3,-1.2),0); go(arPoint(u,3,21.2),1); } }
