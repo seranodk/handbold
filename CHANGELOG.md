@@ -2,6 +2,11 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.33.1 – 2026-12-29 – Lyde fra en rigtig sportshal
+- Jubel, klapsalver og hallens stemning er klippet fra en kamp spillet i en sportshal
+- Skohvin, når spillerne bremser hårdt og skifter retning
+- Bolden mod gulvet er optaget i en hal, og nettet er et rigtigt målnet fra basketball
+
 ## v0.33.0 – 2026-12-29 – Forlænget spilletid, straffekastkonkurrence, hallyde og VM-trupper
 - Uafgjort i slutspil: 2 × 5 minutter forlænget, om nødvendigt to gange, derefter fem straffekast til hvert hold og så parvis, til én vinder. Gælder VM, EM, Champions League og DM-slutspil. Kvartfinaler i Champions League går direkte til straffekast
 - Et tildelt straffekast kastes færdigt, selv om tiden er gået

@@ -50,9 +50,9 @@ Tilføj `#auto` til adressen for at se computer mod computer.
 
 ## Lyde
 Kun rigtige optagelser, lagt som base64 MP3 direkte i siden. Alle er CC0.
-- Bold, stolpe, net (stof), gribning (læder) og kropskontakt: Kenney (kenney.nl)
-- Publikum fra Freesound via github.com/joepio/godot-crowd-sound: itmightgetloud (829453, 829455, 829456), D.jones (528799), felix.blume (612131), Sandermotions (494362)
-- Klapsalver: Sandermotions (Freesound 277021)
-- Dommerfløjte: SpliceSound (Freesound 218318)
-- Horn: jacksonacademyashmore (Freesound 414208)
-- Stortromme: VSCO 2 Community Edition
+- Jubel, klapsalver, halstemning og skohvin: "High school basketball game with crowd noise", blurry_bear (Freesound 719952)
+- Bold mod halgulv: OBXJohn (Freesound 262508). Net: Hann90 (Freesound 518048)
+- Dommerfløjte i gymnastiksal: SpliceSound (Freesound 218318)
+- Stort publikum, dybt under jubelen, og råb: eguobyte (360703), itmightgetloud (829453, 829455), D.jones (528799), felix.blume (612131), Sandermotions (494362)
+- Horn: jacksonacademyashmore (Freesound 414208). Stortromme: VSCO 2 Community Edition
+- Stolpe, gribning og kropskontakt: Kenney (kenney.nl)
