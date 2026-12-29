@@ -2,6 +2,10 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.33.2 – 2026-12-29 – Målnet og ingen skohvin
+- Skohvin er fjernet, også fra stemningen i hallen
+- Ny netlyd optaget på et rigtigt målnet (fodbold). Jubel og fløjt kommer et øjeblik senere, så bolden i nettet kan høres
+
 ## v0.33.1 – 2026-12-29 – Lyde fra en rigtig sportshal
 - Jubel, klapsalver og hallens stemning er klippet fra en kamp spillet i en sportshal
 - Skohvin, når spillerne bremser hårdt og skifter retning
