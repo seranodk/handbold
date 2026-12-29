@@ -50,7 +50,8 @@ Tilføj `#auto` til adressen for at se computer mod computer.
 
 ## Lyde
 Kun rigtige optagelser, lagt som base64 MP3 direkte i siden. Alle er CC0.
-- Jubel, klapsalver og halstemning: "High school basketball game with crowd noise", blurry_bear (Freesound 719952)
+- Fuld arena: "Boston Garden Celtics Ambience 2", Douglas711 (Freesound 424297)
+- Jubel og klapsalver: "High school basketball game with crowd noise", blurry_bear (Freesound 719952)
 - Bold mod halgulv: OBXJohn (Freesound 262508). Målnet: Luisa_Sanchez, "soccer net" (Freesound 816989)
 - Dommerfløjte i gymnastiksal: SpliceSound (Freesound 218318)
 - Stort publikum, dybt under jubelen, og råb: eguobyte (360703), itmightgetloud (829453, 829455), D.jones (528799), felix.blume (612131), Sandermotions (494362)

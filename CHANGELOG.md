@@ -2,6 +2,11 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.33.3 – 2026-12-29 – Fuld arena og lavere fløjt
+- Publikum er bygget op på ny i stereo og flere lag med en optagelse fra en fyldt arena (TD Garden i Boston)
+- Hallen har et roligt og et vildt spor, som blandes efter spillet: angreb tæt på mål, kontra, skud, tætte slutminutter og mål
+- Længere og kraftigere jubel. Dommerfløjten er meget lavere
+
 ## v0.33.2 – 2026-12-29 – Målnet og ingen skohvin
 - Skohvin er fjernet, også fra stemningen i hallen
 - Ny netlyd optaget på et rigtigt målnet (fodbold). Jubel og fløjt kommer et øjeblik senere, så bolden i nettet kan høres
