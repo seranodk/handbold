@@ -2,6 +2,10 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.32.2 – 2026-12-29 – Kiel uden bjælker og roligere start på 2. halvleg
+- Bjælkerne i taget i Kiel vises ikke længere før kampen
+- Opgiverkastet i 2. halvleg tages 1 sekund senere, og uret venter så længe
+
 ## v0.32.1 – 2026-12-29 – Rettet form på hallerne
 - Tribunerne buler ikke længere nedad bag det øverste mål. Enderne er lige med runde hjørner i alle haller
 

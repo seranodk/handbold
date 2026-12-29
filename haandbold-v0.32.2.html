@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.32.1</title>
+<title>Håndbold v0.32.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -219,7 +219,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.32.1';
+const VERSION='0.32.2';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -650,7 +650,7 @@ function mkPlayer(t,role,num,i){
     inAreaOk:false,aiT:0,plan:null,lastFrom:null,skin:SKIN[(i*3+t*2)%SKIN.length],hair:HAIR[(i*5+t)%HAIR.length]});
 }
 
-function newMatch(){ koPend=null; refs=[];
+function newMatch(){ koHold=0; koPend=null; refs=[];
   setupTeams(); updateTeamsUI();
   players=[];
   for(const t of [0,1]) ROLES.forEach((r,i)=>players.push(mkPlayer(t,r,0,i)));
@@ -1675,6 +1675,7 @@ function step(dt){
   if(phase==='goal'){ phaseT-=dt; if(phaseT<=0&&restartFn){ const f=restartFn; restartFn=null; f(); } }
   if(clock<=0&&phase==='play'&&ball.mode!=='shot'){ clock=0; if(half===1) halfTime(); else endMatch(); return; }
   for(const q of players) if(q.freeKick&&(ball.holder!==q||q.shot&&q.shot.released)&&phase==='play'){ q.freeKick=false; q.fkT=0; }
+  if(koHold>0){ koHold-=dt; clock=matchLen; }
   if(phase==='half'){ phaseT-=dt; if(phaseT<=0){ secondHalf(); return; } }
   if(phase==='half'||phase==='over'){ // pause/slut: spillet står stille, spillerne går i stå
     for(const p of players){ const k=Math.pow(0.02,dt); p.vx*=k; p.vy*=k; p.x+=p.vx*dt; p.y+=p.vy*dt; p.run*=k; p.shot=null; p.tack=null; p.feint=null; p.z=0; }
@@ -2055,7 +2056,7 @@ function arenaLayer(){ const wide=VW/SC>23, S=Math.max(12,Math.min(SC*DPR,wide?3
 function drawArena(g,fr){ const L=arenaLayer(); const near=L.hi.length&&ZM>.97, part=(c,B)=>{ const y0=Math.max(B.y,vis[0]-.2), y1=Math.min(B.y+B.h,vis[1]+.2); if(y1<=y0) return; const k=c.height/B.h, sy=Math.floor((y0-B.y)*k), sh=Math.min(c.height-sy,Math.ceil((y1-y0)*k)+1); g.drawImage(c,0,sy,c.width,sh,B.x,B.y+sy/k,B.w,sh/k); };
   if(!near) part(L.lo[fr],AB); if(L.hi.length&&ZM>.8) L.HB.forEach((B,i)=>part(L.hi[fr][i],B)); return L; }
 // taget: ses i introen, hvor kameraet dykker ned gennem det
-function drawRoof(a){ const A=arNow(), g=ctx, k=1+(1-a)*.9; if(a<=0) return; g.save(); g.translate(10,18); g.scale(k,k); g.translate(-10,-18); g.globalAlpha=Math.min(1,a*1.25); g.lineCap='butt';
+function drawRoof(a){ const A=arNow(), g=ctx, k=1+(1-a)*.9; if(a<=0||A.roof==='wood') return;   /* Kiel: ingen bjælker hen over banen */ g.save(); g.translate(10,18); g.scale(k,k); g.translate(-10,-18); g.globalAlpha=Math.min(1,a*1.25); g.lineCap='butt';
   const beam=(x0,y0,x1,y1,c,w,step)=>{ const n=Math.hypot(x1-x0,y1-y0), ux=(x1-x0)/n, uy=(y1-y0)/n, px=-uy*w, py=ux*w; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=.42; g.beginPath(); g.moveTo(x0+px,y0+py+.5); g.lineTo(x1+px,y1+py+.5); g.stroke(); g.strokeStyle=c; g.lineWidth=.20; g.beginPath(); g.moveTo(x0+px,y0+py); g.lineTo(x1+px,y1+py); g.moveTo(x0-px,y0-py); g.lineTo(x1-px,y1-py); g.stroke(); g.lineWidth=.09; g.beginPath(); for(let i=0;i<n;i+=step){ g.moveTo(x0+ux*i+px,y0+uy*i+py); g.lineTo(x0+ux*(i+step/2)-px,y0+uy*(i+step/2)-py); g.lineTo(x0+ux*(i+step)+px,y0+uy*(i+step)+py); } g.stroke(); };
   const lamps=(y,c)=>{ for(let x=-2;x<=22;x+=4){ g.fillStyle=c; g.globalAlpha=.22*a; g.beginPath(); g.arc(x,y,.75,0,7); g.fill(); g.globalAlpha=Math.min(1,a*1.25); g.beginPath(); g.roundRect(x-.32,y-.14,.64,.28,.1); g.fill(); } };
   if(A.roof==='wood'){ for(let i=0;i<9;i++){ const y=-19+i*9.6; g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=.95; g.beginPath(); g.moveTo(-17,y+4.6); g.quadraticCurveTo(10,y-5.4,37,y+4.6); g.stroke(); g.strokeStyle='#8a5f38'; g.lineWidth=.72; g.beginPath(); g.moveTo(-17,y+4); g.quadraticCurveTo(10,y-6,37,y+4); g.stroke(); g.strokeStyle='#b98a58'; g.lineWidth=.14; g.beginPath(); g.moveTo(-17,y+3.75); g.quadraticCurveTo(10,y-6.25,37,y+3.75); g.stroke(); lamps(y-.8,'#fff2d0'); } }
@@ -2756,6 +2757,7 @@ function updateSubBan(){ const el=$('subBan'); if(!el) return; if(!subBan){ if(!
   el.innerHTML=`<span class="sw" style="background:${TEAMS[subBan.team].shirt}"></span><span>${teamSel[subBan.team]}</span><span class="in">IND ${subBan.inn}</span><span class="ud">UD ${subBan.ud}</span>`; }
 function updatePassive(){ const el=$('pas'); if(!el) return; if(passive){ el.hidden=false; el.textContent='PASSIV '+Math.max(0,4-passive.passes); } else el.hidden=true; }
 function updateButtons(){ /* knapperne hedder altid Skud og Aflever */ }
+let koHold=0;
 function secondHalf(){ koPend=null;
   // spejl alt i verden samtidig med at visningen vendes, så intet hopper på skærmen
   flip=!flip; half=2; clock=matchLen; halftimeSubs();
@@ -2765,7 +2767,7 @@ function secondHalf(){ koPend=null;
     for(const p of players){ if(p.role==='GK') continue; let w;
       if(p.team===kt) w=W(kt,LANE[p.role]??10,20.6); else w=W(kt,DLANE[di++%6],8.2);
       p.x=w.x; p.y=w.y; p.vx=p.vy=0; p.run=0; p.down=0; p.fallT=null; p.grab=null; } }
-  restart('kickoff',1,10,20,'2. halvleg');
+  restart('kickoff',1,10,20,'2. halvleg'); ball.holder.aiT+=1; koHold=1;   // et sekund til at sidde klar; uret venter også
   msg('Holdene har skiftet side');
   updateHud(true);
 }
