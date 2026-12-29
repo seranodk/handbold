@@ -2,6 +2,13 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.33.0 – 2026-12-29 – Forlænget spilletid, straffekastkonkurrence, hallyde og VM-trupper
+- Uafgjort i slutspil: 2 × 5 minutter forlænget, om nødvendigt to gange, derefter fem straffekast til hvert hold og så parvis, til én vinder. Gælder VM, EM, Champions League og DM-slutspil. Kvartfinaler i Champions League går direkte til straffekast
+- Et tildelt straffekast kastes færdigt, selv om tiden er gået
+- Tilskuerne holder med holdene: Tyskland har flest i alle haller, Danmark fylder i Kiel og Hannover, og udeholdets fans sidder samlet
+- Nye rigtige lyde: fløjte, horn, net, gribning, kropskontakt, stortromme, råb, klapsalver og en stemning, der følger kampen
+- Trupper efter IHF's foreløbige lister: Tunesien, Egypten, Chile, Argentina, Qatar, Algeriet, USA og Japan er nye. Frankrig, Sverige, Norge og Kroatien er rettet
+
 ## v0.32.2 – 2026-12-29 – Kiel uden bjælker og roligere start på 2. halvleg
 - Bjælkerne i taget i Kiel vises ikke længere før kampen
 - Opgiverkastet i 2. halvleg tages 1 sekund senere, og uret venter så længe
