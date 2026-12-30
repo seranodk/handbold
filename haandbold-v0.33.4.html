@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.33.3</title>
+<title>Håndbold v0.33.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.33.3';
+const VERSION='0.33.4';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -605,6 +605,7 @@ const SHOT={
 };
 const ATT={LW:[1.0,1.8],LB:[5.3,10.2],CB:[10,10.8],RB:[14.7,10.2],RW:[19,1.8],PV:[10,6.5]};
 const isWing=p=>p.role==='LW'||p.role==='RW';
+const LP=.55, BK=1.02;   // så tit kigger målmanden først efter en fløj i kontra
 const newTrans=(t,early)=>{ const pr=sty(t)==='kontra'?1:sty(t)==='taktisk'?0.88:0.95; return {team:t,t:0,early:!!early,LW:rnd()<pr,RW:rnd()<pr}; }; // kontrahold løber altid // fløjene løber kontra i ca. 95 % af tilfældene
 const DSLOT={LW:0,LB:1,CB:2,PV:3,RB:4,RW:5}, SLOTS=[1.7,4.7,8.0,12.0,15.3,18.3];
 
@@ -666,7 +667,7 @@ function newMatch(){ koHold=0; ot=0; so=null; dec=null; startW=true; nextCh=7+rn
   ball={x:10,y:20,z:1,vx:0,vy:0,vz:0,mode:'held',holder:null,lastTeam:0,passTo:null,passer:null,checked:new Set(),shooter:null,age:0};
   for(const p of players){
     if(p.role==='GK'){ const w=W(1-p.team,10,0.9); p.x=w.x; p.y=w.y; continue; }
-    if(p.team===0){ const [lx]=ATT[p.role]; const w=W(0,lx,p.role==='CB'?20:21.5+(p.role.endsWith('B')?2:0)); p.x=w.x; p.y=w.y; }
+    if(p.team===0){ const [lx]=ATT[p.role]; const w=W(0,lx,p.role==='CB'?25:21.5+(p.role.endsWith('B')?1:0)); p.x=w.x; p.y=w.y; }
     else { const w=defenseTarget(p); p.x=w.x; p.y=w.y; }
   }
   ctrl=null; camY=20;
@@ -700,7 +701,7 @@ function give(q){
   if(!fast&&isWing(q)&&posAtt(q.team)) q.aiT=0.3+rnd()*0.2;
   { const st=sty(q.team); if(!fast&&q.role!=='GK') q.aiT*=st==='tempo'?0.8:st==='taktisk'?1.2:1; } // tempohold spiller hurtigere, taktiske hold er tålmodige
   if(q.team===1&&q.role!=='GK') q.aiT*=1-0.1*diff;                         // svær modstander tænker hurtigere
-  q.aiT=Math.max(0.12,q.aiT-0.16); q.holdT=0; if(q.role==='GK') q.longPlan=rnd()<(sty(q.team)==='kontra'?0.20:0.14);                      // målmanden: 20 % langt udkast til fløjen, ellers kort
+  q.aiT=Math.max(0.12,q.aiT-0.16); q.holdT=0; if(q.role==='GK') q.longPlan=rnd()<(sty(q.team)==='kontra'?LP+.15:sty(q.team)==='taktisk'?LP-.10:LP);                      // målmanden: 20 % langt udkast til fløjen, ellers kort
   for(const p of players) if(p.role==='GK'&&!(p===q&&p.plan)) p.plan=null;
 }
 // positionsangreb: ikke kontra, eller forsvaret er kommet på plads (mindst 4 forsvarere inden for 9,5 m)
@@ -1178,15 +1179,17 @@ function passNow0(p,q){ if(p.pw) p.pw.t=0; const rh=relHand(p); p.pw=null; /* h�
 function kickOptions(p){ return players.filter(q=>q.team===p.team&&q!==p&&q.role!=='GK'&&q.role!=='PV'&&!isWing(q)).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3); }
 // fri til langt udkast: god afstand til nærmeste modstander og fri bane fra målmanden
 function wingOpen(k,q){ if(openness(q)<2.2||dist(k,q)<9.5) return false; const ax=q.x-k.x, ay=q.y-k.y, n2=ax*ax+ay*ay; for(const o of players){ if(o.team===k.team||o.role==='GK') continue; const u=((o.x-k.x)*ax+(o.y-k.y)*ay)/n2; if(u>0.1&&u<0.88&&Math.hypot(k.x+ax*u-o.x,k.y+ay*u-o.y)<0.45) return false; } return true; }
+function brkOpen(p,q){ const d=dist(p,q); return p.role!=='GK'&&trans&&trans.team===p.team&&isWing(q)&&trans.t<3.5&&L(p.team,p.x,p.y).d>16&&d>8&&d<27&&wingOpen(p,q)&&defendersAhead(q)<=1&&L(q.team,q.x,q.y).d<L(p.team,p.x,p.y).d-7; }
 function bestTarget(p){
   let best=null,bs=-1e9; const opts=p.kick?kickOptions(p):null;
   if(opts) return opts[Math.floor(rnd()*opts.length)];
   for(const q of players){ if(q.team!==p.team||q===p||q.role==='GK'||q.inAreaOk&&inArea(q.x,q.y)) continue;
     const d=dist(p,q); let s=openness(q)*(1+0.25*dk(p.team))+rnd()*1.5*(1-0.25*dk(p.team))-(q===p.lastFrom?2:0)-Math.abs(d-7)*0.12-(laneBlocked(p,q)?4:0);
-    if(d>18&&!(p.role==='GK'&&trans)) s-=3;
+    const brk=brkOpen(p,q); if(brk) s+=9;   // erobring: lang bold til fløjen, der er stukket af
+    if(d>18&&!brk&&!(p.role==='GK'&&trans)) s-=3;
     if(p.role==='GK'&&(d>16||isWing(q))) s-=8;                                    // målmanden kaster oftest kort
     if(trans&&trans.team===p.team&&(q.role==='LW'||q.role==='RW')&&defendersAhead(q)===0) s+=p.role==='GK'?0:6;
-    else if(isWing(q)&&p.role!=='GK'&&L(p.team,p.x,p.y).d>11) s-=6;             // opspil: bagspillerne driver bolden op, fløjene står i hjørnet
+    else if(!brk&&isWing(q)&&p.role!=='GK'&&L(p.team,p.x,p.y).d>11) s-=6;             // opspil: bagspillerne driver bolden op, fløjene står i hjørnet
     if(q.role==='PV'&&L(p.team,p.x,p.y).d>11.2){ if(!(trans&&trans.team===p.team&&!trans.early&&defendersAhead(q)===0&&openness(q)>2.5&&!laneBlocked(p,q))) s-=14; } /* på vej op ad banen: kun bagspillerne, stregen kun helt fri i kontra */
     else if(q.role==='PV'&&!laneBlocked(p,q)&&openness(q)>1.0&&d<9) s+=1.3+rv(p,'aflevering')*0.15+(sty(p.team)==='fysisk'?1.2:0); // indspil til stregen (fysiske hold mere)
     if(secondWave(p.team)&&q.role.endsWith('B')&&openness(q)>2.4&&L(q.team,q.x,q.y).d<L(p.team,p.x,p.y).d) s+=2.2; // anden bølge: spil den frie bagspiller i fart
@@ -1201,7 +1204,7 @@ function humanPassTarget(p){
   for(const q of players){ if(q.team!==p.team||q===p||q.role==='GK'||(opts&&!opts.includes(q))) continue;
     const dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy)||1; let s; const pvUp=q.role==='PV'&&L(p.team,p.x,p.y).d>11.2&&!(defendersAhead(q)===0&&openness(q)>2.5)?(jm>0.3?4:9):0;
     if(jm>0.3){ s=((dx*jx+dy*jy)/(d*jm))*10-d*0.12; } else s=openness(q)-Math.abs(d-7)*0.2-(laneBlocked(p,q)?3:0);
-    s-=pvUp; if(s>bs){bs=s;best=q;} }
+    s-=pvUp; if(brkOpen(p,q)) s+=jm>0.3?2.5:9; if(s>bs){bs=s;best=q;} }
   return best;
 }
 
@@ -1276,6 +1279,7 @@ function attackTarget(p){
   const bl=L(t,ball.x,ball.y), wing=p.role==='LW'||p.role==='RW', back=p.role.endsWith('B');
   if(ball.holder===p&&freeRun(p)){ const pl=L(t,p.x,p.y); return W(t,pl.lx+(10-pl.lx)*0.45,6.2); } // fri bane: boldholderen går direkte mod mål
   // kontra: fløjene løber langs sidelinjen mod hjørnet, resten følger i anden bølge
+  if(back&&ball.holder&&ball.holder!==p&&ball.holder.role==='GK'&&ball.holder.team===t&&GTW[p.role]){ const g=GTW[p.role]; return W(t,g[0],g[1]-1.2); }   // målmanden har bolden: bagspillerne bliver og tager imod
   if(back&&secondWave(t)){ // anden bølge: bagspillerne stormer op i deres baner, boldholderen mod 9 m
     if(ball.holder===p) return W(t,clamp(L(t,p.x,p.y).lx,5.5,14.5),8.0);
     return W(t,lx+(10-lx)*0.15,9.4);
@@ -1290,6 +1294,7 @@ function attackTarget(p){
       return W(t,wlx,wd);
     }
   }
+  if(p.role==='PV'&&ball.holder!==p&&L(t,p.x,p.y).d>11&&bl.d>9){ const pl=L(t,p.x,p.y); return W(t,pl.lx+(10+clamp((10-bl.lx)*.25,-2,2)-pl.lx)*.35,6.6); }   // bolden er vundet: stregen sprinter op og venter ikke
   if(p.role==='PV'){ // stregspilleren finder hullet mellem to forsvarere tæt på bolden
     const ds=players.filter(o=>o.team!==t&&o.role!=='GK').map(o=>L(t,o.x,o.y).lx).sort((a,c)=>a-c);
     let gx=10+(bl.lx-10)*0.45, bd=1e9;
@@ -1360,7 +1365,7 @@ function focusFor(t){ // modstanderens spiller med bold (eller modtager)
   if(b.mode==='pass'&&b.lastTeam===o&&b.passTo) return b.passTo;
   return null;
 }
-const KICK={PV:[10,20.25],LW:[1.6,17.6],RW:[18.4,17.6],LB:[7.4,21.3],RB:[12.6,21.3],CB:[10,22.3]}; // center og bagspillere tæt på stregspilleren, fløjene et par meter over midten
+const KICK={PV:[10,20.25],LW:[1.6,17.6],RW:[18.4,17.6],LB:[6.4,22.4],RB:[13.6,22.4],CB:[10,25.0]}; // kun stregspilleren i midtercirklen, playmakeren tre meter bag den
 function outOfArea(x,y){ let q={x,y}; for(const t of [0,1]) q=pushOut(t,q.x,q.y,6.15); return q; }
 const GTW={LB:[4.6,30.5],CB:[10,28.8],RB:[15.4,30.5]}; // ventepladser ved målkast (angrebskoordinater, eget mål ved d=40)
 function targetFor(p,att){
@@ -1423,18 +1428,18 @@ function updPlayer(p,dt,att){
     let vmax=speedOf(p)*(ball.holder===p?0.9:1);
     if(p.burst>0){ p.burst-=dt; vmax*=1.12; }                                  // efter et gennembrud
     // hjemløb: spillere på vej tilbage i forsvar (og efter mål) løber ca. 15 % hurtigere for et bedre flow
-    if(p.role!=='GK'&&ball.holder!==p&&(phase==='goal'||(att!==p.team&&L(1-p.team,p.x,p.y).d>13))) vmax*=1.15;
+    if(p.role!=='GK'&&ball.holder!==p&&(phase==='goal'||(att!==p.team&&L(1-p.team,p.x,p.y).d>13))) vmax*=phase!=='goal'&&trans&&trans.team!==p.team?BK:1.15;   // i kontra har fløjen forspringet
     if(att!==p.team&&p.role!=='GK') vmax*=1+0.05*dk(p.team);                    // hurtigere forsvarsbevægelser
     if(phase==='fetch'&&fetch&&p.role==='GK'&&p.team===fetch.team) vmax=9.0; // løber hurtigt ud efter bolden
     if(p.role==='GK'&&p.meet&&p.meetH&&(ball.holder===p.meetH||ball.passTo===p.meetH)) vmax=6.6;           // hurtigt ud mod fløjen
     const ld=L(p.team,p.x,p.y).d;
     if(phase==='play'&&ld<13&&posAtt(p.team)&&att===p.team&&ball.holder!==p&&ball.passTo!==p&&!p.wrun&&p.role!=='GK'&&(p!==ctrl||AUTO)&&!(p.passT&&time-p.passT<0.9)) vmax*=0.6; // jogger i positionsspillet (først når han er oppe ved 13 m)
-    if(isWing(p)&&att===p.team&&ld>11&&ball.holder!==p&&(p!==ctrl||AUTO)) vmax*=1.1;   // fløjene er blandt de første oppe, også efter opgiverkast
+    if(isWing(p)&&att===p.team&&ld>11&&ball.holder!==p&&(p!==ctrl||AUTO||trans&&trans.team===0&&Math.hypot(joy.x,joy.y)<0.3)) vmax*=trans&&trans.team===p.team?1.16:1.1;   // fløjene er blandt de første oppe, også efter opgiverkast
     if(ctrl&&ctrl.hold&&ctrl.hold.c===p) vmax*=1-(0.35+0.45*holdLevel(ctrl.hold))*(1.25-rv(p,'styrke')*0.05); // holdt fast: kan næsten ikke komme frem
     // i kontra jogger alle andre end de løbende fløje op i formation (anden bølge)
-    if(trans&&!trans.early&&trans.team===p.team&&p.role!=='GK'&&ball.holder!==p&&!(isWing(p)&&trans[p.role])) vmax*=(p.role.endsWith('B')&&secondWave(p.team))?1.06:0.82; // bagspillerne sprinter op i anden bølge
+    if(trans&&!trans.early&&trans.team===p.team&&p.role!=='GK'&&ball.holder!==p&&!(isWing(p)&&trans[p.role])) vmax*=p.role==='PV'?1.08:(p.role.endsWith('B')&&secondWave(p.team))?1.06:0.82; // bagspillerne sprinter op i anden bølge
     if(p===ctrl&&!AUTO&&p.hold){ const c=p.hold.c, dx=c.x-p.x, dy=c.y-p.y, d=Math.hypot(dx,dy)||1; const sp=Math.min(vmax,Math.max(0,d-0.45)*8+Math.hypot(c.vx,c.vy)); dvx=dx/d*sp; dvy=dy/d*sp; }
-    else if(p===ctrl&&!AUTO&&phase!=='goal'&&phase!=='half'&&!autoHome&&!(p.wrun&&Math.hypot(joy.x,joy.y)<0.3)){ dvx=joy.x*FS()*vmax; dvy=joy.y*FS()*vmax; } // efter mål løber også din spiller selv hjem
+    else if(p===ctrl&&!AUTO&&phase!=='goal'&&phase!=='half'&&!autoHome&&!((p.wrun||att===0&&ball.holder!==p&&(trans&&trans.team===0||phase==='fetch'||ball.holder&&ball.holder.role==='GK'))&&Math.hypot(joy.x,joy.y)<0.3)){ dvx=joy.x*FS()*vmax; dvy=joy.y*FS()*vmax; } // efter mål løber også din spiller selv hjem
     else if(p.role==='GK'&&p.plan){
       const pl=p.plan; pl.t+=dt;
       if(pl.t>pl.react){ const tgx=!pl.walk&&!(pl.wingS&&pl.save)?pl.x0+clamp(pl.cx-pl.x0,pl.dive?-1.15:-0.5,pl.dive?1.15:0.5):pl.walk?pl.cx:pl.star?pl.x0+clamp(pl.cx-pl.x0,pl.wingS&&pl.save?-1.1:-0.35,pl.wingS&&pl.save?1.1:0.35):pl.save?pl.cx:pl.x0+pl.dir*Math.min(pl.diff,1.0)*0.75; dvx=clamp((tgx-p.x)*12,pl.walk?-6.5:-7.5,pl.walk?6.5:7.5); if(pl.star&&p.z<=0&&pl.t<pl.react+0.05) p.vz=2.2; }
@@ -2845,9 +2850,9 @@ function secondHalf(){ const ktm=ot?(ot%2?0:1):1; koPend=null;
   flip=!flip; half=2; clock=perLen(); halftimeSubs();
   for(const p of players){ p.x=20-p.x; p.y=40-p.y; p.vx=-p.vx; p.vy=-p.vy; p.face=-p.face; p.plan=null; p.shot=null; p.tack=null; p.z=0; }
   ball.x=20-ball.x; ball.y=40-ball.y;
-  { const kt=ktm, LANE={LW:2.5,LB:6.2,CB:8.6,PV:10,RB:13.8,RW:17.5}, DLANE=[3.5,6.5,8.8,11.2,13.5,16.5]; let di=0; // 2. halvleg: angriberne stiller op ved midterlinjen, forsvaret ved 9 m
+  { const kt=ktm, LANE={LW:2.5,LB:6.2,CB:10,PV:10,RB:13.8,RW:17.5}, DLANE=[3.5,6.5,8.8,11.2,13.5,16.5]; let di=0; // 2. halvleg: angriberne stiller op ved midterlinjen, forsvaret ved 9 m
     for(const p of players){ if(p.role==='GK') continue; let w;
-      if(p.team===kt) w=W(kt,LANE[p.role]??10,20.6); else w=W(kt,DLANE[di++%6],8.2);
+      if(p.team===kt) w=W(kt,LANE[p.role]??10,p.role==='CB'?25:p.role.endsWith('B')?22.4:20.6); else w=W(kt,DLANE[di++%6],8.2);
       p.x=w.x; p.y=w.y; p.vx=p.vy=0; p.run=0; p.down=0; p.fallT=null; p.grab=null; } }
   koHold=1; restart('kickoff',ktm,10,20,'2. halvleg'); ball.holder.aiT+=1; startW=true;   // et sekund til at sidde klar; uret venter også
   msg('Holdene har skiftet side');

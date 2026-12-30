@@ -2,6 +2,12 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.33.4 – 2026-12-30 – Flere kontraer og bedre opgiverkast
+- Opgiverkast: kun stregspilleren står i midtercirklen, playmakeren står fem meter bag midterlinjen
+- Når bolden vindes, sprinter stregen op med det samme. Bagspillerne bliver og tager imod bolden fra målmanden
+- Målmanden kaster langt til fløjene omkring tre gange så tit, og markspillere kan også sende en fløj af sted. Cirka 4-5 kontramål pr. kamp mod 2-3 før
+- Den spiller, du styrer, løber selv med i kontraen, indtil du rører joysticket
+
 ## v0.33.3 – 2026-12-29 – Fuld arena og lavere fløjt
 - Publikum er bygget op på ny i stereo og flere lag med en optagelse fra en fyldt arena (TD Garden i Boston)
 - Hallen har et roligt og et vildt spor, som blandes efter spillet: angreb tæt på mål, kontra, skud, tætte slutminutter og mål
