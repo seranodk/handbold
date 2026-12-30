@@ -2,6 +2,17 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.35.1 – 2026-12-30 – Symmetriske haller og rigtige klubfarver
+- Alle haller har samme form i begge ender
+- Sparekassen Danmark Arena: pladser hele vejen rundt med en lille åbning nederst i hvert hjørne
+- Klubfarver efter Dansk Håndbolds holdsider: Fredericia rød, Mors-Thy og Skive blå, SAH mørkeblå, Nordsjælland limegrøn, Ringsted grøn, Holstebro hvid/sort, Kolding hvid/rød. Hallerne følger med
+
+## v0.35.0 – 2026-12-30 – Rigtigere danske haller
+- Alle danske haller følger Dansk Tophåndbolds kapacitetsliste fra 3. september 2026 med siddende og stående. Gudme er sat ned fra 2.645 til 1.950
+- Haller uden pladser i hjørnerne er tegnet som firkantede rum med gulv og vægge i hjørnerne
+- Samme målestok ved kampstart for alle haller op til cirka 5.500 pladser
+- Rigtige haller til Nordsjælland (Helsinge), Ringsted og Skive. Mors-Thy spiller på Mors
+
 ## v0.34.1 – 2026-12-30 – Hallerne i rigtig størrelse
 - Alle hallers størrelse regnes ud fra tilskuertallet, også VM-arenaerne: antallet af pladser på tegningen svarer cirka til virkeligheden
 - Kameraet viser hele hallen ved kampstart, så store og små haller kan sammenlignes. Aalborg er nu en samlet skål hele vejen rundt

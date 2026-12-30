@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.34.1</title>
+<title>Håndbold v0.35.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.34.1';
+const VERSION='0.35.1';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -378,7 +378,7 @@ const CL_TEAMS=[
   p:'G 92 Desbonnet*^|G 12 Bolzinger|LW 97 Paschal^|LW 61 Diaz|RW 22 Richert^|RW 34 Balaguer|LB 11 Srna*|LB 18 Casado*^|CB 5 Villeminot*^@189|CB 9 Valera|RB 15 Thurin^|RB 28 Porte|P 19 A. Lenne^|P 13 Moraes'},
  {c:'DIN',n:'Dinamo București',tier:6,home:['#d50000','#ffffff','#d50000','#ffffff'],away:['#ffffff','#d50000','#ffffff','#d50000'],
   p:'G 1 Iancu*^|G 34 Bellahcene|LW 20 Dumitru|LW 23 Lenbroch^|RW 55 Akimenko^|RW 5 Nistor|LB 9 Pergel*|LB 94 Militaru|LB 7 Buzle^|CB 10 M. Martins*^|CB 22 Valdés|RB 2 B. Vujović^|RB 77 Dodica|P 4 Iturriza*^|P 6 Dedu'},
- {c:'SAH',n:'SAH Aarhus',tier:5,home:['#151515','#f2c200','#151515','#f2c200'],away:['#f2c200','#151515','#f2c200','#151515'],
+ {c:'SAH',n:'SAH Aarhus',tier:5,home:['#16285a','#ffffff','#16285a','#ffffff'],away:['#d9dde3','#16285a','#d9dde3','#16285a'],
   p:'G 12 Brandbyge*^|G 21 M. K. Petersen|LW 25 Cieslak^|LW 5 A. Jensen|RW 29 J. V. Larsen*|LB 7 Dreyer|LB 13 G. Bruun|LB 15 Lærke^@203|CB 20 M. B. Christensen*|CB 33 Søberg|CB 32 Olsson^|RB 26 J. á Plógv Hansen*^|RB 3 K. Ö. Kristjánsson*|RB 14 O. Hansen|P 34 J. Poulsen|P 17 A. S. Rasmussen^'},
  {c:'SCM',n:'SC Magdeburg',tier:10,home:['#0b8a3b','#d6001c','#0b8a3b','#ffffff'],away:['#ffffff','#0b8a3b','#ffffff','#d6001c'],
   p:'G 1 Kuzmanović*^|G 12 M. Mandić|LW 22 Mertens*^|LW 6 Musche|RW 11 Pettersson*|RW 9 O. Rasmussen^|LB 19 E. Ö. Jónsson*^|LB 20 Weber|LB 53 Kretzschmar|CB 10 G. Kristjánsson*^|CB 7 Claar*|CB 13 Brigzinsky|RB 14 Magnússon*^|RB 21 Lagergren*|P 23 Saugstrup|P 54 Bergendahl^'},
@@ -395,29 +395,29 @@ const LG_TEAMS=[
   p:'G 1 N. Landin*^@201|G 12 Norsten@196|P 2 Lindskog@199|LB 3 Nilsson@194|RW 4 Wiesmach@181|CB 5 Sagosen*@195|LB 7 Arnoldsen*^@194|P 8 Rønningen@204|RB 9 Anderson@193|P 11 Hald*^@203|RB 14 Hoxer*^@196|LW 17 Blonz@189|RW 18 Nielsen*^@189|LW 19 M. Landin*^@197|P 20 Möller@196|CB 21 Knorr*^@191|LW 23 Norlyk@183|LB 25 Munk*@200'},
  {c:'GOG',n:'GOG',tier:8,home:['#f5c400','#13294b','#13294b','#13294b'],away:['#13294b','#f5c400','#13294b','#f5c400'],
   p:'G 1 K. Møller*^@200|G 12 F. Møller@196|LB 3 Pedersen@195|P 4 Magaard*^@194|RB 7 Vilhelmsen@194|LB 8 Zehnder*^@190|LW 10 Pellas^@184|LW 11 K. Jacobsen@179|P 13 Balstad@196|LW 17 Dalby@187|P 20 Jespersen@193|RB 24 Sørensen@195|RB 27 Jakobsen@196|RB 29 Lykke*^@180|RW 33 Persson*^@190|RW 34 Münster@186|CB 39 Boysen@174|CB 78 Mittun*^@186|LB 79 Tonnesen@189|P 83 S. Jacobsen@201'},
- {c:'SAH',n:'SAH Aarhus',tier:6,home:['#151515','#f2c200','#151515','#f2c200'],away:['#f2c200','#151515','#f2c200','#151515'],
+ {c:'SAH',n:'SAH Aarhus',tier:6,home:['#16285a','#ffffff','#16285a','#ffffff'],away:['#d9dde3','#16285a','#d9dde3','#16285a'],
   p:'G 12 Brandbyge*^@196|G 21 Petersen@192|RB 3 Kristjansson*^@198|LW 5 Jensen@188|CB 6 Bonefeld@195|LB 7 Dreyer@195|LB 13 Bruun@200|RB 14 O. Hansen@185|LB 15 Lærke*^@203|P 17 Søgaard^@192|CB 22 Rasmussen@185|LW 25 Cieslak^@183|RW 26 J. Hansen*^@190|P 28 Kaalund@191|RW 29 Villemoes@197|CB 32 Olsson*^@189|CB 33 Søberg@198'},
- {c:'SHH',n:'Sønderjyske',tier:7,home:['#3aa0dc','#ffffff','#1d3d6b','#ffffff'],away:['#ffffff','#3aa0dc','#ffffff','#3aa0dc'],
+ {c:'SHH',n:'Sønderjyske',tier:7,home:['#3aa0dc','#ffffff','#ffffff','#ffffff'],away:['#151515','#3aa0dc','#151515','#3aa0dc'],
   p:'G 1 Rex*@200|G 12 Petersen@186|G 16 Fries@196|P 2 Schmidt*@198|LB 4 Kirkegaard*@200|LW 5 Bergholt@190|CB 6 Konradsson*@190|LB 9 Skytte@190|CB 17 Szilléry@175|P 18 Bjørnshauge@198|P 23 Pedersen@197|RW 24 Augustinussen@198|RB 26 Madsen@193|CB 29 Fredriksen@190|RW 33 Stankiewicz@186|LW 43 la Cour@175|RB 48 Setterblom*@195|LB 97 Taboada@200'},
- {c:'BSH',n:'Bjerringbro-Silkeborg',tier:7,home:['#151515','#ffffff','#151515','#ffffff'],away:['#ffffff','#151515','#ffffff','#151515'],
+ {c:'BSH',n:'Bjerringbro-Silkeborg',tier:7,home:['#151515','#ffffff','#151515','#ffffff'],away:['#ffffff','#151515','#151515','#151515'],
   p:'G 1 Roganovic*@196|G 12 Pedersen@204|G 29 Frandsen@204|RW 4 Boldsen@188|CB 10 Knudsen@185|CB 11 Lauge*@196|RB 13 Lid*@201|P 14 Lynggaard@198|LB 17 Sagosen@186|P 19 Christensen@198|LW 20 Kjærgaard@199|RB 21 Bundgaard@191|P 22 Zachariassen*@192|LW 23 Juul*@196|LB 25 Sinding@200|LB 37 Dalgaard@188|RW 74 Lyngsø@189|LB 97 Rahbek*@197'},
- {c:'REH',n:'Ribe-Esbjerg',tier:6,home:['#0a5cb8','#ffffff','#0a5cb8','#ffffff'],away:['#ffffff','#0a5cb8','#0a5cb8','#0a5cb8'],
+ {c:'REH',n:'Ribe-Esbjerg',tier:6,home:['#0a4fc0','#ffffff','#151515','#ffffff'],away:['#b6f02c','#151515','#151515','#151515'],
   p:'G 1 Iversen*@192|G 12 Boutaf@193|RW 2 Myrup@190|LB 3 Jørgensen@190|LB 4 Asgeirsson@199|P 5 Meyer@198|LW 7 Krogh@189|CB 8 Sundtoft@183|RW 9 Aarhus@190|LW 10 Tollbring*@182|CB 14 Käll*@186|CB 15 Legér@195|P 18 Karlsen@196|RB 19 Hallgren*@190|P 24 Sjursen@194|RB 26 Termansen@197|LB 49 Wallinius*@199'},
- {c:'SKH',n:'Skjern Håndbold',tier:7,home:['#0a7a3d','#ffffff','#0a7a3d','#ffffff'],away:['#ffffff','#0a7a3d','#ffffff','#0a7a3d'],
+ {c:'SKH',n:'Skjern Håndbold',tier:7,home:['#0a7a3d','#ffffff','#151515','#ffffff'],away:['#ffffff','#0a7a3d','#0a7a3d','#0a7a3d'],
   p:'G 1 Rughave*@200|G 12 Zetterlund@185|LB 2 Bjergfelt|RB 4 Lindenchrone*@195|LB 5 Holm*@194|P 7 Buric@197|P 11 Møller@200|LW 19 Christensen@190|RW 20 Arnelin@185|RW 21 Rasmussen@180|CB 22 Larsen*@190|LB 23 Midtgaard@190|LB 26 Würtz*@200|CB 27 Månsson@180|P 36 Raaholt@201|LW 70 Kristensen@178'},
- {c:'TTH',n:'TTH Holstebro',tier:6,home:['#151515','#e3141b','#151515','#ffffff'],away:['#ffffff','#151515','#ffffff','#151515'],
+ {c:'TTH',n:'TTH Holstebro',tier:6,home:['#ffffff','#e3141b','#151515','#151515'],away:['#151515','#e3141b','#151515','#ffffff'],
   p:'G 1 Schatzl@192|G 41 Capdeville*@190|LW 2 Als@200|P 4 Povlsgaard*@204|P 5 Arnoldsen@201|LB 7 Aar*@199|RB 8 Grønbech@197|LW 10 Bramming@182|CB 11 Damgaard*@190|CB 14 Hansen@196|RW 17 Amby@184|RW 19 Pedersen@183|RB 21 Smed*@198|RB 33 Andrason@191|LB 42 Reitan@191|P 79 Rasmussen@195'},
- {c:'KIF',n:'KIF Kolding',tier:5,home:['#ffffff','#0b2f6b','#0b2f6b','#0b2f6b'],away:['#1c4fa0','#ffffff','#1c4fa0','#ffffff'],
+ {c:'KIF',n:'KIF Kolding',tier:5,home:['#ffffff','#d4141c','#d4141c','#d4141c'],away:['#14264f','#ffffff','#14264f','#ffffff'],
   p:'G 1 Bang*@196|G 12 Jensen@194|P 2 Thomsen@202|LW 4 Skaarup@186|P 6 Hermansen@192|CB 7 Langmack*@189|LB 9 Jørgensen@190|LB 11 C. Kragh*@196|P 18 Pedersen@198|RB 21 Vestergaard@195|LW 22 Larsson@170|CB 23 Ahlstrand@185|RB 25 Bugge*@200|RW 27 Bertelsen@178|RW 28 Aagreen@192|LW 29 M. Kragh@196'},
- {c:'MTH',n:'Mors-Thy',tier:5,home:['#1e8f4e','#ffffff','#1e8f4e','#ffffff'],away:['#ffffff','#1e8f4e','#ffffff','#1e8f4e'],
+ {c:'MTH',n:'Mors-Thy',tier:5,home:['#0f4fc4','#ffffff','#151515','#ffffff'],away:['#ffffff','#0f4fc4','#151515','#0f4fc4'],
   p:'G 1 Henriksen*@186|G 12 Dalsgaard@196|LB 2 L. Pedersen@196|P 4 Lindgren@201|RB 5 Lønborg@187|LW 6 Barthold*@185|CB 8 Bak@187|LB 9 Madsen@199|RW 11 L. Pedersen@190|LW 14 Hansen@192|P 15 Nielsen@197|LB 17 Wosniak*@199|CB 18 Houe@184|RB 22 Sunesen*@200|P 33 Didriksen@198|RW 66 Árason@187'},
- {c:'NSH',n:'Nordsjælland',tier:5,home:['#f2c200','#0a3b7a','#0a3b7a','#0a3b7a'],away:['#0a3b7a','#f2c200','#0a3b7a','#f2c200'],
+ {c:'NSH',n:'Nordsjælland',tier:5,home:['#b2d62e','#151515','#151515','#151515'],away:['#151515','#b2d62e','#151515','#b2d62e'],
   p:'G 12 Imsgard*@198|G 16 Hvenfelt@195|RW 3 Haunstrup@185|P 6 Björkman@197|CB 7 I. Larsson@184|P 9 Storbugt@192|CB 10 Andreasen@184|LW 14 Madsbøll@194|LB 17 Hald*@193|RB 20 Dahl*@190|P 33 Tiedje@198|LW 37 M. Jensen@182|RW 38 H. Jensen@182|CB 42 Campbell*@197|RB 57 N. Larsson@186'},
- {c:'TMS',n:'TMS Ringsted',tier:4,home:['#c8102e','#ffffff','#111111','#ffffff'],away:['#ffffff','#c8102e','#ffffff','#c8102e'],
+ {c:'TMS',n:'TMS Ringsted',tier:4,home:['#0b8a48','#ffffff','#14264f','#ffffff'],away:['#ffffff','#0b8a48','#14264f','#0b8a48'],
   p:'G 29 Eichhorst@197|G 71 Mizera*@190|CB 4 Graffe@188|RB 5 Rasmussen@195|RW 11 Helqvist@187|RB 13 Inselseth@194|LB 17 Elovson*@190|P 19 Landvad@200|LW 20 Egholm@187|LB 23 Bertelsen@190|LW 27 Wolf@191|CB 35 Sameh@180|RW 37 Albert@183|P 41 Pevnov*@198|LB 43 Tesgaard@200'},
- {c:'SFH',n:'Skive fH',tier:4,home:['#f28c00','#111111','#111111','#111111'],away:['#111111','#f28c00','#111111','#f28c00'],
+ {c:'SFH',n:'Skive fH',tier:4,home:['#1450b8','#ffffff','#151515','#ffffff'],away:['#ffffff','#1450b8','#151515','#1450b8'],
   p:'G 1 Larsen*@193|G 12 Toft@194|P 2 Jakobsen@190|RW 3 Ilsøe@180|CB 4 Laursen@188|CB 5 Hyldgaard@184|RB 6 Spanggaard*@194|LB 7 Pytlick*@193|LW 8 Bangshøi@183|LB 9 Plougstrup@193|RW 10 Dyring@188|LW 11 Skøtt@186|RB 14 Olsen@187|LB 20 Nikolajsen@194|P 21 Langerhuus*@200|CB 47 Jensen@190'},
- {c:'FHK',n:'Fredericia HK',tier:6,home:['#1c4fa0','#ffffff','#ffffff','#ffffff'],away:['#ffffff','#1c4fa0','#1c4fa0','#1c4fa0'],
+ {c:'FHK',n:'Fredericia HK',tier:6,home:['#d2141e','#ffffff','#151515','#ffffff'],away:['#ffffff','#d2141e','#151515','#d2141e'],
   p:'G 16 Heieren@195|G 30 Bergerud*@200|P 4 Mørch*@204|P 5 Larsen@200|LB 6 Thymann*@196|RW 7 Young@193|LW 9 Bisgaard@189|LW 11 Jørgensen@184|LB 15 Kjeldgaard@194|RW 17 Bull@175|LB 18 Hejsel@196|LB 20 Asamoah-Larsen@197|CB 31 Moberg*@183|RB 91 Palmar*@197|RB 93 Martinusen@188'},
  {c:'FLE',n:'Flensburg-Handewitt',tier:9,home:['#0a3d8f','#e30613','#0a3d8f','#ffffff'],away:['#ffffff','#0a3d8f','#ffffff','#e30613'],
   p:'G 1 Burić*|G 16 Haidu|G 30 S. Möller|LW 31 E. Jakobsen*~|LW 6 Rithaphorn|LW 63 Novak|RW 27 Horgen*|RW 28 Volz|LB 2 Pytlick*|LB 17 Grgić*|LB 64 L. Møller|LB 13 Buschmann|CB 44 Minne*|CB 77 Witzke|RB 5 Kirkeløkke*|RB 23 Tønnesen|P 43 Blagotinšek*|P 41 Arnarsson|P 14 Bergholt|P 18 Detlefsen|P 37 Minning'},
@@ -2019,29 +2019,30 @@ Object.assign(AR,{
  TRO:{nm:'Kolstad Arena',by:'Trondheim',cap:2500,bd:['#0b3d91','#ffffff'],ro:'#1e4a86',t:[[4,9]],s:['#0b3d91','#083070'],led:'#8fc2ff',conc:'#7a6f60',wall:'#b98a58',corner:0,ring:0,wood:1,ew:'wood',rib:['KOLSTAD ARENA','TRONDHEIM'],full:.95},
  KRN:{nm:'Pilatus Arena',by:'Kriens',cap:4000,bd:['#111214','#f28c00'],ro:'#3b3a3c',t:[[7,8],[2,4]],s:['#25282e','#f28c00'],pat:'block',led:'#f28c00',conc:'#3d4046',wall:'#caa06c',corner:1,ring:1.3,glass:'#ffe3b8',rib:['PILATUS ARENA','KRIENS'],full:.93},
  // Aalborg: bred hal med høje langsider, røde sæder
- AAL:{nm:'Sparekassen Danmark Arena',by:'Aalborg',cap:5000,bd:['#c8141c','#ffffff'],ro:'#4d2329',t:[[9,9],[5,5]],s:['#c3262e','#2b303a'],pat:'block',led:'#ff3f47',conc:'#4b4f57',wall:'#8b9097',corner:1,ring:1.4,fl:['#4a88b5','#b3131b'],rib:['AALBORG','AALBORG'],full:.98},
+ AAL:{nm:'Sparekassen Danmark Arena',by:'Aalborg',cap:5500,bd:['#c8141c','#ffffff'],ro:'#4d2329',room:1,cut:5,t:[[9,9]],s:['#c3262e','#2b303a'],pat:'block',led:'#ff3f47',conc:'#4b4f57',wall:'#8b9097',corner:1,ring:0,ew:'screen',fl:['#4a88b5','#b3131b'],rib:['AALBORG','AALBORG'],full:.98},
  // GOG: Champions League i Svendborg, ligakampe i Gudme
- SVE:{nm:'Arena Svendborg',by:'Svendborg',cap:2500,bd:['#13294b','#f5c400'],ro:'#27405f',t:[[4,9]],s:['#f2c21b','#13294b'],pat:'wave',led:'#f5c400',conc:'#6d6a64',wall:'#a9b1b9',corner:0,ring:0,ew:'panel',rib:['SVENDBORG','GOG'],full:.97},
- GUD:{nm:'Phønix Tag Arena',by:'Gudme',cap:2645,bd:['#f5c400','#13294b'],ro:'#34465e',t:[[4,9]],s:['#f2c21b','#d8aa10'],led:'#f5c400',conc:'#6d6a64',wall:'#9c5a3c',corner:0,ring:0,ew:'brick',fl:['#5a94bd','#13294b'],rib:['PHØNIX TAG','GUDME'],full:.98},
- AAR:{nm:'Djurslands Bank Arena',by:'Aarhus',cap:4700,bd:['#121214','#f2c200'],ro:'#33353b',t:[[8,9],[2,3]],s:['#2a2d33','#d8b21a'],pat:'block',led:'#f2c200',conc:'#3f4349',wall:'#7e858d',corner:1,ring:1.3,glass:'#dbe7f0',fl:['#5f8fae','#16181c'],rib:['DJURSLANDS','AARHUS'],full:.92},
+ SVE:{nm:'Arena Svendborg',by:'Svendborg',cap:3600,st:575,bd:['#13294b','#f5c400'],ro:'#27405f',t:[[7,9]],s:['#f2c21b','#13294b'],pat:'wave',led:'#f5c400',conc:'#6d6a64',wall:'#a9b1b9',corner:0,ring:0,ew:'panel',rib:['SVENDBORG','GOG'],full:.97},
+ GUD:{nm:'Phønix Tag Arena',by:'Gudme',cap:1950,st:500,bd:['#f5c400','#13294b'],ro:'#34465e',t:[[5,9]],s:['#f2c21b','#d8aa10'],led:'#f5c400',conc:'#6d6a64',wall:'#9c5a3c',corner:0,ring:0,ew:'brick',fl:['#5a94bd','#13294b'],rib:['PHØNIX TAG','GUDME'],full:.98},
+ AAR:{nm:'Djurslands Bank Arena',by:'Aarhus',cap:5001,st:592,bd:['#15295a','#ffffff'],ro:'#22335c',t:[[8,9],[2,3]],s:['#1d3672','#dfe5ee'],pat:'block',led:'#8fb4ff',conc:'#3f4349',wall:'#7e858d',corner:1,ring:1.3,glass:'#dbe7f0',fl:['#5f8fae','#15295a'],rib:['DJURSLANDS','AARHUS'],full:.92},
  // Sønderborg: kun tribuner på langsiderne og skybokse, vægge bag målene
- SKA:{nm:'Sydjysk Sparekasse Skansen',by:'Sønderborg',cap:2200,bd:['#3aa0dc','#1d3d6b'],ro:'#255a83',t:[[0,9],[0,2]],s:['#3aa0dc','#1d3d6b'],pat:'block',led:'#8fd6ff',conc:'#5f6a74',wall:'#dfe6ea',corner:0,ring:1.4,glass:'#ffe6b8',ew:'panel',fl:['#5b9cc4','#1d3d6b'],rib:['SKANSEN','SØNDERBORG'],full:.98},
- FRE:{nm:'Middelfart Sparekasse Arena',by:'Fredericia',cap:2400,bd:['#1c4fa0','#ffffff'],ro:'#264a7c',t:[[4,9]],s:['#1c4fa0','#e6ebf0'],pat:'wave',led:'#9cc6ff',conc:'#6a6d72',wall:'#a4644a',corner:0,ring:0,ew:'brick',fl:['#4f8fc0','#143c7c'],rib:['FREDERICIA','HK'],full:.98}});
+ SKA:{nm:'Sydjysk Sparekasse Skansen',by:'Sønderborg',cap:2200,st:200,bd:['#3aa0dc','#1d3d6b'],ro:'#255a83',t:[[0,9],[0,2]],s:['#3aa0dc','#1d3d6b'],pat:'block',led:'#8fd6ff',conc:'#5f6a74',wall:'#dfe6ea',corner:0,ring:1.4,glass:'#ffe6b8',ew:'panel',fl:['#5b9cc4','#1d3d6b'],rib:['SKANSEN','SØNDERBORG'],full:.98},
+ FRE:{nm:'Middelfart Sparekasse Arena',by:'Fredericia',cap:2400,st:870,bd:['#d2141e','#ffffff'],ro:'#4a2428',t:[[5,9]],s:['#c4202a','#22252b'],pat:'wave',led:'#ff5a55',conc:'#6a6d72',wall:'#a4644a',corner:0,ring:0,ew:'brick',fl:['#4f8fc0','#a8141c'],rib:['FREDERICIA','HK'],full:.98}});
 /* Antal rækker regnes ud fra hallens tilskuertal, så der tegnes lige så mange pladser, som der er i virkeligheden */
 AR.std.cap=9000;
-function fitCap(A){ const seats=t=>{ if(A.corner){ const n=t.reduce((a,q)=>a+Math.max(q[0],q[1]),0); return 226*n+3.7*n*n; } return t.reduce((a,q)=>a+142*q[1]+76*q[0],0); }; const T0=A.t.map(q=>[q[0],q[1]]), mk=f=>T0.map(q=>q.map(v=>Math.round(v*f))); let f=.3; while(f<9&&seats(mk(f))<A.cap) f+=.02; A.t=mk(f).map(q=>A.corner?[Math.max(q[0],q[1]),Math.max(q[0],q[1])]:q).filter(q=>q[0]+q[1]>0); return A; }
+/* stående tilskuere fylder det halve af siddende */
+function fitCap(A){ const need=A.cap-(A.st||0)*.5, ex=A.ext||0, seats=t=>{ if(A.corner){ const n=t.reduce((a,q)=>a+Math.max(q[0],q[1]),0); return 254*n+4.16*n*n-(A.cut?17*A.cut+4.7*A.cut*A.cut:0); } return t.reduce((a,q)=>a+3.7*(43.6+2*ex)*q[1]+86*q[0],0); }; const T0=A.t.map(q=>[q[0],q[1]]), mk=f=>T0.map(q=>q.map(v=>Math.round(v*f))); let f=.2; while(f<9&&seats(mk(f))<need) f+=.02; if(f>.2&&need-seats(mk(f-.02))<seats(mk(f))-need) f-=.02; A.t=mk(f).map(q=>A.corner?[Math.max(q[0],q[1]),Math.max(q[0],q[1])]:q).filter(q=>q[0]+q[1]>0); return A; }
 AR.STU.t=[[9,9],[3,4]];
 Object.values(AR).forEach(fitCap);
 const CLUBH={cl:{VES:'VES','FÜC':'BER',POR:'POR',PAR:'PAR',NAN:'NAN',MTM:'KAS',PLO:'PLO',VAR:'VAR',AAL:'AAL',PSG:'PSG',ZAG:'ZAG',CEL:'CEL',SCP:'SCP',SZE:'SZE',GOG:'SVE',KRI:'KRI',BAR:'BAR',MON:'MON',DIN:'DIN',SAH:'AAR',SCM:'MAG',KIE:'KCE',KOL:'TRO',KLU:'KRN'},
  dk:{AAL:'AAL',GOG:'GUD',SAH:'AAR',SHH:'SKA',FHK:'FRE'}, de:{THW:'KIE',SCM:'MAG','FÜC':'BER',MTM:'KAS',HAN:'HAN',STU:'STU'}};
 /* resten af ligaholdene: en hal i passende størrelse i klubbens egne farver. [navn, by, tilskuere, tag] */
-const GENH={dk:{BSH:['JYSK Arena','Silkeborg',3900,'steel'],REH:['Blue Water Dokken','Esbjerg',3386,'truss'],SKH:['Skjern Bank Arena','Skjern',2400,'glulam'],TTH:['Gråkjær Arena','Holstebro',3250,'steel'],KIF:['Sydbank Arena','Kolding',4500,'white'],MTH:['Sparekassen Thy Arena','Thisted',1500,'glulam'],NSH:['Nordsjællands hjemmebane','Nordsjælland',2000,'steel'],TMS:['Ringsteds hjemmebane','Ringsted',1800,'truss'],SFH:['Skives hjemmebane','Skive',1800,'glulam']},
+const GENH={dk:{BSH:['JYSK Arena','Silkeborg',2400,'steel',500,[5,9]],REH:['Blue Water Dokken','Esbjerg',3579,'truss',959,[8,9]],SKH:['Skjern Bank Arena','Skjern',3264,'glulam',370,[9,9]],TTH:['Gråkjær Arena','Holstebro',3250,'steel',700,[7,9]],KIF:['Sydbank Arena','Kolding',4064,'white',1364,[8,9]],MTH:['Sparekassen Thy Arena','Mors',2376,'glulam',1300,[4,9]],NSH:['Helsinge-hallen','Helsinge',1500,'steel',400,[3,9]],TMS:['Ringsted Arena','Ringsted',1200,'truss',624,[2,9]],SFH:['BioCirc Arena','Skive',1080,'glulam',280,[2,9]]},
  de:{FLE:['GGW Arena','Flensburg',6300,'steel'],'GÖP':['EWS Arena','Göppingen',5600,'white'],GUM:['Schwalbe-Arena','Gummersbach',4132,'glulam'],ERL:['PSD Bank Nürnberg Arena','Nürnberg',8400,'truss'],BAL:['Sparkassen-Arena','Balingen',2350,'steel'],RNL:['SAP Arena','Mannheim',13200,'ring'],LEM:['Phoenix Contact Arena','Lemgo',4520,'white'],EIS:['Werner-Aßmann-Halle','Eisenach',3100,'truss'],BIE:['EgeTrans Arena','Bietigheim',4500,'steel'],HAM:['Barclays Arena','Hamburg',13000,'ribs'],WET:['Buderus Arena','Wetzlar',4400,'white'],BHC:['PSD Bank Dome','Düsseldorf',11974,'ring']}};
 const mixH=(a,b,f)=>{ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), x=p(a), y=p(b); return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*f).toString(16).padStart(2,'0')).join(''); };
 function clubHall(lg,c){ const k=CLUBH[lg]&&CLUBH[lg][c]; if(k) return k; const q=GENH[lg]&&GENH[lg][c], T=(LEAGUES[lg]?LEAGUES[lg].teams:[]).find(x=>(x.c||x)===c)&&curTeamOf(lg,c); if(!q||!T) return 'std'; const id=lg+'_'+c; if(AR[id]) return id;
-  const [a,b,d]=T.home, cap=q[2], wh=h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11); }, m=wh(a)>205?(wh(b)>205?d:b):a, l=a===m?(b===m?'#ffffff':b):a, dark=mixH(m,'#0b0f18',.38);
-  const t=cap>8000?[[7,8],[5,6],[6,7]]:cap>5000?[[8,9],[5,6]]:cap>4000?[[8,8],[5,5]]:cap>3000?[[6,9]]:cap>2100?[[4,9]]:[[2,8]], big=cap>4000, h=[...c].reduce((n,x)=>n*7+x.charCodeAt(0),3)%4;
-  AR[id]={nm:q[0],by:q[1],cap,bd:[m,l===m?'#ffffff':l],ro:mixH(m,'#2a3442',.58),t,s:[m,h%2?dark:(wh(l)>205?'#dfe4e9':l)],pat:['block','wave','half',''][h],led:wh(m)>60?mixH(m,'#ffffff',.18):wh(l)>90?mixH(l,m,.25):'#9fb4cc',conc:big?'#30353d':'#646a72',wall:q[3]==='glulam'?'#b98a58':['#c9cfd4','#8b929a','#a4644a','#5d6670'][h],corner:big?1:0,ring:t.length>1?1.4:0,wood:q[3]==='glulam'?1:0,glass:cap>5000?'#ffe0b0':0,cube:cap>8000?1:0,ew:q[3]==='glulam'?'wood':['panel','win','brick','panel'][h],fl:[['#5590b8','#4a84ad','#5c919c','#7f8c98'][h],dark],rib:[q[0].replace(/ hjemmebane/,'').split(' ').slice(0,2).join(' ').toUpperCase().slice(0,14),q[1].toUpperCase()],full:.93}; fitCap(AR[id]); return id; }
+  const [a,b,d]=T.home, cap=q[2], stp=q[4]||0, wh=h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11); }, m=wh(a)>205?(wh(b)>205?d:b):a, l=a===m?(b===m?'#ffffff':b):a, dark=mixH(m,'#0b0f18',.38);
+  const t=q[5]?[q[5]]:cap>8000?[[7,8],[5,6],[6,7]]:cap>5000?[[8,9],[5,6]]:cap>4000?[[8,8],[5,5]]:cap>3000?[[6,9]]:cap>2100?[[4,9]]:[[2,8]], big=cap>4100, h=[...c].reduce((n,x)=>n*7+x.charCodeAt(0),3)%4;
+  AR[id]={nm:q[0],by:q[1],cap,st:stp,bd:[m,l===m?'#ffffff':l],ro:mixH(m,'#2a3442',.58),t,s:[m,h%2?dark:(wh(l)>205?'#dfe4e9':l)],pat:['block','wave','half',''][h],led:wh(m)>60?mixH(m,'#ffffff',.18):wh(l)>90?mixH(l,m,.25):'#9fb4cc',conc:big?'#30353d':'#646a72',wall:q[3]==='glulam'?'#b98a58':['#c9cfd4','#8b929a','#a4644a','#5d6670'][h],corner:big?1:0,ring:t.length>1?1.4:0,wood:q[3]==='glulam'?1:0,glass:cap>5000?'#ffe0b0':0,cube:cap>8000?1:0,ew:q[3]==='glulam'?'wood':['panel','win','brick','panel'][h],fl:[['#5590b8','#4a84ad','#5c919c','#7f8c98'][h],dark],rib:[q[0].replace(/ hjemmebane/,'').split(' ').slice(0,2).join(' ').toUpperCase().slice(0,14),q[1].toUpperCase()],full:.93}; fitCap(AR[id]); return id; }
 const curTeamOf=(lg,c)=>{ const o=league; league=lg; let r; try{ r=curTeams().find(t=>t.c===c); }finally{ league=o; } return r; };
 const evTxt=()=>floorKey==='vm'?'VM 2027':floorKey==='cl'?'CHAMPIONS LEAGUE':league==='de'?'BUNDESLIGA':'HERRELIGAEN';
 const lum2=h=>{ const n=parseInt(h.slice(1),16); return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; };
@@ -2050,29 +2051,45 @@ function useHall(lg,home,sub){ arenaKey=clubHall(lg,home); homeT=teamSel[1]===ho
 /* gulvet i ligakampe tager farve efter hallen */
 const flNow=()=>{ const A=AR[arenaKey]; if(floorKey==='klub'&&A&&A.fl) return A.fo||(A.fo={...FLOORS.klub,field:A.fl[0],area:A.fl[1],runoff:A.ro,board:A.bd,out:'#0c0f15'}); return FLOORS[floorKey]||FLOORS.landskamp; };
 /* endevæg bag målet, når tribunen er lav eller mangler */
-function paintEnd(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u; A.pe=!(A.corner||uS-uE<.5); if(!A.pe) return; const y=AY0-arEnd(uE)+.1, yb=AY1+arEnd(uE)-.1, H=9.5, x0=-1.5, w=23, XW=Math.max(9,arSide(uS)-.6), W2=shade2(A.wall,-.22);
+function paintEnd(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u; A.pe=!A.corner||!!A.room; if(!A.pe) return; const y=AY0-arEnd(uE)+.1, yb=AY1+arEnd(uE)-.1, H=9.5, x0=-1.5, w=23, XW=arSide(uS)+.75, W2=shade2(A.wall,-.22);
   g.save(); g.fillStyle='#04060c'; g.fillRect(x0-.2,AB.y,w+.4,y-H-AB.y); g.fillRect(x0-.2,yb,w+.4,30); g.fillStyle=shade2(A.wall,-.42); g.fillRect(x0-XW,yb,w+2*XW,1.5); g.fillStyle=shade2(A.wall,-.10); g.fillRect(x0-XW,yb,w+2*XW,.28);
   g.fillStyle=W2; g.fillRect(x0-XW,y-H,w+2*XW,H); const q=g.createLinearGradient(0,y-H,0,y); q.addColorStop(0,'rgba(4,8,16,.62)'); q.addColorStop(.6,'rgba(4,8,16,.12)'); q.addColorStop(1,'rgba(4,8,16,.30)');
-  if(A.ew==='wood'){ for(let i=0;i<(w+2*XW)/.45;i++){ g.fillStyle=['#b98a58','#c79c68','#a97b4a','#d0a873'][(i*7)%4]; g.globalAlpha=.55; g.fillRect(x0-XW+i*.45,y-H,.40,H); } g.globalAlpha=1; }
+  g.beginPath(); g.rect(x0-XW,y-H,w+2*XW,H+90); g.clip(); if(A.ew==='wood'){ for(let i=0;i<(w+2*XW)/.45;i++){ g.fillStyle=['#b98a58','#c79c68','#a97b4a','#d0a873'][(i*7)%4]; g.globalAlpha=.55; g.fillRect(x0-XW+i*.45,y-H,.40,H); } g.globalAlpha=1; }
   else if(A.ew==='brick'){ for(let r=0;r<34;r++) for(let i=0;i<(w+2*XW)/.66;i++){ g.fillStyle=shade2(A.wall,((i*13+r*7)%5-2)*.05-.12); g.fillRect(x0-XW+i*.66+(r%2)*.33,y-H+r*.28,.62,.24); } }
   else { g.strokeStyle='rgba(10,16,28,.22)'; g.lineWidth=.05; g.beginPath(); for(let i=0;i<(w+2*XW)/2.1;i++){ g.moveTo(x0-XW+i*2.1,y-H); g.lineTo(x0-XW+i*2.1,y); } for(let r=1;r<5;r++){ g.moveTo(x0-XW,y-r*1.9); g.lineTo(x0+w+XW,y-r*1.9); } g.stroke(); }
   if(A.ew==='win'){ for(let i=0;i<11;i++){ const X=x0+.4+i*2.05; g.fillStyle='#bcd9ee'; g.fillRect(X,y-6.4,1.75,2.5); g.fillStyle='rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(X+.2,y-3.9); g.lineTo(X+1.1,y-6.4); g.lineTo(X+1.5,y-6.4); g.lineTo(X+.6,y-3.9); g.fill(); } }
   g.fillStyle=q; g.fillRect(x0-XW,y-H,w+2*XW,H);
+  // samme væg i den anden ende
+  { const yw=yb+.28; g.fillStyle=W2; g.fillRect(x0-XW,yw,w+2*XW,H); const m=g.getTransform(), X=(x0-XW)*m.a+m.e, Y=(y-H)*m.d+m.f, cw=(w+2*XW)*m.a, ch=H*m.d; if(X>=-1&&Y>=-1&&Y+ch<=g.canvas.height){ g.save(); g.translate(0,2*yw+H); g.scale(1,-1); g.drawImage(g.canvas,Math.max(0,X),Math.max(0,Y),cw,ch,x0-XW,yw,w+2*XW,H); g.restore(); }
+    for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle=k?A.bd[1]:A.bd[0]; g.fillRect(X,yw+.95,2.0,3.1); g.fillStyle=k?A.bd[0]:A.bd[1]; g.fillRect(X+.72,yw+.95,.56,3.1); } g.fillStyle='#0a0d13'; g.beginPath(); g.roundRect(6.6,yw+1.1,6.8,2.7,.14); g.fill(); arText(g,A.rib[0],10,yw+2.05,.9,'#ffffff'); arText(g,evTxt(),10,yw+3.05,.5,'#ffc64a'); }
   // bannere i klubfarver, måltavle og døre
   const c1=A.bd[0], c2=A.bd[1]; for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(X+.10,y-3.95,2.0,3.1); g.fillStyle=k?c2:c1; g.fillRect(X,y-4.05,2.0,3.1); g.fillStyle=k?c1:c2; g.fillRect(X+.72,y-4.05,.56,3.1); }
   if(A.ew==='screen'){ g.fillStyle='#07090d'; g.fillRect(5.6,y-4.4,8.8,3.4); const z=g.createLinearGradient(5.8,0,14.2,0); z.addColorStop(0,shade2(c1,-.3)); z.addColorStop(.5,c1); z.addColorStop(1,shade2(c1,-.3)); g.fillStyle=z; g.fillRect(5.8,y-4.2,8.4,3.0); arText(g,A.rib[0],10,y-3.2,1.3,'#fff'); arText(g,evTxt(),10,y-1.85,.72,c2); }
   else { g.fillStyle='#0a0d13'; g.beginPath(); g.roundRect(6.6,y-3.9,6.8,2.7,.14); g.fill(); arText(g,A.rib[0],10,y-3.32,.74,'#ffffff'); arText(g,'KAMPTAVLE',10,y-2.62,.34,'#8fa0b8'); arText(g,(TEAMS[0].code||teamSel[0])+'  –  '+teamSel[1],10,y-1.86,.88,'#ffc64a'); }
   for(const X of [-3.6,21.9]){ g.fillStyle='#151a22'; g.fillRect(X,y-2.5,1.7,2.5); g.fillStyle='rgba(120,255,170,.8)'; g.fillRect(X+.45,y-2.85,.8,.22); }
   g.restore(); }
+
+/* haller uden pladser i hjørnerne: et firkantet rum, hvor fire lige tribuner står på gulvet, og man kan gå ind i alle fire hjørner */
+function paintRoom(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u, x0=AX-arSide(uS)-.9, x1=20-x0, y0=AY0-arEnd(uE)-.2, y1=AY1+arEnd(uE)+.2, fl=mixH(A.ro||'#33404e','#59616b',.55), ex=A.ext||0;
+  g.fillStyle=fl; g.fillRect(x0,y0,x1-x0,y1-y0); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=.05; g.beginPath(); for(let x=x0;x<x1;x+=1.6){ g.moveTo(x,y0); g.lineTo(x,y1); } g.stroke();
+  for(const x of [x0-1.5,x1]){ g.fillStyle=shade2(A.wall,-.42); g.fillRect(x,y0-9.4,1.5,y1-y0+18.9); g.fillStyle=shade2(A.wall,-.12); g.fillRect(x+(x<0?1.22:0),y0-9.4,.28,y1-y0+18.9); }
+  const y9=ex+1.6; for(const L of [1,0]) for(const T of [1,0]){ const yy=T?AY0-.4-y9:AY1+y9-1.2, dx=L?x0+1.0:x1-3.0, dy=T?y0+.05:y1-.25;   // udgang, dørlys og et gelænder for enden af langsiden
+    const q=g.createRadialGradient(L?x0+3:x1-3,T?y0+2:y1-2,.4,L?x0+3:x1-3,T?y0+2:y1-2,6); q.addColorStop(0,'rgba(255,236,196,.20)'); q.addColorStop(1,'rgba(255,236,196,0)'); g.fillStyle=q; g.fillRect(L?x0:x1-9,T?y0:y1-9,9,9); if(!T){ g.fillStyle='#10151d'; g.fillRect(dx,dy-.1,2.0,.35); g.fillStyle='rgba(120,255,170,.85)'; g.fillRect(dx+.7,dy-.34,.6,.16); } } }
+/* tribunernes gavle, så de står som rigtige bygninger i rummet */
+function paintGable(g,A,rows){ const sd=rows.filter(r=>r.side), e=rows.filter(r=>r.end), ex=A.ext||0, uS=sd[sd.length-1].u, c=shade2(A.conc,-.38); for(const L of [1,0]){ const X=u=>L?AX-arSide(u):20-AX+arSide(u), yb=42.75+ex; g.fillStyle=c; g.beginPath(); g.moveTo(X(-.45),yb-arLift(-.45)); g.lineTo(X(uS+.5),yb-arLift(uS+.5)); g.lineTo(X(uS+.5),yb+.55); g.lineTo(X(-.45),yb+.55); g.closePath(); g.fill(); g.strokeStyle='rgba(235,240,246,.55)'; g.lineWidth=.07; g.beginPath(); g.moveTo(X(-.45),yb-arLift(-.45)-.75); g.lineTo(X(uS+.5),yb-arLift(uS+.5)-.75); for(let u=0;u<=uS;u+=1.5){ g.moveTo(X(u),yb-arLift(u)); g.lineTo(X(u),yb-arLift(u)-.75); } const yt=-1.75-ex; g.moveTo(X(-.45),yt-arLift(-.45)-.6); g.lineTo(X(uS+.5),yt-arLift(uS+.5)-.6); g.stroke(); }
+  if(e.length){ const u1=e[e.length-1].u+.5; g.strokeStyle='rgba(235,240,246,.45)'; g.lineWidth=.08; g.beginPath(); for(const x of [-1.5,21.5]){ g.moveTo(x,AY0-arEnd(-.4)-.5); g.lineTo(x,AY0-arEnd(u1)-.5); g.moveTo(x,AY1+arEnd(-.4)-.5); g.lineTo(x,AY1+arEnd(u1)-.5); } g.stroke(); } }
+
+/* lille åbning nederst i hvert hjørne: her er der gulv og indgang i stedet for de forreste rækker */
+function paintCut(g,A){ const u=A.cut-.62, c=shade2(A.conc,-.45); for(let k=0;k<4;k++){ const P=[]; for(let i=0;i<=12;i++) P.push(arCorner(k,u,i/12*Math.PI/2)); const line=(dy,w,col)=>{ g.strokeStyle=col; g.lineWidth=w; g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]+dy):g.moveTo(p[0],p[1]+dy)); g.stroke(); }; g.lineCap='butt'; line(.08,.62,c); line(-.30,.07,'rgba(238,242,247,.8)'); const m=P[6]; g.fillStyle='#0b0e14'; g.beginPath(); g.arc(m[0],m[1]+.05,.42,0,7); g.fill(); g.fillStyle='rgba(120,255,170,.9)'; g.fillRect(m[0]-.22,m[1]-.42,.44,.13); } }
 let ARC=null, ZM=1, introT=0;
 const arNow=()=>AR[arenaKey]||AR.std, arCol=h=>h.length===7?h:'#888888';
 // ringens forløb: u = afstand i rækker fra banen. Hjørnet er en kvart ellipse
 const AX=-1.35, AY0=-2.2, AY1=43.08;
-const arEnd=u=>1.42+.74*u, arSide=u=>1.25+.68*u, arLift=u=>.42*u;
+const arEnd=u=>1.42+.74*u, arSide=u=>1.25+.68*u, arLift=u=>0;
 function arPoint(u,side,k){ // side 0 venstre,1 top,2 højre,3 bund; k = position langs siden i meter
   if(side===0) return [AX-arSide(u),k-arLift(u)]; if(side===2) return [20-AX+arSide(u),k-arLift(u)]; if(side===1) return [k,AY0-arEnd(u)]; return [k,AY1+arEnd(u)]; }
 function arCorner(c,u,a){ const L=c===0||c===3, T=c<2, x=(L?AX:20-AX)+(L?-1:1)*arSide(u)*Math.cos(a), y=(T?AY0-arEnd(u)*Math.sin(a):AY1+arEnd(u)*Math.sin(a))-arLift(u)*(1-Math.sin(a)); return [x,y]; }   /* løftet aftager blødt mod enden, så hjørnet aldrig rager over midten */
-function arPath(g,u,corner){ g.beginPath(); const n=10, go=(p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);
+function arPath(g,u,corner){ g.beginPath(); const n=26, go=(p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);
   if(corner){ const P=[]; for(let i=0;i<=n;i++) P.push(arCorner(0,u,i/n*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(1,u,(1-i/n)*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(2,u,i/n*Math.PI/2)); for(let i=0;i<=n;i++) P.push(arCorner(3,u,(1-i/n)*Math.PI/2)); P.forEach(go); g.closePath(); }
   else { go(arPoint(u,0,-1.6),0); go(arPoint(u,0,42.6),1); go(arPoint(u,1,-1.2),0); go(arPoint(u,1,21.2),1); go(arPoint(u,2,-1.6),0); go(arPoint(u,2,42.6),1); go(arPoint(u,3,-1.2),0); go(arPoint(u,3,21.2),1); } }
 // små tilskuere set fra siden og bagfra (til siderne og den nære ende), 3 stillinger: sidder, jubel A, jubel B
@@ -2095,30 +2112,29 @@ function arFigs(S){ const cw=Math.ceil(.9*S), ch=Math.ceil(1.35*S), N=40, c=docu
 function arRows(A){ const o=[]; let u=0; A.t.forEach((q0,k)=>{ const q=A.corner?[Math.max(q0[0],q0[1]),Math.max(q0[0],q0[1])]:q0; if(k) u+=A.ring/.74+.3; const n=Math.max(q[0],q[1]); for(let i=0;i<n;i++) o.push({u:u+i,k,i,end:i<q[0],side:i<q[1]}); A.t[k].u0=u; u+=n; }); o.top=u; return o; }
 function arText(g,t,x,y,h,col,al,sp){ g.font=`700 ${h}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`; g.textAlign=al||'center'; g.textBaseline='middle'; g.fillStyle=col; if('letterSpacing' in g&&sp) g.letterSpacing=sp+'px'; g.fillText(t,x,y); if('letterSpacing' in g) g.letterSpacing='0px'; }
 let AB={x:-17.5,y:-25,w:55,h:91};
-function arSize(){ const A=arNow(), rows=arRows(A), e=rows.filter(r=>r.end), uE=e.length?e[e.length-1].u+1:0, top=rows.top, hx=arSide(top)+4.6, hy=A.corner?arEnd(top)+4.8:Math.max(arEnd(uE)+10,arLift(top)+5); return {x:AX-hx,y:AY0-hy,w:20-2*AX+2*hx,h:AY1-AY0+hy+arEnd(A.corner?top:uE)+4.8}; }
+function arSize(){ const A=arNow(), rows=arRows(A), e=rows.filter(r=>r.end), uE=e.length?e[e.length-1].u+1:0, top=rows.top, hx=arSide(top)+4.6, hy=A.corner&&!A.room?arEnd(top)+4.8:Math.max(arEnd(uE)+10,arLift(top)+(A.ext||0)+5); return {x:AX-hx,y:AY0-hy,w:20-2*AX+2*hx,h:AY1-AY0+hy+(A.corner&&!A.room?arEnd(top)+4.8:hy)}; }
 let ASZ=null, ASK=''; const arS=()=>{ if(ASK!==arenaKey||!ASZ){ ASZ=arSize(); ASK=arenaKey; } return ASZ; };
 function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key=arenaKey, vis2=(x,y)=>x>B.x-1&&x<B.x+B.w+1&&y>B.y-1&&y<B.y+B.h+2; g.setTransform(S,0,0,S,-B.x*S,-B.y*S);
-  g.fillStyle='#04060c'; g.fillRect(AB.x,AB.y,AB.w,AB.h);
+  g.fillStyle='#04060c'; g.fillRect(AB.x,AB.y,AB.w,AB.h); if(!A.corner||A.room) paintRoom(g,A,rows);
   // gulvet uden om banen
   const fl=flNow(), BD=A.bd||fl.board; g.fillStyle=A.ro?shade2(A.ro,-.25):shade2(arCol(fl.field),-.46); g.fillRect(-3,-3.6,26,48.6);
   // udstyr langs siden: bænke, dommerbord og fotografer
   // væg og tagkant bag øverste række
-  const top=rows.top; g.lineJoin='round'; for(const [o,w,c] of [[4.4,4.2,shade2(A.wall,-.5)],[1.5,2.6,shade2(A.wall,-.28)]]){ arPath(g,top+o,A.corner); g.strokeStyle=c; g.lineWidth=w; g.stroke(); }
-  if(A.win){ g.save(); arPath(g,top+2.0,0); g.setLineDash([1.7,.35]); g.strokeStyle='rgba(190,215,235,.55)'; g.lineWidth=.75; g.stroke(); g.restore(); }
+  const top=rows.top; g.lineJoin='round'; for(const [o,w,c] of [[4.4,4.2,shade2(A.wall,-.5)],[1.5,2.6,shade2(A.wall,-.28)]].slice(A.corner&&!A.room?0:9)){ arPath(g,top+o,A.corner); g.strokeStyle=c; g.lineWidth=w; g.stroke(); }
+  if(A.win&&A.corner){ g.save(); arPath(g,top+2.0,0); g.setLineDash([1.7,.35]); g.strokeStyle='rgba(190,215,235,.55)'; g.lineWidth=.75; g.stroke(); g.restore(); }
   paintEnd(g,A,rows);
   // hjørner uden siddepladser: betonvægge, mandehul og lys
-  if(!A.corner){ for(const cx of [-1.35,21.35]) for(const T of [1,0]){ const L=cx<0; g.save(); const y0=T?AY0:AY1, dir=T?-1:1, sR=rows.filter(r=>r.side), eR=rows.filter(r=>r.end), X=Math.max(9.5,arSide(sR[sR.length-1].u)+.5), Y=Math.max(9.2,(eR.length?arEnd(eR[eR.length-1].u):0)+.7,.46*X+(T?3.6:0)); g.fillStyle=shade2(A.conc,-.30); g.beginPath(); g.moveTo(cx,y0+dir*.6); g.lineTo(cx+(L?-1:1)*X,y0+(T?-.5:-.44)*X); g.lineTo(cx+(L?-1:1)*X,y0+dir*Y); g.lineTo(cx,y0+dir*Y); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.25)'; g.lineWidth=.06; g.beginPath(); for(let i=1;i<X/1.1;i++){ g.moveTo(cx+(L?-1:1)*i*1.1,y0+dir*Y); g.lineTo(cx+(L?-1:1)*i*1.1,y0+dir*(.6)); } g.stroke(); g.fillStyle='#0a0d12'; g.beginPath(); g.roundRect(cx+(L?-4.6:2.2),y0+dir*3.6-1.1,2.4,2.2,.15); g.fill(); g.fillStyle='rgba(255,236,190,.55)'; g.fillRect(cx+(L?-4.4:2.4),y0+dir*3.6-1.0,2.0,.16); if(T){ g.fillStyle=A.led; g.globalAlpha=.9; g.fillRect(cx+(L?-6.8:1.4),y0-7.3,5.4,1.5); g.globalAlpha=1; { const q=L?A.rib[0]:A.rib[1]; arText(g,q,cx+(L?-4.1:4.1),y0-6.53,Math.min(.92,10.6/q.length),lum2(A.led)>165?'#10151f':'#ffffff'); } } g.restore(); } }
-  const place=(r,cb)=>{ const st=.54, gap=k=>{ const m=((k%6.4)+6.4)%6.4; return m<.72; }; const out=[];
-    if(r.side) for(let k=-1.2+(r.i%2)*.27;k<42.4;k+=st) if(!gap(k+.6)) { let p=arPoint(r.u,0,k); out.push([p[0],p[1],2,1]); p=arPoint(r.u,2,k); out.push([p[0],p[1],2,-1]); }
+  const place=(r,cb)=>{ const st=.48, ex=A.ext||0, gap=k=>{ const m=((k%6.4)+6.4)%6.4; return m<.72; }; const out=[];
+    if(r.side) for(let k=-1.2-ex+(r.i%2)*.24;k<42.4+ex;k+=st) if(!gap(k+.6)) { let p=arPoint(r.u,0,k); out.push([p[0],p[1],2,1]); p=arPoint(r.u,2,k); out.push([p[0],p[1],2,-1]); }
     if(r.end) for(let k=-1.1+(r.i%2)*.27;k<21.2;k+=st) if(!((k>4.95&&k<5.62)||(k>14.32&&k<15))){ let p=arPoint(r.u,1,k); out.push([p[0],p[1],9,1]); p=arPoint(r.u,3,k); out.push([p[0],p[1],0,1]); }
-    if(A.corner&&r.end&&r.side){ const len=1.57*(arEnd(r.u)+arSide(r.u))/2, n=Math.floor(len/st); for(let c=0;c<4;c++) for(let i=1;i<n;i++){ const a=i/n*Math.PI/2; if(Math.abs(a-.785)<.34/(len/1.57)) continue; const p=arCorner(c,r.u,a), L=c===0||c===3; out.push([p[0],p[1],c<2?(a>.55?9:2):(a>.55?1:2),L?1:-1]); } }
+    if(A.corner&&r.end&&r.side&&!(r.i<(A.cut||0))){ const len=1.57*(arEnd(r.u)+arSide(r.u))/2, n=Math.floor(len/st); for(let c=0;c<4;c++) for(let i=1;i<n;i++){ const a=i/n*Math.PI/2; if(Math.abs(a-.785)<.34/(len/1.57)) continue; const p=arCorner(c,r.u,a), L=c===0||c===3; out.push([p[0],p[1],c<2?(a>.55?9:2):(a>.55?1:2),L?1:-1]); } }
     out.sort((a,b)=>a[1]-b[1]); for(const o of out) cb(o); };
   const seatCol=(r,x,y)=>{ if(A.pat==='block') return Math.floor((x+y*.7+60)/6.4)%3===0?A.s[1]:A.s[0]; if(A.pat==='half') return y<20?A.s[0]:A.s[1]; if(A.pat==='wave') return Math.sin((x+y)*.42+r.i*.75)>0?A.s[0]:A.s[1]; return A.s[r.i%2]; };
   // rækker udefra og ind; enderne tegnes bagfra
   const RR=rows.slice().sort((a,b)=>b.u-a.u);
   for(const r of RR){ const ends=r.end, sides=r.side;
     // trin i beton
-    const strip=(w,c)=>{ g.strokeStyle=c; g.lineWidth=w; if(A.corner&&ends&&sides){ arPath(g,r.u,1); g.stroke(); } else { g.beginPath(); const q=(s,a,b)=>{ const p=arPoint(r.u,s,a), o=arPoint(r.u,s,b); g.moveTo(p[0],p[1]); g.lineTo(o[0],o[1]); }; if(sides){ q(0,-1.6,42.6); q(2,-1.6,42.6); } if(ends){ q(1,-1.3,21.3); q(3,-1.3,21.3); } g.stroke(); } };
+    const strip=(w,c)=>{ g.strokeStyle=c; g.lineWidth=w; if(A.corner&&ends&&sides&&!(r.i<(A.cut||0))){ arPath(g,r.u,1); g.stroke(); } else { g.beginPath(); const q=(s,a,b)=>{ const p=arPoint(r.u,s,a), o=arPoint(r.u,s,b); g.moveTo(p[0],p[1]); g.lineTo(o[0],o[1]); }; if(sides){ q(0,-1.6-(A.ext||0),42.6+(A.ext||0)); q(2,-1.6-(A.ext||0),42.6+(A.ext||0)); } if(ends){ q(1,-1.3,21.3); q(3,-1.3,21.3); } g.stroke(); } };
     g.save(); g.translate(0,-.10); strip(.86,shade2(A.conc,(r.i%2?-.06:.04)-r.k*.10)); g.restore(); g.save(); g.translate(0,.12); strip(.07,'rgba(255,255,255,.10)'); g.restore();
     const list=[]; place(r,o=>{ const h=R(), h2=R(), em=h>(MIX.full||A.full); list.push([o,h,h2,em]); });
     for(const [o] of list){ const [x,y,v]=o; if(!vis2(x,y)) continue; g.fillStyle=seatCol(r,x,y); if(v===2) g.fillRect(x-(o[3]>0?.20:-.02),y-.40,.18,.44); else g.fillRect(x-.22,y-.40,.44,.42); }
@@ -2138,12 +2154,13 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
   if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); if(key==='HAN'){ q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); } else { q.addColorStop(0,shade2(A.bd[0],-.3)); q.addColorStop(.5,A.bd[0]); q.addColorStop(1,shade2(A.bd[0],-.3)); } g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,evTxt()+' · '+A.rib[1],10,y-.34,floorKey==='cl'?1.0:1.45,'#fff'); } }
   if(A.phones){ for(let i=0;i<170;i++){ const u=rows.top-7*R(), s=[0,1,2,3][Math.floor(R()*4)], k=s%2?R()*22-1:R()*44-2, p=arPoint(u,s,k); g.fillStyle='rgba(235,242,255,.85)'; g.fillRect(p[0],p[1]-.6,.07,.07); g.fillStyle='rgba(200,220,255,.12)'; g.beginPath(); g.arc(p[0],p[1]-.57,.2,0,7); g.fill(); }
     for(const [x,c] of [[-6,'rgba(120,70,255,.13)'],[26,'rgba(30,150,255,.13)']]){ const q=g.createRadialGradient(x,20,3,x,20,24); q.addColorStop(0,c); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(AB.x,AB.y,AB.w,AB.h); } }
+  if(!A.corner) paintGable(g,A,rows); if(A.cut) paintCut(g,A);
   // LED-bander langs siderne, udskiftningsbænke og bord
   for(const [x,L] of [[-2.55,1],[22.25,0]]){ for(let i=0;i<11;i++){ const y=-1.4+i*4; g.fillStyle=i%2?BD[1]:BD[0]; g.fillRect(x,y,.34,3.95); g.save(); g.translate(x+.17,y+2); g.rotate(L?-Math.PI/2:Math.PI/2); arText(g,i%2?evTxt():A.rib[1],0,0,.30,i%2?BD[0]:BD[1]); g.restore(); } }
 }
 function drawBenches(g){ const F=ARC&&ARC.F; if(!F||(VW/SC<23&&ZM>.97)) return; g.fillStyle='#e9edf3'; g.fillRect(21.0,18.3,.55,3.5); g.fillStyle='#2a3a5c'; g.fillRect(21.0,18.3,.12,3.5);
   for(const [y0,k0] of [[12.2,14],[22.6,0]]) for(let i=0;i<9;i++){ const y=y0+i*.62; g.fillStyle='#10151f'; g.fillRect(21.05,y-.36,.40,.46); g.fillStyle='#39445a'; g.fillRect(21.40,y-.50,.10,.58); g.save(); g.translate(21.22,y); g.scale(-1,1); g.drawImage(F.c,(k0+(i*5)%13)*F.cw,6*F.ch,F.cw,F.ch,-.45,-1.21,.9,1.35); g.restore(); } }
-function arPathT(g,u,A,r){ if(A.corner&&r.end&&r.side) arPath(g,u,1); else { g.beginPath(); const q=(s,a,b)=>{ const p=arPoint(u,s,a), o=arPoint(u,s,b); g.moveTo(p[0],p[1]); g.lineTo(o[0],o[1]); }; if(r.side){ q(0,-1.6,42.6); q(2,-1.6,42.6); } if(r.end){ q(1,-1.3,21.3); q(3,-1.3,21.3); } } }
+function arPathT(g,u,A,r){ if(A.corner&&r.end&&r.side) arPath(g,u,1); else { g.beginPath(); const q=(s,a,b)=>{ const p=arPoint(u,s,a), o=arPoint(u,s,b); g.moveTo(p[0],p[1]); g.lineTo(o[0],o[1]); }; if(r.side){ q(0,-1.6-(A.ext||0),42.6+(A.ext||0)); q(2,-1.6-(A.ext||0),42.6+(A.ext||0)); } if(r.end){ q(1,-1.3,21.3); q(3,-1.3,21.3); } } }
 let CRN=72;
 function arenaLayer(){ crowdInit(); AB=arS(); const wide=VW/SC>23, S=Math.max(9,Math.min(SC*DPR,wide?30:22,Math.sqrt((wide?5.2e6:2.7e6)/(AB.w*AB.h)))), S2=Math.min(SC*DPR,44), key=[arenaKey,MIX.k,floorKey,Math.round(S*10),Math.round(S2*10),TEAMS[0].shirt,TEAMS[1].shirt].join(); if(ARC&&ARC.key===key) return ARC;
   const F=arFigs(Math.min(44,Math.max(20,S*1.25))), F2=S2>S*1.15?arFigs(S2):F, box=(B,s,f,FF)=>{ const c=document.createElement('canvas'); c.width=Math.ceil(B.w*s); c.height=Math.ceil(B.h*s); paintArena(c.getContext('2d'),s,f,FF,B); return c; };
@@ -2152,7 +2169,7 @@ function arenaLayer(){ crowdInit(); AB=arS(); const wide=VW/SC>23, S=Math.max(9,
 function drawArena(g,fr){ const L=arenaLayer(); const near=L.hi.length&&ZM>.97, part=(c,B)=>{ const y0=Math.max(B.y,vis[0]-.2), y1=Math.min(B.y+B.h,vis[1]+.2); if(y1<=y0) return; const k=c.height/B.h, sy=Math.floor((y0-B.y)*k), sh=Math.min(c.height-sy,Math.ceil((y1-y0)*k)+1); g.drawImage(c,0,sy,c.width,sh,B.x,B.y+sy/k,B.w,sh/k); };
   if(!near) part(L.lo[fr],AB); if(L.hi.length&&ZM>.8) L.HB.forEach((B,i)=>part(L.hi[fr][i],B)); return L; }
 const INTRO=4.2;
-let introOn=false; function introStep(dt){ const on=introT>.5; if(on!==introOn){ introOn=on; document.body.classList.toggle('intro',on); } const fit=Math.min(VW/Math.max(54,arS().w-3),VH/Math.max(70,arS().h-3))/SC; if(introT>0){ introT=Math.max(0,introT-dt); const t=1-introT/INTRO, e=smo((t-.38)/.62); ZM=fit*(1+.10*Math.min(1,t/.38))*(1-e)+e; } else { const tg=(phase==='half'||phase==='over')&&started?Math.min(1,fit*1.22):1; ZM+=(tg-ZM)*(1-Math.exp(-dt*(tg<1?1.6:3.2))); if(Math.abs(ZM-1)<.002&&tg===1) ZM=1; } }
+let introOn=false; function introStep(dt){ const on=introT>.5; if(on!==introOn){ introOn=on; document.body.classList.toggle('intro',on); } const fit=Math.min(VW/Math.max(66,arS().w-3),VH/Math.max(84,arS().h-3))/SC; if(introT>0){ introT=Math.max(0,introT-dt); const t=1-introT/INTRO, e=smo((t-.38)/.62); ZM=fit*(1+.10*Math.min(1,t/.38))*(1-e)+e; } else { const tg=(phase==='half'||phase==='over')&&started?Math.min(1,fit*1.22):1; ZM+=(tg-ZM)*(1-Math.exp(-dt*(tg<1?1.6:3.2))); if(Math.abs(ZM-1)<.002&&tg===1) ZM=1; } }
 function drawIntro(){ if(introT<=0) return; const t=1-introT/INTRO, a=1-smo((t-.40)/.38); const Z=DPR*SC*ZM;
   ctx.setTransform(DPR,0,0,DPR,0,0); const al=smo(t/.10)*(1-smo((t-.80)/.18)); if(al<=0||!introTxt) return; const w=Math.min(VW-28,520), h=104, x=(VW-w)/2, y=VH*.86-h/2; ctx.globalAlpha=al; ctx.fillStyle='rgba(8,14,30,.90)'; ctx.beginPath(); ctx.roundRect(x,y,w,h,12); ctx.fill(); ctx.fillStyle='#ffc64a'; ctx.fillRect(x,y+14,5,h-28);
   const fitT=(s,f,mx)=>{ let q=f; do{ ctx.font=`700 ${q}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`; q--; }while(ctx.measureText(s).width>mx&&q>10); }; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle='#fff'; fitT(introTxt[0],32,w-40); ctx.fillText(introTxt[0],x+22,y+32); ctx.fillStyle='#ffc64a'; fitT(introTxt[1],18,w-40); ctx.fillText(introTxt[1],x+22,y+58); ctx.fillStyle='#cfd8ea'; const m=TEAMDATA[0].name+' – '+TEAMDATA[1].name; fitT(m,19,w-40); ctx.fillText(m,x+22,y+82); ctx.globalAlpha=1; }
