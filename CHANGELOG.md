@@ -2,6 +2,12 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.34.1 – 2026-12-30 – Hallerne i rigtig størrelse
+- Alle hallers størrelse regnes ud fra tilskuertallet, også VM-arenaerne: antallet af pladser på tegningen svarer cirka til virkeligheden
+- Kameraet viser hele hallen ved kampstart, så store og små haller kan sammenlignes. Aalborg er nu en samlet skål hele vejen rundt
+- Tage, spær, tværribber og videokuber er fjernet i alle haller
+- 86-88 % af publikum holder med hjemmeholdet, og udeholdets fans sidder samlet. Tyskland har også omkring 86 % ved VM
+
 ## v0.34.0 – 2026-12-30 – Klubhaller
 - 25 nye haller: alle Champions League-holdenes hjemmebaner samt Sønderjyske og Fredericia. GOG spiller i Svendborg i Champions League og i Gudme i ligaen
 - VM-arenaerne bruges nu også af klubberne: THW Kiel, Magdeburg, Hannover-Burgdorf og Stuttgart. Final4 spilles i Köln
