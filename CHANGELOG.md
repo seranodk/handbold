@@ -2,6 +2,13 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.35.2 – 2026-12-30 – VM-arenaer og Flensburg efter hallernes opbygning
+- Kiel: tre rang hele vejen rundt og fjerde rang som vinger på langsiderne
+- Köln: Unterrang, business, to logeetager og to Oberränge, hvor den øverste er åben i nordenden
+- Hannover: tre ringe. München: Oberrang på tre sider og loger på den fjerde
+- Magdeburg: nedre Tribüne og øvre Rang. Stuttgart: lukket oval i to niveauer
+- Flensburg: ståtribune i nordenden og pladser i hjørnerne
+
 ## v0.35.1 – 2026-12-30 – Symmetriske haller og rigtige klubfarver
 - Alle haller har samme form i begge ender
 - Sparekassen Danmark Arena: pladser hele vejen rundt med en lille åbning nederst i hvert hjørne
