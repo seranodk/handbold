@@ -2,6 +2,11 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.35.4 – 2026-12-30 – Klubtrøjer i Bundesligaen og Champions League
+- Rettet: Hannover-Burgdorf grøn, Eisenach blå, Balingen blå/rød, Bietigheim rød/blå, Bergischer HC blå/hvid, Kristianstad orange, Kolstad rød, Kriens-Luzern blå/hvid, Nantes lilla/gul, Melsungen rød. Hallerne følger med
+- Haller med over 5.000 pladser fylder mindre, men rækkefølgen i størrelse er den samme
+- Skriften på banderne er læselig i alle haller
+
 ## v0.35.3 – 2026-12-30 – GETEC Arena efter foto
 - Magdeburg er tegnet om efter et foto af hallen: blå sæder, mørke bænkerækker forrest, øvre rang kun på langsiderne, ringfoyer med ståpladser, betonvæg med storskærm bag målene, åbne hjørner, rød kant og lyseblå bane
 

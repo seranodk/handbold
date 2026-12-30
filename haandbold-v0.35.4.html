@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.35.3</title>
+<title>Håndbold v0.35.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.35.3';
+const VERSION='0.35.4';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -348,9 +348,9 @@ const CL_TEAMS=[
   p:'G 17 Abrahamsson*^|G 33 D. Marques|LW 21 L. Fernandes*|LW 71 P. C. Oliveira^|RB 24 Llamazares*^|RW 28 J. Ferreira^|LB 5 Gunnarsson|LB 3 J. Gomes|LB 96 G. Oliveira|CB 14 Rui Silva*^|CB 7 Yañez|RB 37 L. Persson|RB 90 G. Duarte|P 15 Salina|P 86 Brandão^|LB 18 V. Costa*^@196'},
  {c:'PAR',n:'Partizan',tier:6,home:['#111111','#ffffff','#111111','#ffffff'],away:['#ffffff','#111111','#ffffff','#111111'],
   p:'G 16 Trnavac*^|G 12 Ćordalija|LW 7 Šotić|LW 2 Sánchez-Migallón^|RW 71 Papović*^|RW 13 Babić|LB 97 Kos*|LB 20 Abutović|LB 19 Kulesh^@206|CB 93 Damjanović|CB 14 S. Ivanov|RB 5 Crnoglavac^|CB 66 Lumbroso^@172|P 55 Wagner*^|P 22 Mičić'},
- {c:'NAN',n:'HBC Nantes',tier:8,home:['#5b2a86','#ffffff','#5b2a86','#ffffff'],away:['#ffffff','#5b2a86','#ffffff','#5b2a86'],
+ {c:'NAN',n:'HBC Nantes',tier:8,home:['#5b2a86','#ffd23c','#5b2a86','#ffd23c'],away:['#ffffff','#5b2a86','#ffffff','#5b2a86'],
   p:'G 1 Pešić|G 16 Bonde^|LW 17 Leopold^@186|LW 24 Peyrabout|RW 19 Odriozola|RW 13 Perić^|LB 7 Turchenko*|LB 2 Lagarde|LB 3 Briet^|CB 9 Tarrafeta*^|CB 6 Norlyk|CB 10 Ovniček|RB 14 Garciandia^|RB 18 Abdi|P 11 Tournat*^|P 15 Gaber'},
- {c:'MTM',n:'MT Melsungen',tier:8,home:['#d71920','#111111','#111111','#ffffff'],away:['#ffffff','#d71920','#ffffff','#d71920'],
+ {c:'MTM',n:'MT Melsungen',tier:8,home:['#d71920','#ffffff','#d71920','#ffffff'],away:['#ffffff','#d71920','#ffffff','#d71920'],
   p:'G 32 Palasics*^|G 16 Simić|LW 7 D. Mandić|LW 11 Ignatow^|RW 73 Kastening|RW 31 D. García^|LB 24 D. Dujshebaev|LB 19 Stefánsson|LB 33 Mensing^|CB 28 Sigrist^|CB 25 Forsell Schefvert|RB 10 Krištopāns*^|RB 6 Balenciaga|P 14 Golla*^|P 2 Marchán'},
  {c:'PLO',n:'Orlen Wisła Płock',tier:7,home:['#1b5fae','#ffffff','#1b5fae','#ffffff'],away:['#ffffff','#1b5fae','#ffffff','#1b5fae'],
   p:'G 16 Vujović*^|G 32 Alilović|LW 66 F. Bjerre^|LW 34 Mihić|RW 9 Szyszko|RW 3 Daszek^|LB 99 Kosorotov*^|LB 49 Szita|CB 8 M. Janc*^|CB 23 Zarabec|RB 22 Richardson*^|RB 43 Ilić*|P 17 Serdio*^|P 19 Šušnja|P 33 Dawydzik'},
@@ -370,7 +370,7 @@ const CL_TEAMS=[
   p:'G 80 Portner*^|G 16 Mikler|LW 18 Jelinić*^|LW 25 Frimmel|RW 24 Šoštarić*^|RW 93 Szilágyi|LB 51 Mačkovšek*|LB 77 M. Rød*^!|LB 44 Horiha|CB 34 Kukić^|CB 7 Lukács|RB 11 Sandell*^|RB 97 Matić|P 27 Bánhidi|P 45 Rosta^|P 31 Toto'},
  {c:'GOG',n:'GOG',tier:7,home:['#f5c400','#13294b','#13294b','#13294b'],away:['#13294b','#f5c400','#13294b','#f5c400'],
   p:'G 1 K. Møller*^|G 12 F. Wolff|LW 17 Dalby|LW 21 Kildelund|RW 33 I. Persson*^|RW 34 Münster-Hansen|CB 78 Ó. Mittún*^|LB 8 M. Zehnder*^|LB 7 Vilhelmsen|RB 29 H. Lykke*^|CB 3 N. Pedersen|RB 2 E. K. Bak|RB 24 E. Sørensen|P 4 Magaard*^|P 13 L. Balstad|LB 79 Tonnesen!'},
- {c:'KRI',n:'IFK Kristianstad',tier:5,home:['#0a4ea2','#ffffff','#ffffff','#ffffff'],away:['#ffffff','#0a4ea2','#0a4ea2','#0a4ea2'],
+ {c:'KRI',n:'IFK Kristianstad',tier:5,home:['#f07d1a','#ffffff','#f07d1a','#ffffff'],away:['#ffffff','#f07d1a','#ffffff','#f07d1a'],
   p:'G 1 Skoog^|G 12 Oredsson|LW 20 Frend Öfors*^|LW 18 L. Kjellman|RW 14 Leyman^|RW 51 Barnestam|LB 13 Ó. Guðmundsson*|LB 22 Aðalsteinsson^@192|LB 6 Henningsson|CB 9 A. Hallbäck^|CB 24 Bjarnason|RB 77 Erlingsson|RB 28 Ivarsson|P 17 Petrović|P 10 Höghielm^@186|RB 49 Biel Nielsen*^@185'},
  {c:'BAR',n:'Barça',tier:10,home:['#a50044','#004d98','#004d98','#f6c400'],away:['#f6c400','#a50044','#a50044','#a50044'],
   p:'G 23 Hernández*^|G 1 Hallgrímsson|LW 11 D. Fernández*^|LW 83 Barrufet|RW 20 Gómez*^|RW 25 Sola|LB 6 Carlsbogard*|LB 19 N\'Guessan^|LB 70 San Felipe|CB 88 P. Cikusa*^|CB 3 Smárason|CB 45 S. Elderaa|RB 9 Mem*^|RB 18 B. Janc|RB 10 Dj. Cikusa|P 72 Fabregas*^|P 82 Frade*'},
@@ -384,9 +384,9 @@ const CL_TEAMS=[
   p:'G 1 Kuzmanović*^|G 12 M. Mandić|LW 22 Mertens*^|LW 6 Musche|RW 11 Pettersson*|RW 9 O. Rasmussen^|LB 19 E. Ö. Jónsson*^|LB 20 Weber|LB 53 Kretzschmar|CB 10 G. Kristjánsson*^|CB 7 Claar*|CB 13 Brigzinsky|RB 14 Magnússon*^|RB 21 Lagergren*|P 23 Saugstrup|P 54 Bergendahl^'},
  {c:'KIE',n:'Industria Kielce',tier:8,home:['#f5c400','#0047ab','#0047ab','#0047ab'],away:['#0047ab','#f5c400','#0047ab','#ffffff'],
   p:'G 96 Milosavljev*^|G 1 Morawski|LW 99 Nahi*^|LW 98 P. Jarosiewicz|RW 23 Moryto|RW 11 Kounkoud*^|LB 9 Sićko|LB 37 M. Bakić|LB 71 Rabchynski^|CB 88 Vlah*^|CB 4 Jędraszczyk|RB 10 Klarica|RB 13 J. Bos^|P 50 Karalek*|P 97 Monar^'},
- {c:'KOL',n:'Kolstad Håndball',tier:7,home:['#0b3d91','#ffffff','#0b3d91','#ffffff'],away:['#ffffff','#0b3d91','#ffffff','#0b3d91'],
+ {c:'KOL',n:'Kolstad Håndball',tier:7,home:['#c81e2b','#ffffff','#c81e2b','#ffffff'],away:['#17489c','#ffffff','#17489c','#ffffff'],
   p:'G 16 Neupart*^|G 1 Orheim|LW 7 Aalberg^|LW 17 Stølefjell|RW 72 E. Johnsen|RW 18 E. M. S. Jakobsen^|LB 22 Jeppsson*^@205|LB 23 Johannessen|LB 4 Eck Aga|CB 11 Ask^|CB 96 Bore|RB 27 Hegle|RB 3 Berge^|P 14 Gullerud*^|P 24 Vestli'},
- {c:'KLU',n:'HC Kriens-Luzern',tier:5,home:['#151515','#f28c00','#151515','#f28c00'],away:['#f28c00','#151515','#f28c00','#151515'],
+ {c:'KLU',n:'HC Kriens-Luzern',tier:5,home:['#1b4a9c','#ffffff','#1b4a9c','#ffffff'],away:['#ffffff','#1b4a9c','#ffffff','#1b4a9c'],
   p:'G 1 Car^|G 16 Wey|LW 21 Schlumpf^|LW 4 W. Aellen|RW 13 Epp^|RW 57 Idrizi|LB 53 Bilyk*^|LB 9 Wolfisberg|RB 27 Jer. Müller^@186|CB 14 M. Milosavljević|CB 25 Schelker^|RB 10 Fuchs|RB 15 Oertli|P 22 Šipić^@190|P 24 Bader'}
 ];
 // Herreligaen (tophaandbold.dk: positioner og højder) og Bundesliga (sportschau.de: kampkader 2026/27). Hold fra Champions League genbruges
@@ -427,9 +427,9 @@ const LG_TEAMS=[
   p:'G 12 Palicka*^|G 1 Ludwig|G 6 Höler|G 16 Joppich|G 41 Lahuis|LW 20 Freihöfer*^|LW 14 Ariño|LW 36 Barth|LW 8 Kopeinigg|RW 34 av Teigum*^|RW 7 Pajaziti|LB 25 Langhoff*^|LB 3 Wiede|LB 30 Zaepfel|LB 21 Mohr|LB 37 Nowak|CB 15 Grøndahl*^|CB 17 Lichtlein|CB 32 Kusche|CB 35 Brodier|CB 24 Pichiri|RB 19 Gidsel*^@190|RB 9 Simak|RB 45 Paulicks|P 93 Marsenić*^|P 5 Darj*'},
  {c:'SCM',n:'SC Magdeburg',tier:10,home:['#0b8a3b','#d6001c','#0b8a3b','#ffffff'],away:['#ffffff','#0b8a3b','#ffffff','#d6001c'],
   p:'G 1 Kuzmanović*^|G 12 M. Mandić|G 16 Stemmer|LW 22 Mertens*^|LW 6 Musche|LW 3 Pakebusch|LW 49 Schöbe|RW 11 Pettersson*|RW 9 O. Rasmussen^|RW 96 Hammer|LB 19 E. Ö. Jónsson*^|LB 20 Weber|LB 53 Kretzschmar|LB 55 Bialas|CB 10 G. Kristjánsson*^|CB 7 Claar*|CB 13 Brigzinsky|CB 5 Hensen|CB 8 Thielicke|RB 14 Magnússon*^|RB 21 Lagergren*|RB 15 Serradilla|P 54 Bergendahl^|P 23 Saugstrup|P 4 Elze'},
- {c:'MTM',n:'MT Melsungen',tier:8,home:['#d6001c','#ffffff','#d6001c','#ffffff'],away:['#ffffff','#d6001c','#ffffff','#d6001c'],
+ {c:'MTM',n:'MT Melsungen',tier:8,home:['#d71920','#ffffff','#d71920','#ffffff'],away:['#ffffff','#d71920','#ffffff','#d71920'],
   p:'G 32 Palasics*^|G 16 Simić|G 12 Hüter|G 80 C. Lichtlein|LW 11 Ignatow^|LW 7 D. Mandić|LW 34 Duketis|RW 31 D. García^|RW 73 Kastening|RW 18 Drosten|RW 13 Stehl|LB 33 Mensing*^|LB 19 Stefánsson|LB 24 D. Dujshebaev|LB 5 Altena|CB 28 Sigrist^|CB 25 Forsell Schefvert|CB 4 Enderleit|CB 40 Guardiola|RB 10 Krištopāns*^|RB 6 Balenciaga|P 14 Golla*^|P 2 Marchán|P 8 Sipos|P 53 Eickhoff|P 64 Wilfer'},
- {c:'HAN',n:'Hannover-Burgdorf',tier:7,home:['#d6001c','#111111','#111111','#ffffff'],away:['#ffffff','#d6001c','#ffffff','#d6001c'],
+ {c:'HAN',n:'Hannover-Burgdorf',tier:7,home:['#0f8a45','#ffffff','#ffffff','#ffffff'],away:['#6a2c9c','#ff6fb5','#6a2c9c','#ffffff'],
   p:'G 35 Birlehm*|G 16 Gade|G 29 Katsigiannis|LW 17 A. Pedersen*|LW 56 Feise|LW 58 D. Weber|RW 48 Guðjónsson|RW 8 Fielitz|LB 26 Edvardsson*|LB 9 V. Poulsen|LB 22 Michalczik|LB 39 Stutzke|CB 7 Tissier*|CB 92 Wolf|RB 10 Uscins*|RB 39 Pöthke|P 54 J. Fischer*|P 55 Zechel|P 25 Kothe|P 80 Rodríguez'},
  {c:'GÖP',n:'Frisch Auf Göppingen',tier:6,home:['#00843d','#ffffff','#ffffff','#ffffff'],away:['#ffffff','#00843d','#00843d','#00843d'],
   p:'G 12 Sæverås*|G 1 Buchele|G 16 Lewe|LW 5 ten Velde*|LW 24 Schiller|RW 17 Goßner|RW 28 Lastro|LB 7 Kløve*|LB 2 Neudeck|LB 27 Sunnefeldt|LB 9 Beneke|CB 40 Newel|CB 42 Hanne|CB 3 Lang|RB 22 E. Persson*|RB 18 Hofele|RB 23 Pregler|P 33 Gíslason*|P 25 Åström|P 21 Brodbeck'},
@@ -439,21 +439,21 @@ const LG_TEAMS=[
   p:'G 99 Herceg*|G 96 Ghedbane|G 93 Pierre|LW 7 Y. Bialowas|LW 21 Bissel|RW 9 Senft|RW 95 Gömmel|LB 6 Nissen|LB 37 L. Bialowas|LB 39 Buck|LB 32 Lochman|CB 8 Øverjordet*|CB 4 Rúnarsson*|CB 2 Bandlow|CB 3 Genz|RB 73 V. Kristjánsson*|RB 44 Steinert*|RB 34 Morante|P 77 M. Gębala*|P 18 Firnhaber|P 25 Frank|P 10 Scheerer|P 24 Willax'},
  {c:'STU',n:'TVB Stuttgart',tier:5,home:['#ffffff','#5bb8e8','#ffffff','#5bb8e8'],away:['#5bb8e8','#ffffff','#5bb8e8','#ffffff'],
   p:'G 1 Kornecki*|G 12 El Tayar|G 21 Pol|LW 25 Zieker*|LW 7 Lien|RW 20 Sprößig|RW 10 Sanz|RW 57 Nigg|LB 15 S. Mengon*|LB 6 Kynast|LB 39 Donker|LB 70 Darmoul|CB 3 M. Häfner*|CB 22 Matzken|CB 30 M. Mengon|CB 19 Schmid|RB 34 K. Häfner*|RB 5 Ahouansou|P 17 Röthlisberger*|P 27 Meyer|P 8 Heydecke'},
- {c:'BAL',n:'Balingen-Weilstetten',tier:5,home:['#d71920','#1d3d8f','#1d3d8f','#ffffff'],away:['#1d3d8f','#d71920','#1d3d8f','#ffffff'],
+ {c:'BAL',n:'Balingen-Weilstetten',tier:5,home:['#1a479c','#d71920','#1a479c','#ffffff'],away:['#ffffff','#d71920','#ffffff','#1a479c'],
   p:'G 1 Cupara*|G 12 Rebmann|G 16 Bierfreund|LW 20 Locher|LW 30 Pfattheicher|LW 4 Ruggiero-Matthes|RW 24 Fügel*|RW 50 Zacharias|LB 21 Wente*|LB 8 Grupe|LB 23 Bänsch|LB 13 Fuß|CB 7 Huber*|CB 25 Selinka|CB 6 Raguse|RB 55 Leimeter*|RB 34 Dayan|RB 94 Pöhle|P 99 Bauer|P 28 Heinzelmann|P 11 Strobel'},
  {c:'RNL',n:'Rhein-Neckar Löwen',tier:8,home:['#ffd200','#0b2d6b','#0b2d6b','#0b2d6b'],away:['#0b2d6b','#ffd200','#0b2d6b','#ffd200'],
   p:'G 29 Späth*|G 20 M. Jensen|LW 11 Mierzwa|LW 8 Nothdurft|RW 19 Steinhauser*|RW 14 Steenaerts|LB 13 Heymann*|LB 71 Krauth|LB 78 Aspenbäck|LB 7 Timmermeister|CB 77 Baijens*|CB 35 Mahé|CB 25 Þrastarson*|RB 9 J. Lassen*|RB 45 Jaganjac|P 80 Kohlbacher*|P 41 Ciudad-Benitez'},
  {c:'LEM',n:'TBV Lemgo Lippe',tier:7,home:['#0050a0','#ffffff','#0050a0','#ffffff'],away:['#ffffff','#0050a0','#ffffff','#0050a0'],
   p:'G 1 C. Möstl*|G 94 Ebner|G 12 Borreck|LW 4 S. Zehnder|LW 21 Carstensen|LW 49 Wanner|RW 14 Schagen*|RW 37 Stypinski|LB 2 Hutecek*|LB 3 Theilinger|LB 44 Rubin|LB 41 Kehrmann|LB 39 Bröhl|CB 9 O\'Sullivan*|CB 23 Suton|CB 43 Bilanzola|CB 37 Herseklioglu|RB 25 Versteijnen|RB 7 Mudrow|RB 26 Valkovskis|RB 38 Sundermann|P 22 Nyfjäll|P 24 Willecke|P 28 H. Wagner'},
- {c:'EIS',n:'ThSV Eisenach',tier:6,home:['#c8102e','#ffffff','#c8102e','#ffffff'],away:['#ffffff','#c8102e','#ffffff','#c8102e'],
+ {c:'EIS',n:'ThSV Eisenach',tier:6,home:['#1450b0','#ffffff','#1450b0','#ffffff'],away:['#ffffff','#1450b0','#ffffff','#1450b0'],
   p:'G 12 Heinevetter*|G 1 Spikic|G 20 Freitag|G 25 Grupe|LW 91 Montebovi|LW 11 Attenhofer|LW 21 Ende|RW 94 Stupka|RW 15 Móré|LB 22 F. Aellen*|LB 3 Joelsson|LB 66 Schneibel|CB 41 Antonijević*|CB 4 Scholtes|RB 44 Seitz*|RB 30 Solák|P 14 Walz|P 99 Leu|P 52 Kurch'},
- {c:'BIE',n:'SG BBM Bietigheim',tier:4,home:['#004f9f','#ffffff','#004f9f','#ffffff'],away:['#ffffff','#004f9f','#ffffff','#004f9f'],
+ {c:'BIE',n:'SG BBM Bietigheim',tier:4,home:['#d0202a','#173a8c','#173a8c','#ffffff'],away:['#ffffff','#173a8c','#ffffff','#173a8c'],
   p:'G 12 Tomovski*|G 96 Klägler|G 95 Hrdlička|G 97 Kanters|LW 31 Pfeifer|LW 6 Wucherpfennig|LW 41 Hermann|LW 15 J. Bader|RW 5 Bacani*|RW 29 Strosack|RW 26 Krügele|RW 16 Osswald|LB 10 Josef|LB 7 Claus|LB 14 Nicolaus|CB 24 Orlov*|CB 23 Norrbrink|CB 33 M\'Bengue|RB 3 Vlahović|RB 61 Larson|P 18 Wiederstein*|P 36 J. Fischer'},
  {c:'HAM',n:'HC Hamburg',tier:6,home:['#0059a3','#ffffff','#ffffff','#ffffff'],away:['#ffffff','#0059a3','#0059a3','#0059a3'],
   p:'G 16 Haug*|G 74 Nowottny|G 32 Knaack|G 30 Pein|LW 17 Geenen*|LW 21 F. Andersen|RW 31 Unbehaun|RW 22 Beyer|LB 23 Ólafsson*|LB 15 Axmann|LB 33 Sauter|LB 5 Amnitzbøll Norlyk|CB 6 E. Kofler*|CB 77 Hadžić|CB 2 Gadža|CB 55 Valiullin|RB 11 N. Jørgensen|RB 24 Daling|RB 14 Elshobaky|P 81 Hovde*|P 42 J. Schmidt'},
  {c:'WET',n:'HSG Wetzlar',tier:5,home:['#00804a','#ffffff','#00804a','#ffffff'],away:['#ffffff','#00804a','#ffffff','#00804a'],
   p:'G 1 Ravensbergen*|G 16 Bartucz|G 12 Pantel|LW 5 Kirschner|LW 20 Akakpo|RW 79 Nafea|RW 23 Soler|LB 34 Kompenhans|LB 19 Pehlivan|LB 15 Mraz|CB 7 Mappes*|CB 9 Theiß|CB 22 Schoch|RB 13 Piroch*|RB 32 Laesø|P 10 Simić*|P 33 Löwen|P 11 Øverby'},
- {c:'BHC',n:'Bergischer HC',tier:5,home:['#1d4fa0','#d6001c','#1d4fa0','#ffffff'],away:['#ffffff','#1d4fa0','#ffffff','#d6001c'],
+ {c:'BHC',n:'Bergischer HC',tier:5,home:['#1d4fa0','#ffffff','#1d4fa0','#ffffff'],away:['#ffffff','#1d4fa0','#ffffff','#1d4fa0'],
   p:'G 1 Rudeck*|G 16 Oberosler|G 94 van der Merwe|LW 18 Fraatz|LW 7 Becher|RW 46 Fuchs|RW 3 Viana|LB 19 Babák*|LB 10 Hangstein|LB 17 Hilding|LB 53 Steinhaus|CB 8 Schöttle|CB 33 Bjerneld|CB 23 Schrader|CB 6 Servos|RB 14 Babarskas*|RB 9 Püttmann|RB 77 Wasielewski|P 28 Bergner|P 15 Kooij'}
 ];
 /* ================= VM 2027 (HERRER) =================
@@ -2000,7 +2000,7 @@ Object.assign(AR,{
  PLO:{nm:'Orlen Arena',by:'Płock',cap:5492,bd:['#1b5fae','#e1121c'],ro:'#22486f',t:[[9,11]],s:['#1b5fae','#dfe5ea'],pat:'block',led:'#e1121c',conc:'#565d66',wall:'#c3c9cf',corner:1,ring:0,win:1,rib:['ORLEN ARENA','PŁOCK'],full:.96},
  // Kielce: lav og larmende, gul og blå, fire adskilte tribuner
  KCE:{nm:'Hala Legionów',by:'Kielce',cap:4200,bd:['#f5c400','#0a2f78'],ro:'#143a7c',t:[[7,10]],s:['#f0c01a','#1c3f8f'],pat:'block',led:'#f5c400',conc:'#4a4f58',wall:'#1d3a70',corner:0,ring:0,rib:['LEGIONÓW','KIELCE'],full:.99},
- NAN:{nm:'H Arena',by:'Nantes',cap:5500,bd:['#5b2a86','#ffffff'],ro:'#39245a',t:[[8,10],[0,3]],s:['#5b2a86','#3f1f60'],led:'#b980ff',conc:'#2c2a35',wall:'#6a5a86',corner:1,ring:1.1,ew:'panel',rib:['H ARENA','NANTES'],full:.98},
+ NAN:{nm:'H Arena',by:'Nantes',cap:5500,bd:['#5b2a86','#ffd23c'],ro:'#39245a',t:[[8,10],[0,3]],s:['#5b2a86','#3f1f60'],led:'#b980ff',conc:'#2c2a35',wall:'#6a5a86',corner:1,ring:1.1,ew:'panel',rib:['H ARENA','NANTES'],full:.98},
  PSG:{nm:'Stade Pierre de Coubertin',by:'Paris',cap:4016,bd:['#0b1f4b','#e30613'],ro:'#16264f',t:[[8,8],[3,5]],s:['#16337a','#c01527'],pat:'half',led:'#e30613',conc:'#5b5e66',wall:'#d9d4c8',corner:0,ring:1.1,win:1,ew:'win',rib:['COUBERTIN','PARIS'],full:.93},
  MON:{nm:'FDI Stadium',by:'Montpellier',cap:3000,bd:['#1b3f8f','#f28c00'],ro:'#24477f',t:[[4,9]],s:['#1b3f8f','#f28c00'],pat:'wave',led:'#f28c00',conc:'#5c6470',wall:'#e2e5e8',corner:0,ring:0,ew:'panel',rib:['FDI STADIUM','MONTPELLIER'],full:.93},
  // Lissabon: grøn og hvid, to etager på langsiderne
@@ -2015,9 +2015,9 @@ Object.assign(AR,{
  KAS:{nm:'Rothenbach-Halle',by:'Kassel',cap:4300,bd:['#d71920','#141414'],ro:'#40262a',t:[[7,10]],s:['#d71920','#24262b'],pat:'half',led:'#ff4238',conc:'#3a3d42',wall:'#4d5157',corner:0,ring:0,ew:'panel',fl:['#5b87a8','#b3131a'],rib:['ROTHENBACH','KASSEL'],full:.95},
  DIN:{nm:'Sala Polivalentă',by:'București',cap:5300,bd:['#d50000','#ffffff'],ro:'#5b2420',t:[[6,8],[5,8]],s:['#b93329','#d08a34'],pat:'half',led:'#ff5a4d',conc:'#6a625a',wall:'#a08a70',corner:1,ring:1.0,rib:['POLIVALENTĂ','BUCUREȘTI'],full:.86},
  // Kristianstad: lyst træ og orange-blå stemning, altid tæt på udsolgt
- KRI:{nm:'Kristianstad Arena',by:'Kristianstad',cap:4700,bd:['#0a4ea2','#f39200'],ro:'#1c4a82',t:[[9,10],[0,3]],s:['#0a4ea2','#e9edf2'],pat:'block',led:'#f39200',conc:'#6a6258',wall:'#c29560',corner:1,ring:1.2,wood:1,ew:'wood',rib:['KRISTIANSTAD','ARENA'],full:.98},
- TRO:{nm:'Kolstad Arena',by:'Trondheim',cap:2500,bd:['#0b3d91','#ffffff'],ro:'#1e4a86',t:[[4,9]],s:['#0b3d91','#083070'],led:'#8fc2ff',conc:'#7a6f60',wall:'#b98a58',corner:0,ring:0,wood:1,ew:'wood',rib:['KOLSTAD ARENA','TRONDHEIM'],full:.95},
- KRN:{nm:'Pilatus Arena',by:'Kriens',cap:4000,bd:['#111214','#f28c00'],ro:'#3b3a3c',t:[[7,8],[2,4]],s:['#25282e','#f28c00'],pat:'block',led:'#f28c00',conc:'#3d4046',wall:'#caa06c',corner:1,ring:1.3,glass:'#ffe3b8',rib:['PILATUS ARENA','KRIENS'],full:.93},
+ KRI:{nm:'Kristianstad Arena',by:'Kristianstad',cap:4700,bd:['#f07d1a','#ffffff'],ro:'#6b4426',t:[[9,10],[0,3]],s:['#e8791c','#e9edf2'],pat:'block',led:'#ff9a3c',conc:'#6a6258',wall:'#c29560',corner:1,ring:1.2,wood:1,ew:'wood',rib:['KRISTIANSTAD','ARENA'],full:.98},
+ TRO:{nm:'Kolstad Arena',by:'Trondheim',cap:2500,bd:['#c81e2b','#ffffff'],ro:'#5a2a30',t:[[4,9]],s:['#b9222d','#8f1a23'],led:'#ff6a62',conc:'#7a6f60',wall:'#b98a58',corner:0,ring:0,wood:1,ew:'wood',rib:['KOLSTAD ARENA','TRONDHEIM'],full:.95},
+ KRN:{nm:'Pilatus Arena',by:'Kriens',cap:4000,bd:['#1b4a9c','#ffffff'],ro:'#26406e',t:[[7,8],[2,4]],s:['#1f4d9e','#dfe6ee'],pat:'block',led:'#8fb8ff',conc:'#3d4046',wall:'#caa06c',corner:1,ring:1.3,glass:'#ffe3b8',rib:['PILATUS ARENA','KRIENS'],full:.93},
  // Aalborg: bred hal med høje langsider, røde sæder
  AAL:{nm:'Sparekassen Danmark Arena',by:'Aalborg',cap:5500,bd:['#c8141c','#ffffff'],ro:'#4d2329',room:1,cut:5,t:[[9,9]],s:['#c3262e','#2b303a'],pat:'block',led:'#ff3f47',conc:'#4b4f57',wall:'#8b9097',corner:1,ring:0,ew:'screen',fl:['#4a88b5','#b3131b'],rib:['AALBORG','AALBORG'],full:.98},
  // GOG: Champions League i Svendborg, ligakampe i Gudme
@@ -2030,18 +2030,19 @@ Object.assign(AR,{
 /* Antal rækker regnes ud fra hallens tilskuertal, så der tegnes lige så mange pladser, som der er i virkeligheden */
 AR.std.cap=9000;
 /* stående tilskuere fylder det halve af siddende */
-function fitCap(A){ if(A.fix) return A; const need=A.cap-(A.st||0)*.5, ex=A.ext||0, seats=t=>{ if(A.corner){ const n=t.reduce((a,q)=>a+Math.max(q[0],q[1]),0); return 254*n+4.16*n*n-(A.cut?17*A.cut+4.7*A.cut*A.cut:0); } return t.reduce((a,q)=>a+3.7*(43.6+2*ex)*q[1]+86*q[0],0); }; const T0=A.t.map(q=>[q[0],q[1]]), mk=f=>T0.map(q=>q.map(v=>Math.round(v*f))); let f=.2; while(f<9&&seats(mk(f))<need) f+=.02; if(f>.2&&need-seats(mk(f-.02))<seats(mk(f))-need) f-=.02; A.t=mk(f).map(q=>A.corner?[Math.max(q[0],q[1]),Math.max(q[0],q[1])]:q).filter(q=>q[0]+q[1]>0); return A; }
+const lumB=x=>{ const n=parseInt(x.slice(1),16); return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; };
+function fitCap(A){ if(A.bd&&Math.abs(lumB(A.bd[0])-lumB(A.bd[1]))<75) A.bd=[A.bd[0],'#ffffff'];   /* skriften på banderne skal kunne læses */ if(A.fix) return A; const cp=A.cap>5000?5000*Math.pow(A.cap/5000,.62):A.cap, need=cp-(A.st||0)*.5*cp/A.cap, ex=A.ext||0, seats=t=>{ if(A.corner){ const n=t.reduce((a,q)=>a+Math.max(q[0],q[1]),0); return 254*n+4.16*n*n-(A.cut?17*A.cut+4.7*A.cut*A.cut:0); } return t.reduce((a,q)=>a+3.7*(43.6+2*ex)*q[1]+86*q[0],0); }; const T0=A.t.map(q=>[q[0],q[1]]), mk=f=>T0.map(q=>q.map(v=>Math.round(v*f))); let f=.2; while(f<9&&seats(mk(f))<need) f+=.02; if(f>.2&&need-seats(mk(f-.02))<seats(mk(f))-need) f-=.02; A.t=mk(f).map(q=>A.corner?[Math.max(q[0],q[1]),Math.max(q[0],q[1])]:q).filter(q=>q[0]+q[1]>0); return A; }
 // Stuttgart: lukket oval med 16 blokke i to niveauer og 20 loger øverst. Magdeburg: nedre Tribüne og øvre Rang med ringfoyer imellem
 Object.assign(AR.STU,{corner:1,t:[[9,9],[8,8]],ring:1.2,win:1});
 /* Magdeburg efter foto: blå sæder, fem mørke bænkerækker forrest, lyse trapper, åbent ringfoyer med ståpladser, øvre rang kun på langsiderne,
    lys betonvæg med storskærm og regirum bag målene, åbne hjørner og rød kant om en lyseblå bane */
 Object.assign(AR.MAG,{fix:1,corner:0,t:[[11,13],[0,9]],ring:2.0,pat:'',win:0,ew:'mag',rf:'#75726c',bench:5,gate:1,foyer:1,s:['#2f5ea6','#2a5598'],bd:['#cfe4f6','#2a6db3'],ro:'#b8403a',conc:'#8b8478',wall:'#c4bbb0',led:'#dfe5ea',fl:['#86b8d6','#78adcf'],rib:['GETEC ARENA','MAGDEBURG'],full:.94});
 // Kiel: skål med tre rang, og fjerde rang (ti rækker) som vinger kun på langsiderne, loger under dem
-Object.assign(AR.KIE,{fix:1,t:[[13,13],[9,9],[0,10,'L']],rg:[0,1.0,1.5],full:.99});
+Object.assign(AR.KIE,{fix:1,t:[[10,10],[7,7],[0,8,'L']],rg:[0,1.0,1.5],full:.99});
 // Köln: Unterrang 17 rækker, business 6 rækker, to logeetager, 1. Oberrang 10 rækker hele vejen, 2. Oberrang åben mod nord
-Object.assign(AR.KOL,{fix:1,t:[[17,17],[6,6],[10,10],[11,11,'U']],rg:[0,.7,3.2,1.2]});
+Object.assign(AR.KOL,{fix:1,t:[[12,12],[4,4],[7,7],[8,8,'U']],rg:[0,.7,2.5,1.1]});
 // Hannover: tre ringe (U, M og O). München: Unterrang hele vejen, Oberrang på tre sider og 11 loger på den fjerde
-AR.HAN.t=[[8,8],[12,12],[9,9]]; Object.assign(AR.MUC,{fix:1,t:[[18,18],[12,12,'W']]});
+Object.assign(AR.HAN,{t:[[8,8],[12,12],[9,9]],bd:['#0f7a3d','#ffffff'],ro:'#2b4638',s:['#434a54','#343a43'],pat:'',led:'#5fd48a',fl:['#5b93bd','#0f6b36']}); Object.assign(AR.MUC,{fix:1,t:[[13,13],[9,9,'W']]});
 // Flensburg: fem blokke på hver langside, tre i hver ende. Hele nordenden er ståtribune med 1.500 pladser
 AR.FLE={nm:'GGW Arena',by:'Flensburg',cap:6300,st:1500,bd:['#0d3b8c','#ffffff'],ro:'#2a4a7c',room:1,terr:1,t:[[9,9]],s:['#1d4a9c','#163a7c'],led:'#ff4a52',conc:'#6c737c',wall:'#8d99a8',corner:1,ring:0,ew:'panel',fl:['#5b93bd','#0d3b8c'],rib:['GGW ARENA','HÖLLE NORD'],full:.98};
 Object.values(AR).forEach(fitCap);
@@ -2189,7 +2190,7 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
     } g.restore(); }
   if(A.terr) paintTerr(g,A,rows);
   if((A.ring===0||A.t.length<2)&&A.t[0][0]>=6&&!A.pe){ const p=AY0-arEnd(A.t[0][0]+.15); g.fillStyle=shade2(A.led,-.45); g.fillRect(-1.2,p-1.35,22.4,1.05); for(let i=0;i<3;i++) arText(g,i%2?A.rib[1]:A.rib[0],3+i*7,p-.80,.82,'#fff'); }
-  if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); if(key==='HAN'){ q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); } else { q.addColorStop(0,shade2(A.bd[0],-.3)); q.addColorStop(.5,A.bd[0]); q.addColorStop(1,shade2(A.bd[0],-.3)); } g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,evTxt()+' · '+A.rib[1],10,y-.34,floorKey==='cl'?1.0:1.45,'#fff'); } }
+  if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); if(0){ q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); } else { q.addColorStop(0,shade2(A.bd[0],-.3)); q.addColorStop(.5,A.bd[0]); q.addColorStop(1,shade2(A.bd[0],-.3)); } g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,evTxt()+' · '+A.rib[1],10,y-.34,floorKey==='cl'?1.0:1.45,'#fff'); } }
   if(A.phones){ for(let i=0;i<170;i++){ const u=rows.top-7*R(), s=[0,1,2,3][Math.floor(R()*4)], k=s%2?R()*22-1:R()*44-2, p=arPoint(u,s,k); if(s===1) continue; g.fillStyle='rgba(235,242,255,.85)'; g.fillRect(p[0],p[1]-.6,.07,.07); g.fillStyle='rgba(200,220,255,.12)'; g.beginPath(); g.arc(p[0],p[1]-.57,.2,0,7); g.fill(); }
     for(const [x,c] of [[-6,'rgba(120,70,255,.13)'],[26,'rgba(30,150,255,.13)']]){ const q=g.createRadialGradient(x,20,3,x,20,24); q.addColorStop(0,c); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(AB.x,AB.y,AB.w,AB.h); } }
   if(A.foyer) paintFoyer(g,A,rows,F); if(A.gate) paintGate(g,A,rows); if(!A.corner) paintGable(g,A,rows); if(A.cut) paintCut(g,A);
