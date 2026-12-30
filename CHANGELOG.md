@@ -2,6 +2,9 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.35.3 – 2026-12-30 – GETEC Arena efter foto
+- Magdeburg er tegnet om efter et foto af hallen: blå sæder, mørke bænkerækker forrest, øvre rang kun på langsiderne, ringfoyer med ståpladser, betonvæg med storskærm bag målene, åbne hjørner, rød kant og lyseblå bane
+
 ## v0.35.2 – 2026-12-30 – VM-arenaer og Flensburg efter hallernes opbygning
 - Kiel: tre rang hele vejen rundt og fjerde rang som vinger på langsiderne
 - Köln: Unterrang, business, to logeetager og to Oberränge, hvor den øverste er åben i nordenden

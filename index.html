@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.35.2</title>
+<title>Håndbold v0.35.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.35.2';
+const VERSION='0.35.3';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -2032,7 +2032,10 @@ AR.std.cap=9000;
 /* stående tilskuere fylder det halve af siddende */
 function fitCap(A){ if(A.fix) return A; const need=A.cap-(A.st||0)*.5, ex=A.ext||0, seats=t=>{ if(A.corner){ const n=t.reduce((a,q)=>a+Math.max(q[0],q[1]),0); return 254*n+4.16*n*n-(A.cut?17*A.cut+4.7*A.cut*A.cut:0); } return t.reduce((a,q)=>a+3.7*(43.6+2*ex)*q[1]+86*q[0],0); }; const T0=A.t.map(q=>[q[0],q[1]]), mk=f=>T0.map(q=>q.map(v=>Math.round(v*f))); let f=.2; while(f<9&&seats(mk(f))<need) f+=.02; if(f>.2&&need-seats(mk(f-.02))<seats(mk(f))-need) f-=.02; A.t=mk(f).map(q=>A.corner?[Math.max(q[0],q[1]),Math.max(q[0],q[1])]:q).filter(q=>q[0]+q[1]>0); return A; }
 // Stuttgart: lukket oval med 16 blokke i to niveauer og 20 loger øverst. Magdeburg: nedre Tribüne og øvre Rang med ringfoyer imellem
-Object.assign(AR.STU,{corner:1,t:[[9,9],[8,8]],ring:1.2,win:1}); Object.assign(AR.MAG,{corner:1,t:[[11,11],[8,8]],ring:1.7,pat:'block'});
+Object.assign(AR.STU,{corner:1,t:[[9,9],[8,8]],ring:1.2,win:1});
+/* Magdeburg efter foto: blå sæder, fem mørke bænkerækker forrest, lyse trapper, åbent ringfoyer med ståpladser, øvre rang kun på langsiderne,
+   lys betonvæg med storskærm og regirum bag målene, åbne hjørner og rød kant om en lyseblå bane */
+Object.assign(AR.MAG,{fix:1,corner:0,t:[[11,13],[0,9]],ring:2.0,pat:'',win:0,ew:'mag',rf:'#75726c',bench:5,gate:1,foyer:1,s:['#2f5ea6','#2a5598'],bd:['#cfe4f6','#2a6db3'],ro:'#b8403a',conc:'#8b8478',wall:'#c4bbb0',led:'#dfe5ea',fl:['#86b8d6','#78adcf'],rib:['GETEC ARENA','MAGDEBURG'],full:.94});
 // Kiel: skål med tre rang, og fjerde rang (ti rækker) som vinger kun på langsiderne, loger under dem
 Object.assign(AR.KIE,{fix:1,t:[[13,13],[9,9],[0,10,'L']],rg:[0,1.0,1.5],full:.99});
 // Köln: Unterrang 17 rækker, business 6 rækker, to logeetager, 1. Oberrang 10 rækker hele vejen, 2. Oberrang åben mod nord
@@ -2070,7 +2073,15 @@ function paintEnd(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.
   g.fillStyle=q; g.fillRect(x0-XW,y-H,w+2*XW,H);
   // samme væg i den anden ende
   { const yw=yb+.28; g.fillStyle=W2; g.fillRect(x0-XW,yw,w+2*XW,H); const m=g.getTransform(), X=(x0-XW)*m.a+m.e, Y=(y-H)*m.d+m.f, cw=(w+2*XW)*m.a, ch=H*m.d; if(X>=-1&&Y>=-1&&Y+ch<=g.canvas.height){ g.save(); g.translate(0,2*yw+H); g.scale(1,-1); g.drawImage(g.canvas,Math.max(0,X),Math.max(0,Y),cw,ch,x0-XW,yw,w+2*XW,H); g.restore(); }
-    for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle=k?A.bd[1]:A.bd[0]; g.fillRect(X,yw+.95,2.0,3.1); g.fillStyle=k?A.bd[0]:A.bd[1]; g.fillRect(X+.72,yw+.95,.56,3.1); } g.fillStyle='#0a0d13'; g.beginPath(); g.roundRect(6.6,yw+1.1,6.8,2.7,.14); g.fill(); arText(g,A.rib[0],10,yw+2.05,.9,'#ffffff'); arText(g,evTxt(),10,yw+3.05,.5,'#ffc64a'); }
+    if(A.ew!=='mag') for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle=k?A.bd[1]:A.bd[0]; g.fillRect(X,yw+.95,2.0,3.1); g.fillStyle=k?A.bd[0]:A.bd[1]; g.fillRect(X+.72,yw+.95,.56,3.1); } if(A.ew!=='mag'){ g.fillStyle='#0a0d13'; g.beginPath(); g.roundRect(6.6,yw+1.1,6.8,2.7,.14); g.fill(); arText(g,A.rib[0],10,yw+2.05,.9,'#ffffff'); arText(g,evTxt(),10,yw+3.05,.5,'#ffc64a'); } }
+  if(A.ew==='mag'){ for(const T of [1,0]){ const b=T?y:yb+.28+H, up=T?-1:-1; const Y=v=>T?y-v:yb+.28+v; const box=(x,v,w,hh,c)=>{ g.fillStyle=c; g.fillRect(x,T?y-v-hh:yb+.28+v,w,hh); };
+      box(x0-XW,0,w+2*XW,2.3,'#22262d'); for(let i=0;i<14;i++) box(x0-XW+i*((w+2*XW)/14),0,.22,2.3,'#6d6f72'); box(x0-XW,2.3,w+2*XW,.35,'#d9d3ca');   // ringfoyer
+      box(6.2,3.2,5.0,1.7,'#e4dfd8'); for(let i=0;i<4;i++) box(6.5+i*1.15,3.5,1.0,1.1,'#5d7688');   // regirum
+      for(const x of [2.2,3.1,4.0,12.0,12.8]) box(x,3.3,.5,1.5,'#33404c');   // små vinduer
+      box(13.9,3.0,3.4,2.1,'#11161d'); box(14.05,3.15,3.1,1.8,'#3f7fb8'); arText(g,'SCM',15.6,Y(4.05),1.1,'#ffffff');   // storskærm
+      const J=['#1f8a4a','#c22a30','#1f8a4a','#c22a30','#1f6b3f','#c22a30','#e3c52c','#c22a30','#1f8a4a','#1f8a4a','#c22a30']; J.forEach((c,i)=>{ const x=2.0+i*1.55, v=6.0; box(x,v,.9,.95,c); box(x-.22,v+.55,1.34,.4,c); }); g.fillStyle='#e8e4de'; g.fillRect(1.2,Y(7.05),17.6,.06); }   // ophængte trøjer
+    for(const L of [1,0]) for(const T of [1,0]){ const x=L?AX-7.2:20-AX+1.8, yy=T?-7.4:44.6; g.fillStyle='rgba(0,0,0,.3)'; g.fillRect(x+.2,yy+.25,5.4,3.6); g.fillStyle='#9a958d'; g.fillRect(x,yy,5.4,3.6); g.fillStyle='#e9ecee'; g.fillRect(x+.5,yy+.6,3.0,1.9); g.fillStyle='#1d7a43'; g.fillRect(x+.5,yy+1.9,3.0,.6); arText(g,'SCM',x+2.0,yy+1.25,.9,'#b3262b'); g.fillStyle='#2c3138'; g.fillRect(x+4.0,yy+1.2,1.0,2.4); }
+    g.restore(); return; }
   // bannere i klubfarver, måltavle og døre
   const c1=A.bd[0], c2=A.bd[1]; for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(X+.10,y-3.95,2.0,3.1); g.fillStyle=k?c2:c1; g.fillRect(X,y-4.05,2.0,3.1); g.fillStyle=k?c1:c2; g.fillRect(X+.72,y-4.05,.56,3.1); }
   if(A.ew==='screen'){ g.fillStyle='#07090d'; g.fillRect(5.6,y-4.4,8.8,3.4); const z=g.createLinearGradient(5.8,0,14.2,0); z.addColorStop(0,shade2(c1,-.3)); z.addColorStop(.5,c1); z.addColorStop(1,shade2(c1,-.3)); g.fillStyle=z; g.fillRect(5.8,y-4.2,8.4,3.0); arText(g,A.rib[0],10,y-3.2,1.3,'#fff'); arText(g,evTxt(),10,y-1.85,.72,c2); }
@@ -2079,7 +2090,7 @@ function paintEnd(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.
   g.restore(); }
 
 /* haller uden pladser i hjørnerne: et firkantet rum, hvor fire lige tribuner står på gulvet, og man kan gå ind i alle fire hjørner */
-function paintRoom(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u, x0=AX-arSide(uS)-.9, x1=20-x0, y0=AY0-arEnd(uE)-.2, y1=AY1+arEnd(uE)+.2, fl=mixH(A.ro||'#33404e','#59616b',.55), ex=A.ext||0;
+function paintRoom(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u, x0=AX-arSide(uS)-.9, x1=20-x0, y0=AY0-arEnd(uE)-.2, y1=AY1+arEnd(uE)+.2, fl=A.rf||mixH(A.ro||'#33404e','#59616b',.55), ex=A.ext||0;
   g.fillStyle=fl; g.fillRect(x0,y0,x1-x0,y1-y0); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=.05; g.beginPath(); for(let x=x0;x<x1;x+=1.6){ g.moveTo(x,y0); g.lineTo(x,y1); } g.stroke();
   for(const x of [x0-1.5,x1]){ g.fillStyle=shade2(A.wall,-.42); g.fillRect(x,y0-9.4,1.5,y1-y0+18.9); g.fillStyle=shade2(A.wall,-.12); g.fillRect(x+(x<0?1.22:0),y0-9.4,.28,y1-y0+18.9); }
   const y9=ex+1.6; for(const L of [1,0]) for(const T of [1,0]){ const yy=T?AY0-.4-y9:AY1+y9-1.2, dx=L?x0+1.0:x1-3.0, dy=T?y0+.05:y1-.25;   // udgang, dørlys og et gelænder for enden af langsiden
@@ -2099,6 +2110,13 @@ function paintOpen(g,A,rows){ const R0=rows.filter(r=>r.m); if(!R0.length) retur
   else { const y0=AY0-arEnd(b.u+.4), y1=AY0-arEnd(a.u-.4), H=y1-y0; g.fillStyle='#090b14'; g.fillRect(-6,y0+H*.16,32,H*.62); const q=g.createLinearGradient(-6,0,26,0); q.addColorStop(0,shade2(A.led,-.55)); q.addColorStop(.5,shade2(A.led,-.1)); q.addColorStop(1,shade2(A.led2||A.led,-.55)); g.fillStyle=q; g.fillRect(-5.7,y0+H*.20,31.4,H*.54); arText(g,A.rib[0],10,y0+H*.48,H*.30,'#fff'); } }
 /* ståtribune: trin og bøjler i stedet for sæder */
 function paintTerr(g,A,rows){ const e=rows.filter(r=>r.end); for(const r of e) if(r.i%4===2){ const y=AY0-arEnd(r.u)-.62; g.strokeStyle='rgba(225,232,240,.75)'; g.lineWidth=.07; g.beginPath(); for(let x=-.6+(r.i%8?1.3:0);x<20.5;x+=2.7){ g.moveTo(x,y); g.lineTo(x+1.5,y); g.moveTo(x,y); g.lineTo(x,y+.5); g.moveTo(x+1.5,y); g.lineTo(x+1.5,y+.5); } g.stroke(); } }
+
+/* ringfoyer: et åbent gulv bag nederste tribune, hvor folk står ved gelænderet */
+function paintFoyer(g,A,rows,F){ const lo=rows.filter(r=>r.side&&r.k===0).pop(), hi=rows.find(r=>r.side&&r.k===1); if(!lo||!hi) return; const a=lo.u+.6, b=hi.u-.55, R=rr(77); for(const L of [1,0]){ const X=u=>L?AX-arSide(u):20-AX+arSide(u), xa=X(a), xb=X(b), x=Math.min(xa,xb), w=Math.abs(xa-xb); g.fillStyle='#4a463f'; g.fillRect(x,-1.6,w,44.2); g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(L?x:x+w*.55,-1.6,w*.45,44.2);
+    for(const [d,o] of [[.35,0],[1.05,.24]]) for(let k=-1.1+o;k<42.4;k+=.46){ if(R()>.9||(k>18.8&&k<22.2)) continue; const px=L?xa-d:xa+d, h=R(), i=mixPick(F.G,px,k,h); const f=R()<.7?1:0; g.save(); g.translate(px,k+.25); if(!L) g.scale(-1,1); g.drawImage(F.c,i*F.cw,(6+f)*F.ch,F.cw,F.ch,-.45,-1.21,.9,1.35); g.restore(); }
+    g.strokeStyle='#e6e9ec'; g.lineWidth=.09; g.beginPath(); g.moveTo(xa,-1.6); g.lineTo(xa,42.6); g.stroke(); } }
+/* indgang midt på langsiderne med skilt over */
+function paintGate(g,A,rows){ const lo=rows.filter(r=>r.side&&r.k===0), a=lo[0].u-.5, b=lo[lo.length-1].u+.5; for(const L of [1,0]){ const X=u=>L?AX-arSide(u):20-AX+arSide(u), x=Math.min(X(a),X(b)), w=Math.abs(X(a)-X(b)); g.fillStyle='#7f7a72'; g.fillRect(x,19.1,w,3.0); const q=g.createLinearGradient(X(a),0,X(b),0); q.addColorStop(0,'rgba(0,0,0,.10)'); q.addColorStop(.65,'rgba(0,0,0,.55)'); q.addColorStop(1,'rgba(0,0,0,.75)'); g.fillStyle=q; g.fillRect(x,19.4,w,2.4); g.fillStyle='#e9ecef'; const sx=X(b-1.4); g.save(); g.translate(sx,20.6); g.rotate(L?-Math.PI/2:Math.PI/2); g.fillRect(-2.2,-.45,4.4,.9); arText(g,A.rib[0],0,.02,.55,'#30353c'); g.restore(); } }
 let ARC=null, ZM=1, introT=0;
 const arNow=()=>AR[arenaKey]||AR.std, arCol=h=>h.length===7?h:'#888888';
 // ringens forløb: u = afstand i rækker fra banen. Hjørnet er en kvart ellipse
@@ -2143,11 +2161,11 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
   paintEnd(g,A,rows);
   // hjørner uden siddepladser: betonvægge, mandehul og lys
   const place=(r,cb)=>{ const st=.48, ex=r.w||A.ext||0, gap=k=>{ const m=((k%6.4)+6.4)%6.4; return m<.72; }; const out=[];
-    if(r.side) for(let k=-1.2-ex+(r.i%2)*.24;k<42.4+ex;k+=st) if(!gap(k+.6)) { let p=arPoint(r.u,0,k); out.push([p[0],p[1],2,1]); p=arPoint(r.u,2,k); out.push([p[0],p[1],2,-1]); }
+    if(r.side) for(let k=-1.2-ex+(r.i%2)*.24;k<42.4+ex;k+=st) if(!gap(k+.6)&&!(A.gate&&r.k===0&&k>18.9&&k<22.4)) { let p=arPoint(r.u,0,k); out.push([p[0],p[1],2,1]); p=arPoint(r.u,2,k); out.push([p[0],p[1],2,-1]); }
     if(r.end) for(let k=-1.1+(r.i%2)*.27;k<21.2;k+=st) if(!((k>4.95&&k<5.62)||(k>14.32&&k<15))){ let p=arPoint(r.u,1,k); out.push([p[0],p[1],9,1]); p=arPoint(r.u,3,k); out.push([p[0],p[1],0,1]); }
     if(A.corner&&r.end&&r.side&&!(r.i<(A.cut||0))){ const len=1.57*(arEnd(r.u)+arSide(r.u))/2, n=Math.floor(len/st); for(let c=0;c<4;c++) for(let i=1;i<n;i++){ const a=i/n*Math.PI/2; if(Math.abs(a-.785)<.34/(len/1.57)) continue; const p=arCorner(c,r.u,a), L=c===0||c===3; out.push([p[0],p[1],c<2?(a>.55?9:2):(a>.55?1:2),L?1:-1]); } }
     out.sort((a,b)=>a[1]-b[1]); for(const o of out) if(!r.m||arIn(r.m,o[0],o[1])) cb(o); };
-  const seatCol=(r,x,y)=>{ if(A.pat==='block') return Math.floor((x+y*.7+60)/6.4)%3===0?A.s[1]:A.s[0]; if(A.pat==='half') return y<20?A.s[0]:A.s[1]; if(A.pat==='wave') return Math.sin((x+y)*.42+r.i*.75)>0?A.s[0]:A.s[1]; return A.s[r.i%2]; };
+  const seatCol=(r,x,y)=>{ if(A.bench&&r.k===0&&r.i<A.bench) return '#2b3037'; if(A.pat==='block') return Math.floor((x+y*.7+60)/6.4)%3===0?A.s[1]:A.s[0]; if(A.pat==='half') return y<20?A.s[0]:A.s[1]; if(A.pat==='wave') return Math.sin((x+y)*.42+r.i*.75)>0?A.s[0]:A.s[1]; return A.s[r.i%2]; };
   // rækker udefra og ind; enderne tegnes bagfra
   const RR=rows.slice().sort((a,b)=>b.u-a.u);
   paintOpen(g,A,rows);
@@ -2174,7 +2192,7 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
   if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); if(key==='HAN'){ q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); } else { q.addColorStop(0,shade2(A.bd[0],-.3)); q.addColorStop(.5,A.bd[0]); q.addColorStop(1,shade2(A.bd[0],-.3)); } g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,evTxt()+' · '+A.rib[1],10,y-.34,floorKey==='cl'?1.0:1.45,'#fff'); } }
   if(A.phones){ for(let i=0;i<170;i++){ const u=rows.top-7*R(), s=[0,1,2,3][Math.floor(R()*4)], k=s%2?R()*22-1:R()*44-2, p=arPoint(u,s,k); if(s===1) continue; g.fillStyle='rgba(235,242,255,.85)'; g.fillRect(p[0],p[1]-.6,.07,.07); g.fillStyle='rgba(200,220,255,.12)'; g.beginPath(); g.arc(p[0],p[1]-.57,.2,0,7); g.fill(); }
     for(const [x,c] of [[-6,'rgba(120,70,255,.13)'],[26,'rgba(30,150,255,.13)']]){ const q=g.createRadialGradient(x,20,3,x,20,24); q.addColorStop(0,c); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(AB.x,AB.y,AB.w,AB.h); } }
-  if(!A.corner) paintGable(g,A,rows); if(A.cut) paintCut(g,A);
+  if(A.foyer) paintFoyer(g,A,rows,F); if(A.gate) paintGate(g,A,rows); if(!A.corner) paintGable(g,A,rows); if(A.cut) paintCut(g,A);
   // LED-bander langs siderne, udskiftningsbænke og bord
   for(const [x,L] of [[-2.55,1],[22.25,0]]){ for(let i=0;i<11;i++){ const y=-1.4+i*4; g.fillStyle=i%2?BD[1]:BD[0]; g.fillRect(x,y,.34,3.95); g.save(); g.translate(x+.17,y+2); g.rotate(L?-Math.PI/2:Math.PI/2); arText(g,i%2?evTxt():A.rib[1],0,0,.30,i%2?BD[0]:BD[1]); g.restore(); } }
 }
