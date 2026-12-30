@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1422">
-<title>Håndbold v0.33.4</title>
+<title>Håndbold v0.34.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ window.HB_SND={"wood": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 (()=>{
 'use strict';
 /* ================= VERSION ================= */
-const VERSION='0.33.4';
+const VERSION='0.34.0';
 // Releaselog: se CHANGELOG.md
 
 /* ================= KONSTANTER ================= */
@@ -1841,7 +1841,7 @@ function newFloor(){
   drawCrowd(); const a=Math.max(0,Math.floor((vis[0]-Y0)*S)), e=Math.min(flC.height,Math.ceil((vis[1]-Y0)*S)); if(e>a) ctx.drawImage(flC,0,a,flC.width,e-a,X0,Y0+a/S,flC.width/S,(e-a)/S); drawBenches(ctx);
 }
 function paintFloor(){
-  const F=FLOORS[floorKey], R=rr(77), g=ctx;
+  const F=flNow(), R=rr(77), g=ctx;
   
   g.fillStyle=arNow().ro||shade(F.field,-0.36); g.fillRect(-2,-2.9,25,45.8);
   g.fillStyle=F.field; g.fillRect(0,0,20,40);
@@ -1861,8 +1861,8 @@ function paintFloor(){
   for(let i=0;i<150;i++){ const e=R()<.8, x=3+R()*14, y=e?(R()<.5?5+R()*7:28+R()*7):R()*40, a=R()*6.3, l=.12+R()*.4; g.strokeStyle=`rgba(5,10,30,${.05+R()*.10})`; g.lineWidth=.03+R()*.03; g.lineCap='round'; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a)*l*.6,y+Math.sin(a)*l*.3,x+Math.cos(a)*l,y+Math.sin(a)*l); g.stroke(); }
   let v=g.createLinearGradient(-1,0,21,0); v.addColorStop(0,'rgba(0,8,30,.34)'); v.addColorStop(.2,'rgba(0,8,30,0)'); v.addColorStop(.8,'rgba(0,8,30,0)'); v.addColorStop(1,'rgba(0,8,30,.34)'); g.fillStyle=v; g.fillRect(-2,-2.9,25,45.8);
   // LED-bander med højde og genskin
-  const SP=floorKey==='vm'?['VM 2027',arNow().rib[1],arNow().rib[0],'VM 2027',arNow().rib[1],'HÅNDBOLD']:['KASTEKRAFT','STREGEN','BLOKHUSET','HALVLEG','NORDVIND','SKUDSIKKER'];
-  const led=(y,h)=>{ let i=0; for(let x=-1.9;x<22;x+=4){ const BD=floorKey==='vm'&&arNow().bd||F.board, c=i%2?BD[1]:BD[0], tx=i%2?BD[0]:BD[1]; const q=g.createLinearGradient(0,y-h,0,y); q.addColorStop(0,shade(c.length>6?c:'#ffffff',.10)); q.addColorStop(1,shade(c,-.16)); g.fillStyle=q; g.fillRect(x,y-h,4,h);
+  const SP=arenaKey!=='std'?[evTxt(),arNow().rib[1],arNow().rib[0],evTxt(),arNow().rib[1],'HÅNDBOLD']:['KASTEKRAFT','STREGEN','BLOKHUSET','HALVLEG','NORDVIND','SKUDSIKKER'];
+  const led=(y,h)=>{ let i=0; for(let x=-1.9;x<22;x+=4){ const BD=arNow().bd||F.board, c=i%2?BD[1]:BD[0], tx=i%2?BD[0]:BD[1]; const q=g.createLinearGradient(0,y-h,0,y); q.addColorStop(0,shade(c.length>6?c:'#ffffff',.10)); q.addColorStop(1,shade(c,-.16)); g.fillStyle=q; g.fillRect(x,y-h,4,h);
       g.fillStyle=tx; g.font='700 .56px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(SP[i%6],x+2,y-h/2+.03,3.7);
       i++; }
     g.fillStyle='rgba(255,255,255,.5)'; g.fillRect(-2,y-h,25,.045); g.fillStyle='rgba(0,0,0,.5)'; g.fillRect(-2,y-.03,25,.07); };
@@ -1963,7 +1963,7 @@ function crowdInit(){ const S=Math.round(SC*DPR), key=S+arenaKey+MIX.k+TEAMS[0].
       if(f===6){ sl([S1,y+.06,S1-.035,y+.24],lt); fa([S1-.035,y+.24,-.03,y+.24],FC); sl([S2,y+.06,S2+.025,y+.18],dk); fa([S2+.025,y+.18,.085,y-.01],FD); hd(.082,y-.03); g.fillStyle='#0b0f18'; g.beginPath(); g.roundRect(.052,y-.115,.062,.105,.012); g.fill(); g.fillStyle='#8fb9e8'; g.fillRect(.059,y-.105,.048,.080); }
       g.restore(); } }
   const seats=[], add=(y0,n,dir)=>{ for(let r=0;r<n;r++){ const y=y0-r*.74*dir; for(let x=-1.5+(r%2)*.25;x<22;x+=.50){ if((x>4.95&&x<5.62)||(x>14.32&&x<15)) continue; const em=R()>(MIX.full||arNow().full); if(em){ seats.push({x,y,e:1,row:r,top:dir>0,t:2,r:1,s:0}); continue; } const aw=x>-1.5+23.5*MIX.s[0]/(MIX.s[0]+MIX.s[1]), q=R(), nu=clamp(1-MIX.s[0]-MIX.s[1],.05,.85); let l; do l=Math.floor(R()*NL); while(looks[l]!==(q<nu?2:aw?1:0)); seats.push({x:x+(R()-.5)*.06,y:y+(R()-.5)*.03,l,t:looks[l],r:R(),s:R()*6.28,b:.02+R()*.14,flag:looks[l]<2&&R()<.022,row:r,top:dir>0}); } } };
-  add(-3.62,arNow().t[0][0],1); add(44.5,arNow().t[0][0],-1); CR={cv:cv2,cw,ch,seats,G:mixG(looks)}; }
+  const a0=arNow(), nE=a0.corner?Math.max(...a0.t[0]):a0.t[0][0]; add(-3.62,nE,1); add(44.5,nE,-1); CR={cv:cv2,cw,ch,seats,G:mixG(looks)}; }
 let LOWQ=false, fT=0, fE=16, fN=0; const vis=[-99,99]; function fpsGuard(){ const t=performance.now(), d=t-fT; fT=t; if(d>4&&d<120){ fE+=(d-fE)*.02; if(++fN>240&&fE>25&&!AUTO) LOWQ=true; } } // kan telefonen ikke følge med, droppes de lange skygger
  function viewY(){ const T=ctx.getTransform(); vis[0]=-T.f/T.d-.3; vis[1]=(cv.height-T.f)/T.d+.3; }
 /* ================= HALLER =================
@@ -1983,6 +1983,82 @@ const AR={
  HAN:{bd:['#8f1526','#ffb845'],ro:'#5a3a48',t:[[8,8],[6,8]],s:['#a81f2d','#7d1722'],pat:'wave',led:'#ffb02e',conc:'#2b2528',wall:'#2a2d33',corner:1,roof:'truss',ring:1.6,vid:1,rib:['ZAG ARENA','HANNOVER'],full:.94},
  // Köln: tre etager, dobbelt logering, blåt og lilla lys, stor stålbue over taget og videokube
  KOL:{bd:['#2a1a66','#d9c6ff'],ro:'#23285e',t:[[7,8],[6,6],[7,8]],s:['#2b2f55','#212545'],led:'#9a5bff',led2:'#2fb4ff',conc:'#171930',wall:'#0c0d1c',corner:1,roof:'arch',ring:1.7,glass:'#ffd58a',cube:1,phones:1,rib:['LANXESS ARENA','KÖLN'],full:.98}};
+/* ================= KLUBHALLER =================
+   Champions League-hallerne følger EHF's kampplan 2026/27, de danske og tyske er klubbernes egne hjemmebaner.
+   nm/by: navn og by, cap: tilskuere, fl: gulv i ligakampe [bane, målfelt], ew: endevæg, når der er få eller ingen rækker bag målet */
+Object.assign(AR.KIE,{nm:'Merkur Ostseehalle',by:'Kiel',cap:10285,fl:['#2f74b5','#14161b']}); Object.assign(AR.MAG,{nm:'GETEC Arena',by:'Magdeburg',cap:6600,fl:['#3f86b8','#0f5a32']});
+Object.assign(AR.HAN,{nm:'ZAG Arena',by:'Hannover',cap:10000,fl:['#4b8f7a','#8f1526']}); Object.assign(AR.STU,{nm:'Porsche-Arena',by:'Stuttgart',cap:6211,fl:['#5f8fb5','#1d3d8f']}); Object.assign(AR.KOL,{nm:'LANXESS arena',by:'Köln',cap:19750}); AR.MUC.nm='SAP Garden'; AR.MUC.by='München'; AR.MUC.cap=11500;
+Object.assign(AR,{
+ // Barcelona: rund betonkuppel fra 1971, stejl skål i blåt og granatrødt
+ BAR:{nm:'Palau Blaugrana',by:'Barcelona',cap:7585,bd:['#a50044','#edbb00'],ro:'#0b2f63',t:[[6,7],[8,9]],s:['#8d0a3c','#0b4690'],pat:'wave',led:'#edbb00',conc:'#3a3532',wall:'#8f857a',corner:1,roof:'dome',ring:1.0,ban:['#a50044','#004d98'],rib:['PALAU','BLAUGRANA'],full:.93},
+ // Veszprém: samlet skål med loger øverst. Tegnet efter hallen i Celje, så de to er søskende
+ VES:{nm:'One Veszprém Aréna',by:'Veszprém',cap:5096,bd:['#b5121f','#ffffff'],ro:'#5a1a22',t:[[9,10],[2,3]],s:['#b3202a','#8f1820'],led:'#ff4a52',conc:'#33363d',wall:'#a7adb4',corner:1,roof:'steel',ring:1.5,glass:'#ffe0b0',rib:['VESZPRÉM','ARÉNA'],full:.98},
+ CEL:{nm:'Dvorana Zlatorog',by:'Celje',cap:5191,bd:['#0d3b8c','#f5c400'],ro:'#1a3a72',t:[[9,10],[2,3]],s:['#1d4f9c','#e8ba10'],pat:'block',led:'#f5c400',conc:'#3b4048',wall:'#8f98a3',corner:1,roof:'steel',ring:1.5,glass:'#cfe6ff',rib:['ZLATOROG','CELJE'],full:.86},
+ // Szeged: stor blå hal fra 2021 med mønster af målnet på væggene
+ SZE:{nm:'Pick Aréna',by:'Szeged',cap:8143,bd:['#0057a8','#ffffff'],ro:'#123f6e',t:[[8,9],[7,8]],s:['#0f5fae','#0a4886'],led:'#58b8ff',conc:'#1f2a36',wall:'#1c4a7a',net:1,corner:1,roof:'ring',ring:1.8,glass:'#bfe4ff',cube:1,rib:['PICK ARÉNA','SZEGED'],full:.95},
+ ZAG:{nm:'Arena Zagreb',by:'Zagreb',cap:15200,bd:['#123a78','#d8232a'],ro:'#1a2f55',t:[[7,8],[4,5],[9,10]],s:['#27578f','#1b3f6c'],led:'#d8232a',led2:'#ffffff',conc:'#22262e',wall:'#d6dadd',corner:1,roof:'ribs',ring:1.6,glass:'#ffd9a0',cube:1,phones:1,rib:['ARENA','ZAGREB'],full:.84},
+ PLO:{nm:'Orlen Arena',by:'Płock',cap:5492,bd:['#1b5fae','#e1121c'],ro:'#22486f',t:[[9,11]],s:['#1b5fae','#dfe5ea'],pat:'block',led:'#e1121c',conc:'#565d66',wall:'#c3c9cf',corner:1,roof:'white',ring:0,win:1,rib:['ORLEN ARENA','PŁOCK'],full:.96},
+ // Kielce: lav og larmende, gul og blå, fire adskilte tribuner
+ KCE:{nm:'Hala Legionów',by:'Kielce',cap:4200,bd:['#f5c400','#0a2f78'],ro:'#143a7c',t:[[7,10]],s:['#f0c01a','#1c3f8f'],pat:'block',led:'#f5c400',conc:'#4a4f58',wall:'#1d3a70',corner:0,roof:'truss',ring:0,rib:['LEGIONÓW','KIELCE'],full:.99},
+ NAN:{nm:'H Arena',by:'Nantes',cap:5500,bd:['#5b2a86','#ffffff'],ro:'#39245a',t:[[8,10],[0,3]],s:['#5b2a86','#3f1f60'],led:'#b980ff',conc:'#2c2a35',wall:'#6a5a86',corner:0,roof:'space',ring:1.1,ew:'panel',rib:['H ARENA','NANTES'],full:.98},
+ PSG:{nm:'Stade Pierre de Coubertin',by:'Paris',cap:4016,bd:['#0b1f4b','#e30613'],ro:'#16264f',t:[[5,8],[2,5]],s:['#16337a','#c01527'],pat:'half',led:'#e30613',conc:'#5b5e66',wall:'#d9d4c8',corner:0,roof:'white',ring:1.1,win:1,ew:'win',rib:['COUBERTIN','PARIS'],full:.93},
+ MON:{nm:'FDI Stadium',by:'Montpellier',cap:3000,bd:['#1b3f8f','#f28c00'],ro:'#24477f',t:[[4,9]],s:['#1b3f8f','#f28c00'],pat:'wave',led:'#f28c00',conc:'#5c6470',wall:'#e2e5e8',corner:0,roof:'white',ring:0,ew:'panel',rib:['FDI STADIUM','MONTPELLIER'],full:.93},
+ // Lissabon: grøn og hvid, to etager på langsiderne
+ SCP:{nm:'Pavilhão João Rocha',by:'Lissabon',cap:3000,bd:['#00804a','#ffffff'],ro:'#0f4b33',t:[[5,7],[0,4]],s:['#00804a','#e8ece9'],pat:'block',led:'#7dffb8',conc:'#4c534f',wall:'#e6eae7',corner:0,roof:'white',ring:1.2,ew:'panel',rib:['JOÃO ROCHA','LISBOA'],full:.94},
+ POR:{nm:'Dragão Arena',by:'Porto',cap:2179,bd:['#1c4fa0','#ffffff'],ro:'#1d4683',t:[[3,9]],s:['#1c4fa0','#143c7c'],led:'#7fb6ff',conc:'#6b737d',wall:'#c9d0d8',corner:0,roof:'steel',ring:0,ew:'win',rib:['DRAGÃO ARENA','PORTO'],full:.95},
+ // Beograd: gammel, mørk betonhal, sort og hvid
+ PAR:{nm:'Hala Aleksandar Nikolić',by:'Beograd',cap:8000,bd:['#0e0e10','#f4f4f2'],ro:'#2c2f36',t:[[9,11],[4,5]],s:['#7b828b','#2a2d33'],pat:'block',led:'#ffffff',conc:'#5a5753',wall:'#6d675f',corner:1,roof:'space',ring:.9,ban:['#0e0e10','#f4f4f2'],rib:['NIKOLIĆ HALL','BEOGRAD'],full:.88},
+ VAR:{nm:'Jane Sandanski',by:'Skopje',cap:6500,bd:['#c8102e','#f6c200'],ro:'#6a1a22',t:[[8,9],[5,7]],s:['#c8102e','#e3b30c'],pat:'wave',led:'#f6c200',conc:'#4a4645',wall:'#7a2a2c',corner:1,roof:'steel',ring:1.3,rib:['J. SANDANSKI','SKOPJE'],full:.94},
+ // Berlin: gravet ned i jorden, dagslys gennem vinduesbånd
+ BER:{nm:'Max-Schmeling-Halle',by:'Berlin',cap:9000,bd:['#0f7a36','#ffffff'],ro:'#24583d',t:[[8,9],[6,7]],s:['#4c5866','#3b4551'],led:'#45e07f',conc:'#7a7f83',wall:'#b7bdc1',corner:1,roof:'steel',ring:1.5,win:1,vid:1,fl:['#4a90b8','#1f8f3a'],rib:['M-SCHMELING','BERLIN'],full:.95},
+ // Kassel: messehal med stilladstribuner
+ KAS:{nm:'Rothenbach-Halle',by:'Kassel',cap:4300,bd:['#d71920','#141414'],ro:'#40262a',t:[[7,10]],s:['#d71920','#24262b'],pat:'half',led:'#ff4238',conc:'#3a3d42',wall:'#4d5157',corner:0,roof:'truss',ring:0,ew:'panel',fl:['#5b87a8','#b3131a'],rib:['ROTHENBACH','KASSEL'],full:.95},
+ DIN:{nm:'Sala Polivalentă',by:'București',cap:5300,bd:['#d50000','#ffffff'],ro:'#5b2420',t:[[6,8],[5,8]],s:['#b93329','#d08a34'],pat:'half',led:'#ff5a4d',conc:'#6a625a',wall:'#a08a70',corner:1,roof:'space',ring:1.0,rib:['POLIVALENTĂ','BUCUREȘTI'],full:.86},
+ // Kristianstad: lyst træ og orange-blå stemning, altid tæt på udsolgt
+ KRI:{nm:'Kristianstad Arena',by:'Kristianstad',cap:4700,bd:['#0a4ea2','#f39200'],ro:'#1c4a82',t:[[9,10],[0,3]],s:['#0a4ea2','#e9edf2'],pat:'block',led:'#f39200',conc:'#6a6258',wall:'#c29560',corner:0,roof:'glulam',ring:1.2,wood:1,ew:'wood',rib:['KRISTIANSTAD','ARENA'],full:.98},
+ TRO:{nm:'Kolstad Arena',by:'Trondheim',cap:2500,bd:['#0b3d91','#ffffff'],ro:'#1e4a86',t:[[0,9]],s:['#0b3d91','#083070'],led:'#8fc2ff',conc:'#7a6f60',wall:'#b98a58',corner:0,roof:'glulam',ring:0,wood:1,ew:'wood',rib:['KOLSTAD ARENA','TRONDHEIM'],full:.95},
+ KRN:{nm:'Pilatus Arena',by:'Kriens',cap:4000,bd:['#111214','#f28c00'],ro:'#3b3a3c',t:[[7,8],[2,4]],s:['#25282e','#f28c00'],pat:'block',led:'#f28c00',conc:'#3d4046',wall:'#caa06c',corner:1,roof:'glulam',ring:1.3,glass:'#ffe3b8',rib:['PILATUS ARENA','KRIENS'],full:.93},
+ // Aalborg: bred hal med høje langsider, røde sæder
+ AAL:{nm:'Sparekassen Danmark Arena',by:'Aalborg',cap:5000,bd:['#c8141c','#ffffff'],ro:'#4d2329',t:[[8,11],[0,3]],s:['#c3262e','#2b303a'],pat:'block',led:'#ff3f47',conc:'#4b4f57',wall:'#8b9097',corner:0,roof:'steel',ring:1.2,ew:'screen',fl:['#4a88b5','#b3131b'],rib:['AALBORG','AALBORG'],full:.98},
+ // GOG: Champions League i Svendborg, ligakampe i Gudme
+ SVE:{nm:'Arena Svendborg',by:'Svendborg',cap:2500,bd:['#13294b','#f5c400'],ro:'#27405f',t:[[4,9]],s:['#f2c21b','#13294b'],pat:'wave',led:'#f5c400',conc:'#6d6a64',wall:'#a9b1b9',corner:0,roof:'steel',ring:0,ew:'panel',rib:['SVENDBORG','GOG'],full:.97},
+ GUD:{nm:'Phønix Tag Arena',by:'Gudme',cap:2645,bd:['#f5c400','#13294b'],ro:'#34465e',t:[[2,9]],s:['#f2c21b','#d8aa10'],led:'#f5c400',conc:'#6d6a64',wall:'#9c5a3c',corner:0,roof:'glulam',ring:0,ew:'brick',fl:['#5a94bd','#13294b'],rib:['PHØNIX TAG','GUDME'],full:.98},
+ AAR:{nm:'Djurslands Bank Arena',by:'Aarhus',cap:4700,bd:['#121214','#f2c200'],ro:'#33353b',t:[[8,9],[2,3]],s:['#2a2d33','#d8b21a'],pat:'block',led:'#f2c200',conc:'#3f4349',wall:'#7e858d',corner:1,roof:'truss',ring:1.3,glass:'#dbe7f0',fl:['#5f8fae','#16181c'],rib:['DJURSLANDS','AARHUS'],full:.92},
+ // Sønderborg: kun tribuner på langsiderne og skybokse, vægge bag målene
+ SKA:{nm:'Sydjysk Sparekasse Skansen',by:'Sønderborg',cap:2200,bd:['#3aa0dc','#1d3d6b'],ro:'#255a83',t:[[0,9],[0,2]],s:['#3aa0dc','#1d3d6b'],pat:'block',led:'#8fd6ff',conc:'#5f6a74',wall:'#dfe6ea',corner:0,roof:'steel',ring:1.4,glass:'#ffe6b8',ew:'panel',fl:['#5b9cc4','#1d3d6b'],rib:['SKANSEN','SØNDERBORG'],full:.98},
+ FRE:{nm:'Middelfart Sparekasse Arena',by:'Fredericia',cap:2400,bd:['#1c4fa0','#ffffff'],ro:'#264a7c',t:[[2,10]],s:['#1c4fa0','#e6ebf0'],pat:'wave',led:'#9cc6ff',conc:'#6a6d72',wall:'#a4644a',corner:0,roof:'glulam',ring:0,ew:'brick',fl:['#4f8fc0','#143c7c'],rib:['FREDERICIA','HK'],full:.98}});
+const CLUBH={cl:{VES:'VES','FÜC':'BER',POR:'POR',PAR:'PAR',NAN:'NAN',MTM:'KAS',PLO:'PLO',VAR:'VAR',AAL:'AAL',PSG:'PSG',ZAG:'ZAG',CEL:'CEL',SCP:'SCP',SZE:'SZE',GOG:'SVE',KRI:'KRI',BAR:'BAR',MON:'MON',DIN:'DIN',SAH:'AAR',SCM:'MAG',KIE:'KCE',KOL:'TRO',KLU:'KRN'},
+ dk:{AAL:'AAL',GOG:'GUD',SAH:'AAR',SHH:'SKA',FHK:'FRE'}, de:{THW:'KIE',SCM:'MAG','FÜC':'BER',MTM:'KAS',HAN:'HAN',STU:'STU'}};
+/* resten af ligaholdene: en hal i passende størrelse i klubbens egne farver. [navn, by, tilskuere, tag] */
+const GENH={dk:{BSH:['JYSK Arena','Silkeborg',3900,'steel'],REH:['Blue Water Dokken','Esbjerg',3386,'truss'],SKH:['Skjern Bank Arena','Skjern',2400,'glulam'],TTH:['Gråkjær Arena','Holstebro',3250,'steel'],KIF:['Sydbank Arena','Kolding',4500,'white'],MTH:['Sparekassen Thy Arena','Thisted',1500,'glulam'],NSH:['Nordsjællands hjemmebane','Nordsjælland',2000,'steel'],TMS:['Ringsteds hjemmebane','Ringsted',1800,'truss'],SFH:['Skives hjemmebane','Skive',1800,'glulam']},
+ de:{FLE:['GGW Arena','Flensburg',6300,'steel'],'GÖP':['EWS Arena','Göppingen',5600,'white'],GUM:['Schwalbe-Arena','Gummersbach',4132,'glulam'],ERL:['PSD Bank Nürnberg Arena','Nürnberg',8400,'truss'],BAL:['Sparkassen-Arena','Balingen',2350,'steel'],RNL:['SAP Arena','Mannheim',13200,'ring'],LEM:['Phoenix Contact Arena','Lemgo',4520,'white'],EIS:['Werner-Aßmann-Halle','Eisenach',3100,'truss'],BIE:['EgeTrans Arena','Bietigheim',4500,'steel'],HAM:['Barclays Arena','Hamburg',13000,'ribs'],WET:['Buderus Arena','Wetzlar',4400,'white'],BHC:['PSD Bank Dome','Düsseldorf',11974,'ring']}};
+const mixH=(a,b,f)=>{ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), x=p(a), y=p(b); return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*f).toString(16).padStart(2,'0')).join(''); };
+function clubHall(lg,c){ const k=CLUBH[lg]&&CLUBH[lg][c]; if(k) return k; const q=GENH[lg]&&GENH[lg][c], T=(LEAGUES[lg]?LEAGUES[lg].teams:[]).find(x=>(x.c||x)===c)&&curTeamOf(lg,c); if(!q||!T) return 'std'; const id=lg+'_'+c; if(AR[id]) return id;
+  const [a,b,d]=T.home, cap=q[2], wh=h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11); }, m=wh(a)>205?(wh(b)>205?d:b):a, l=a===m?(b===m?'#ffffff':b):a, dark=mixH(m,'#0b0f18',.38);
+  const t=cap>8000?[[7,8],[5,6],[6,7]]:cap>5000?[[8,9],[5,6]]:cap>4000?[[8,9],[0,3]]:cap>3000?[[7,9]]:cap>2100?[[3,9]]:[[0,8]], big=cap>5000, h=[...c].reduce((n,x)=>n*7+x.charCodeAt(0),3)%4;
+  AR[id]={nm:q[0],by:q[1],cap,bd:[m,l===m?'#ffffff':l],ro:mixH(m,'#2a3442',.58),t,s:[m,h%2?dark:(wh(l)>205?'#dfe4e9':l)],pat:['block','wave','half',''][h],led:wh(m)>60?mixH(m,'#ffffff',.18):wh(l)>90?mixH(l,m,.25):'#9fb4cc',conc:big?'#30353d':'#646a72',wall:q[3]==='glulam'?'#b98a58':['#c9cfd4','#8b929a','#a4644a','#5d6670'][h],corner:big?1:0,roof:q[3],ring:t.length>1?1.4:0,wood:q[3]==='glulam'?1:0,glass:cap>5000?'#ffe0b0':0,cube:cap>8000?1:0,ew:q[3]==='glulam'?'wood':['panel','win','brick','panel'][h],fl:[['#5590b8','#4a84ad','#5c919c','#7f8c98'][h],dark],rib:[q[0].replace(/ hjemmebane/,'').split(' ').slice(0,2).join(' ').toUpperCase().slice(0,14),q[1].toUpperCase()],full:.93}; return id; }
+const curTeamOf=(lg,c)=>{ const o=league; league=lg; let r; try{ r=curTeams().find(t=>t.c===c); }finally{ league=o; } return r; };
+const evTxt=()=>floorKey==='vm'?'VM 2027':floorKey==='cl'?'CHAMPIONS LEAGUE':league==='de'?'BUNDESLIGA':'HERRELIGAEN';
+const lum2=h=>{ const n=parseInt(h.slice(1),16); return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; };
+let homeT=0;   // hvilket af de to hold der spiller hjemme
+function useHall(lg,home,sub){ arenaKey=clubHall(lg,home); homeT=teamSel[1]===home?1:0; const A=AR[arenaKey]; introTxt=arenaKey==='std'?null:[A.nm+' · '+A.by,sub]; }
+/* gulvet i ligakampe tager farve efter hallen */
+const flNow=()=>{ const A=AR[arenaKey]; if(floorKey==='klub'&&A&&A.fl) return A.fo||(A.fo={...FLOORS.klub,field:A.fl[0],area:A.fl[1],runoff:A.ro,board:A.bd,out:'#0c0f15'}); return FLOORS[floorKey]||FLOORS.landskamp; };
+/* endevæg bag målet, når tribunen er lav eller mangler */
+function paintEnd(g,A,rows){ const e=rows.filter(r=>r.end), sd=rows.filter(r=>r.side), uE=e.length?e[e.length-1].u+1:-.35, uS=sd[sd.length-1].u; if(A.corner||uS-uE<.5) return; const y=AY0-arEnd(uE)+.1, yb=AY1+arEnd(uE)-.1, H=9.5, x0=-1.5, w=23, W2=shade2(A.wall,-.22);
+  g.save(); g.fillStyle='#04060c'; g.fillRect(x0-.2,AB.y,w+.4,y-H-AB.y); g.fillRect(x0-.2,yb,w+.4,30); g.fillStyle=shade2(A.wall,-.42); g.fillRect(x0-9,yb,w+18,1.5); g.fillStyle=shade2(A.wall,-.10); g.fillRect(x0-9,yb,w+18,.28);
+  g.fillStyle=W2; g.fillRect(x0-9,y-H,w+18,H); const q=g.createLinearGradient(0,y-H,0,y); q.addColorStop(0,'rgba(4,8,16,.62)'); q.addColorStop(.6,'rgba(4,8,16,.12)'); q.addColorStop(1,'rgba(4,8,16,.30)');
+  if(A.ew==='wood'){ for(let i=0;i<92;i++){ g.fillStyle=['#b98a58','#c79c68','#a97b4a','#d0a873'][(i*7)%4]; g.globalAlpha=.55; g.fillRect(x0-9+i*.45,y-H,.40,H); } g.globalAlpha=1; }
+  else if(A.ew==='brick'){ for(let r=0;r<34;r++) for(let i=0;i<62;i++){ g.fillStyle=shade2(A.wall,((i*13+r*7)%5-2)*.05-.12); g.fillRect(x0-9+i*.66+(r%2)*.33,y-H+r*.28,.62,.24); } }
+  else { g.strokeStyle='rgba(10,16,28,.22)'; g.lineWidth=.05; g.beginPath(); for(let i=0;i<20;i++){ g.moveTo(x0-9+i*2.1,y-H); g.lineTo(x0-9+i*2.1,y); } for(let r=1;r<5;r++){ g.moveTo(x0-9,y-r*1.9); g.lineTo(x0+w+9,y-r*1.9); } g.stroke(); }
+  if(A.ew==='win'){ for(let i=0;i<11;i++){ const X=x0+.4+i*2.05; g.fillStyle='#bcd9ee'; g.fillRect(X,y-6.4,1.75,2.5); g.fillStyle='rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(X+.2,y-3.9); g.lineTo(X+1.1,y-6.4); g.lineTo(X+1.5,y-6.4); g.lineTo(X+.6,y-3.9); g.fill(); } }
+  g.fillStyle=q; g.fillRect(x0-9,y-H,w+18,H);
+  // bannere i klubfarver, måltavle og døre
+  const c1=A.bd[0], c2=A.bd[1]; for(const [X,k] of [[.2,0],[3.0,1],[15.1,1],[17.9,0]]){ g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(X+.10,y-3.95,2.0,3.1); g.fillStyle=k?c2:c1; g.fillRect(X,y-4.05,2.0,3.1); g.fillStyle=k?c1:c2; g.fillRect(X+.72,y-4.05,.56,3.1); }
+  if(A.ew==='screen'){ g.fillStyle='#07090d'; g.fillRect(5.6,y-4.4,8.8,3.4); const z=g.createLinearGradient(5.8,0,14.2,0); z.addColorStop(0,shade2(c1,-.3)); z.addColorStop(.5,c1); z.addColorStop(1,shade2(c1,-.3)); g.fillStyle=z; g.fillRect(5.8,y-4.2,8.4,3.0); arText(g,A.rib[0],10,y-3.2,1.3,'#fff'); arText(g,evTxt(),10,y-1.85,.72,c2); }
+  else { g.fillStyle='#0a0d13'; g.beginPath(); g.roundRect(6.6,y-3.9,6.8,2.7,.14); g.fill(); arText(g,A.rib[0],10,y-3.32,.74,'#ffffff'); arText(g,'KAMPTAVLE',10,y-2.62,.34,'#8fa0b8'); arText(g,(TEAMS[0].code||teamSel[0])+'  –  '+teamSel[1],10,y-1.86,.88,'#ffc64a'); }
+  for(const X of [-3.6,21.9]){ g.fillStyle='#151a22'; g.fillRect(X,y-2.5,1.7,2.5); g.fillStyle='rgba(120,255,170,.8)'; g.fillRect(X+.45,y-2.85,.8,.22); }
+  g.restore(); }
 let ARC=null, ZM=1, introT=0;
 const arNow=()=>AR[arenaKey]||AR.std, arCol=h=>h.length===7?h:'#888888';
 // ringens forløb: u = afstand i rækker fra banen. Hjørnet er en kvart ellipse
@@ -2011,13 +2087,13 @@ function arFigs(S){ const cw=Math.ceil(.9*S), ch=Math.ceil(1.35*S), N=40, c=docu
         const hx=sx, hy=y-.17; l([sx*.5,y-.02,sx,y-.09],.07,shade2(sk,-.2)); e(hx,hy,.082,.098,capp?col:hr); if(fem) { g.fillStyle=hr; g.beginPath(); g.roundRect(hx-.085,hy-.02,.17,.20,.06); g.fill(); } else { e(hx-.083,hy+.012,.016,.022,sk); e(hx+.083,hy+.012,.016,.022,sk); g.fillStyle=shade2(sk,-.1); g.fillRect(hx-.045,hy+.06,.09,.035); } e(hx-.025,hy-.045,.03,.02,'rgba(255,255,255,.10)');
         if(st){ l([-.17,y+.05,-.24,y-.14,-.20-q,y-.34],.075,lt); l([.17,y+.05,.24,y-.14,.20-q,y-.34],.075,dk); e(-.20-q,y-.37,.034,.036,sk); e(.20-q,y-.37,.034,.036,sk); } else { l([-.17,y+.05,-.20,y+.22],.075,lt); l([.17,y+.05,.20,y+.22],.075,dk); } } } }
   return {c,cw,ch,T,N,G:mixG(T)}; }
-function arRows(A){ const o=[]; let u=0; A.t.forEach((q,k)=>{ if(k) u+=A.ring/.74+.3; const n=Math.max(q[0],q[1]); for(let i=0;i<n;i++) o.push({u:u+i,k,i,end:i<q[0],side:i<q[1]}); A.t[k].u0=u; u+=n; }); o.top=u; return o; }
+function arRows(A){ const o=[]; let u=0; A.t.forEach((q0,k)=>{ const q=A.corner?[Math.max(q0[0],q0[1]),Math.max(q0[0],q0[1])]:q0; if(k) u+=A.ring/.74+.3; const n=Math.max(q[0],q[1]); for(let i=0;i<n;i++) o.push({u:u+i,k,i,end:i<q[0],side:i<q[1]}); A.t[k].u0=u; u+=n; }); o.top=u; return o; }
 function arText(g,t,x,y,h,col,al,sp){ g.font=`700 ${h}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`; g.textAlign=al||'center'; g.textBaseline='middle'; g.fillStyle=col; if('letterSpacing' in g&&sp) g.letterSpacing=sp+'px'; g.fillText(t,x,y); if('letterSpacing' in g) g.letterSpacing='0px'; }
 const AB={x:-17.5,y:-25,w:55,h:91};
 function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key=arenaKey, vis2=(x,y)=>x>B.x-1&&x<B.x+B.w+1&&y>B.y-1&&y<B.y+B.h+2; g.setTransform(S,0,0,S,-B.x*S,-B.y*S);
   g.fillStyle='#04060c'; g.fillRect(AB.x,AB.y,AB.w,AB.h);
   // gulvet uden om banen
-  const fl=FLOORS[floorKey]||FLOORS.landskamp, BD=A.bd||fl.board; g.fillStyle=A.ro?shade2(A.ro,-.25):shade2(arCol(fl.field),-.46); g.fillRect(-3,-3.6,26,48.6);
+  const fl=flNow(), BD=A.bd||fl.board; g.fillStyle=A.ro?shade2(A.ro,-.25):shade2(arCol(fl.field),-.46); g.fillRect(-3,-3.6,26,48.6);
   // udstyr langs siden: bænke, dommerbord og fotografer
   // væg og tagkant bag øverste række
   const top=rows.top; g.lineJoin='round'; for(const [o,w,c] of [[4.4,4.2,shade2(A.wall,-.5)],[1.5,2.6,shade2(A.wall,-.28)]]){ arPath(g,top+o,A.corner); g.strokeStyle=c; g.lineWidth=w; g.stroke(); }
@@ -2025,8 +2101,10 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
   if(A.win){ g.save(); arPath(g,top+2.0,0); g.setLineDash([1.7,.35]); g.strokeStyle='rgba(190,215,235,.55)'; g.lineWidth=.75; g.stroke(); g.restore(); }
   if(A.wood){ g.save(); for(let i=0;i<5;i++){ arPath(g,top+1.2+i*.42,0); g.strokeStyle=i%2?'#a77f50':'#c79c68'; g.lineWidth=.22; g.stroke(); } g.restore(); }
   if(key==='KIE'){ g.save(); for(let i=0;i<5;i++){ arPath(g,top+1.1+i*.45,1); g.strokeStyle=i%2?'#4d3521':'#604428'; g.lineWidth=.32; g.stroke(); } g.restore(); }
+  paintEnd(g,A,rows);
+  if(A.net){ g.save(); g.strokeStyle='rgba(190,225,255,.40)'; g.lineWidth=.07; for(let i=0;i<4;i++){ arPath(g,top+1.1+i*.7,1); g.stroke(); } arPath(g,top+2.2,1); g.setLineDash([.06,.62]); g.lineWidth=2.4; g.stroke(); g.restore(); }
   // hjørner uden siddepladser: betonvægge, mandehul og lys
-  if(!A.corner){ for(const cx of [-1.35,21.35]) for(const T of [1,0]){ const L=cx<0; g.save(); const y0=T?AY0:AY1, dir=T?-1:1; g.fillStyle=shade2(A.conc,-.30); g.beginPath(); g.moveTo(cx,y0+dir*.6); g.lineTo(cx+(L?-1:1)*9.5,y0+(T?-4.4:-4.2)); g.lineTo(cx+(L?-1:1)*9.5,y0+dir*9.2); g.lineTo(cx,y0+dir*9.2); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.25)'; g.lineWidth=.06; g.beginPath(); for(let i=1;i<9;i++){ g.moveTo(cx+(L?-1:1)*i*1.1,y0+dir*9.2); g.lineTo(cx+(L?-1:1)*i*1.1,y0+dir*(.6)); } g.stroke(); g.fillStyle='#0a0d12'; g.beginPath(); g.roundRect(cx+(L?-4.6:2.2),y0+dir*3.6-1.1,2.4,2.2,.15); g.fill(); g.fillStyle='rgba(255,236,190,.55)'; g.fillRect(cx+(L?-4.4:2.4),y0+dir*3.6-1.0,2.0,.16); if(T){ g.fillStyle=A.led; g.globalAlpha=.9; g.fillRect(cx+(L?-6.8:1.4),y0-7.3,5.4,1.5); g.globalAlpha=1; arText(g,L?A.rib[0]:A.rib[1],cx+(L?-4.1:4.1),y0-6.53,.92,'#ffffff'); } g.restore(); } }
+  if(!A.corner){ for(const cx of [-1.35,21.35]) for(const T of [1,0]){ const L=cx<0; g.save(); const y0=T?AY0:AY1, dir=T?-1:1; g.fillStyle=shade2(A.conc,-.30); g.beginPath(); g.moveTo(cx,y0+dir*.6); g.lineTo(cx+(L?-1:1)*9.5,y0+(T?-4.4:-4.2)); g.lineTo(cx+(L?-1:1)*9.5,y0+dir*9.2); g.lineTo(cx,y0+dir*9.2); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.25)'; g.lineWidth=.06; g.beginPath(); for(let i=1;i<9;i++){ g.moveTo(cx+(L?-1:1)*i*1.1,y0+dir*9.2); g.lineTo(cx+(L?-1:1)*i*1.1,y0+dir*(.6)); } g.stroke(); g.fillStyle='#0a0d12'; g.beginPath(); g.roundRect(cx+(L?-4.6:2.2),y0+dir*3.6-1.1,2.4,2.2,.15); g.fill(); g.fillStyle='rgba(255,236,190,.55)'; g.fillRect(cx+(L?-4.4:2.4),y0+dir*3.6-1.0,2.0,.16); if(T){ g.fillStyle=A.led; g.globalAlpha=.9; g.fillRect(cx+(L?-6.8:1.4),y0-7.3,5.4,1.5); g.globalAlpha=1; { const q=L?A.rib[0]:A.rib[1]; arText(g,q,cx+(L?-4.1:4.1),y0-6.53,Math.min(.92,10.6/q.length),lum2(A.led)>165?'#10151f':'#ffffff'); } } g.restore(); } }
   const place=(r,cb)=>{ const st=.54, gap=k=>{ const m=((k%6.4)+6.4)%6.4; return m<.72; }; const out=[];
     if(r.side) for(let k=-1.2+(r.i%2)*.27;k<42.4;k+=st) if(!gap(k+.6)) { let p=arPoint(r.u,0,k); out.push([p[0],p[1],2,1]); p=arPoint(r.u,2,k); out.push([p[0],p[1],2,-1]); }
     if(r.end) for(let k=-1.1+(r.i%2)*.27;k<21.2;k+=st) if(!((k>4.95&&k<5.62)||(k>14.32&&k<15))){ let p=arPoint(r.u,1,k); out.push([p[0],p[1],9,1]); p=arPoint(r.u,3,k); out.push([p[0],p[1],0,1]); }
@@ -2046,19 +2124,19 @@ function paintArena(g,S,fr,F,B){ const A=arNow(), R=rr(311), rows=arRows(A), key
       else { let i=mixPick(F.G,x,y,h); const sx=i*F.cw, sy=(v*3+f)*F.ch; if(m<0){ g.save(); g.translate(x,y); g.scale(-1,1); g.drawImage(F.c,sx,sy,F.cw,F.ch,-.45,-1.21,.9,1.35); g.restore(); } else g.drawImage(F.c,sx,sy,F.cw,F.ch,x-.45,y-1.21,.9,1.35); } }
     g.save(); g.translate(0,-.35); strip(1.0,`rgba(4,6,16,${Math.min(.62,(key==='KOL'?.10:.05)+r.u*(key==='KOL'?.024:key==='STU'||key==='MAG'?.012:.019))})`); g.restore();
     // forkant af en etage: loger, balkon og lysbånd
-    if(r.i===0&&r.k>0&&A.ring>0){ const uu=r.u-(A.ring/.74+.3)/2-.35, w=A.ring; arPathT(g,uu,A,r); g.strokeStyle=shade2(A.conc,-.35); g.lineWidth=w+.25; g.stroke();
+    if(r.i===0&&r.k>0&&A.ring>0&&(r.end||r.side)){ const uu=r.u-(A.ring/.74+.3)/2-.35, w=A.ring; arPathT(g,uu,A,r); g.strokeStyle=shade2(A.conc,-.35); g.lineWidth=w+.25; g.stroke();
       if(A.glass){ g.save(); arPathT(g,uu+.30,A,r); g.setLineDash([1.35,.16]); g.strokeStyle=A.glass; g.globalAlpha=.42; g.lineWidth=w*.52; g.stroke(); g.setLineDash([.12,.62]); g.strokeStyle='rgba(10,10,16,.75)'; g.globalAlpha=.8; g.lineWidth=w*.36; g.stroke(); g.restore(); }
       else if(A.ban){ g.save(); arPathT(g,uu,A,r); g.strokeStyle=A.ban[1]; g.lineWidth=w*.8; g.stroke(); g.setLineDash([.9,.9]); g.strokeStyle=A.ban[0]; g.stroke(); g.restore(); }
       else if(A.wood){ arPathT(g,uu,A,r); g.strokeStyle='#c39a66'; g.lineWidth=w*.55; g.stroke(); }
       const lc=r.k===2&&A.led2?A.led2:A.led, lu=uu-(w/.74)*.30; for(const [lw,al] of [[1.3,.12],[.8,.22]]){ arPathT(g,lu,A,r); g.strokeStyle=lc; g.globalAlpha=al; g.lineWidth=lw; g.stroke(); } g.globalAlpha=1; arPathT(g,lu,A,r); g.strokeStyle=shade2(lc,-.45); g.lineWidth=.56; g.stroke(); arPathT(g,lu,A,r); g.strokeStyle=lc; g.lineWidth=.05; g.stroke();
-      { const p=arPoint(lu,1,0)[1], q=arPoint(lu,3,0)[1]; for(const yy of [p,q]) for(let i=0;i<4;i++) arText(g,i%2?A.rib[1]:A.rib[0],2.6+i*5,yy+.02,.50,'#ffffff','center'); }
+      { const p=arPoint(lu,1,0)[1], q=arPoint(lu,3,0)[1]; if(r.end) for(const yy of [p,q]) for(let i=0;i<4;i++) arText(g,i%2?A.rib[1]:A.rib[0],2.6+i*5,yy+.02,.50,'#ffffff','center'); }
     } }
-  if(A.ring===0||A.t.length<2){ const p=AY0-arEnd(A.t[0][0]+.15); g.fillStyle=shade2(A.led,-.45); g.fillRect(-1.2,p-1.35,22.4,1.05); for(let i=0;i<3;i++) arText(g,i%2?A.rib[1]:A.rib[0],3+i*7,p-.80,.82,'#fff'); }
-  if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,'VM 2027 · HANNOVER',10,y-.34,1.55,'#fff'); } }
+  if((A.ring===0||A.t.length<2)&&A.t[0][0]>=6){ const p=AY0-arEnd(A.t[0][0]+.15); g.fillStyle=shade2(A.led,-.45); g.fillRect(-1.2,p-1.35,22.4,1.05); for(let i=0;i<3;i++) arText(g,i%2?A.rib[1]:A.rib[0],3+i*7,p-.80,.82,'#fff'); }
+  if(A.vid){ for(const T of [1,0]){ const y=T?AY0-arEnd(top+1.6):AY1+arEnd(top+1.4); g.fillStyle='#07090d'; g.beginPath(); g.roundRect(3.4,y-2.1,13.2,3.5,.2); g.fill(); const q=g.createLinearGradient(3.6,0,16.4,0); if(key==='HAN'){ q.addColorStop(0,'#c81f35'); q.addColorStop(.5,'#ff8a2a'); q.addColorStop(1,'#c81f35'); } else { q.addColorStop(0,shade2(A.bd[0],-.3)); q.addColorStop(.5,A.bd[0]); q.addColorStop(1,shade2(A.bd[0],-.3)); } g.fillStyle=q; g.fillRect(3.65,y-1.85,12.7,3.0); arText(g,evTxt()+' · '+A.rib[1],10,y-.34,floorKey==='cl'?1.0:1.45,'#fff'); } }
   if(A.phones){ for(let i=0;i<170;i++){ const u=rows.top-7*R(), s=[0,1,2,3][Math.floor(R()*4)], k=s%2?R()*22-1:R()*44-2, p=arPoint(u,s,k); g.fillStyle='rgba(235,242,255,.85)'; g.fillRect(p[0],p[1]-.6,.07,.07); g.fillStyle='rgba(200,220,255,.12)'; g.beginPath(); g.arc(p[0],p[1]-.57,.2,0,7); g.fill(); }
     for(const [x,c] of [[-6,'rgba(120,70,255,.13)'],[26,'rgba(30,150,255,.13)']]){ const q=g.createRadialGradient(x,20,3,x,20,24); q.addColorStop(0,c); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(AB.x,AB.y,AB.w,AB.h); } }
   // LED-bander langs siderne, udskiftningsbænke og bord
-  for(const [x,L] of [[-2.55,1],[22.25,0]]){ for(let i=0;i<11;i++){ const y=-1.4+i*4; g.fillStyle=i%2?BD[1]:BD[0]; g.fillRect(x,y,.34,3.95); g.save(); g.translate(x+.17,y+2); g.rotate(L?-Math.PI/2:Math.PI/2); arText(g,i%2?'VM 2027':A.rib[1],0,0,.30,i%2?BD[0]:BD[1]); g.restore(); } }
+  for(const [x,L] of [[-2.55,1],[22.25,0]]){ for(let i=0;i<11;i++){ const y=-1.4+i*4; g.fillStyle=i%2?BD[1]:BD[0]; g.fillRect(x,y,.34,3.95); g.save(); g.translate(x+.17,y+2); g.rotate(L?-Math.PI/2:Math.PI/2); arText(g,i%2?evTxt():A.rib[1],0,0,.30,i%2?BD[0]:BD[1]); g.restore(); } }
 }
 function drawBenches(g){ const F=ARC&&ARC.F; if(!F||(VW/SC<23&&ZM>.97)) return; g.fillStyle='#e9edf3'; g.fillRect(21.0,18.3,.55,3.5); g.fillStyle='#2a3a5c'; g.fillRect(21.0,18.3,.12,3.5);
   for(const [y0,k0] of [[12.2,14],[22.6,0]]) for(let i=0;i<9;i++){ const y=y0+i*.62; g.fillStyle='#10151f'; g.fillRect(21.05,y-.36,.40,.46); g.fillStyle='#39445a'; g.fillRect(21.40,y-.50,.10,.58); g.save(); g.translate(21.22,y); g.scale(-1,1); g.drawImage(F.c,(k0+(i*5)%13)*F.cw,6*F.ch,F.cw,F.ch,-.45,-1.21,.9,1.35); g.restore(); } }
@@ -2071,16 +2149,18 @@ function arenaLayer(){ const wide=VW/SC>23, S=Math.max(12,Math.min(SC*DPR,wide?3
 function drawArena(g,fr){ const L=arenaLayer(); const near=L.hi.length&&ZM>.97, part=(c,B)=>{ const y0=Math.max(B.y,vis[0]-.2), y1=Math.min(B.y+B.h,vis[1]+.2); if(y1<=y0) return; const k=c.height/B.h, sy=Math.floor((y0-B.y)*k), sh=Math.min(c.height-sy,Math.ceil((y1-y0)*k)+1); g.drawImage(c,0,sy,c.width,sh,B.x,B.y+sy/k,B.w,sh/k); };
   if(!near) part(L.lo[fr],AB); if(L.hi.length&&ZM>.8) L.HB.forEach((B,i)=>part(L.hi[fr][i],B)); return L; }
 // taget: ses i introen, hvor kameraet dykker ned gennem det
-function drawRoof(a){ const A=arNow(), g=ctx, k=1+(1-a)*.9; if(a<=0||A.roof==='wood') return;   /* Kiel: ingen bjælker hen over banen */ g.save(); g.translate(10,18); g.scale(k,k); g.translate(-10,-18); g.globalAlpha=Math.min(1,a*1.25); g.lineCap='butt';
+function drawRoof(a){ const A=arNow(), g=ctx, k=1+(1-a)*.9; if(a<=0||A.roof==='wood'||A.roof==='glulam'||A.roof==='ribs') return; if(A.roof==='dome'||A.roof==='space') a*=.55;   /* Kiel: ingen bjælker hen over banen */ g.save(); g.translate(10,18); g.scale(k,k); g.translate(-10,-18); g.globalAlpha=Math.min(1,a*1.25); g.lineCap='butt';
   const beam=(x0,y0,x1,y1,c,w,step)=>{ const n=Math.hypot(x1-x0,y1-y0), ux=(x1-x0)/n, uy=(y1-y0)/n, px=-uy*w, py=ux*w; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=.42; g.beginPath(); g.moveTo(x0+px,y0+py+.5); g.lineTo(x1+px,y1+py+.5); g.stroke(); g.strokeStyle=c; g.lineWidth=.20; g.beginPath(); g.moveTo(x0+px,y0+py); g.lineTo(x1+px,y1+py); g.moveTo(x0-px,y0-py); g.lineTo(x1-px,y1-py); g.stroke(); g.lineWidth=.09; g.beginPath(); for(let i=0;i<n;i+=step){ g.moveTo(x0+ux*i+px,y0+uy*i+py); g.lineTo(x0+ux*(i+step/2)-px,y0+uy*(i+step/2)-py); g.lineTo(x0+ux*(i+step)+px,y0+uy*(i+step)+py); } g.stroke(); };
   const lamps=(y,c)=>{ for(let x=-2;x<=22;x+=4){ g.fillStyle=c; g.globalAlpha=.22*a; g.beginPath(); g.arc(x,y,.75,0,7); g.fill(); g.globalAlpha=Math.min(1,a*1.25); g.beginPath(); g.roundRect(x-.32,y-.14,.64,.28,.1); g.fill(); } };
   if(A.roof==='wood'){ for(let i=0;i<9;i++){ const y=-19+i*9.6; g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=.95; g.beginPath(); g.moveTo(-17,y+4.6); g.quadraticCurveTo(10,y-5.4,37,y+4.6); g.stroke(); g.strokeStyle='#8a5f38'; g.lineWidth=.72; g.beginPath(); g.moveTo(-17,y+4); g.quadraticCurveTo(10,y-6,37,y+4); g.stroke(); g.strokeStyle='#b98a58'; g.lineWidth=.14; g.beginPath(); g.moveTo(-17,y+3.75); g.quadraticCurveTo(10,y-6.25,37,y+3.75); g.stroke(); lamps(y-.8,'#fff2d0'); } }
   else if(A.roof==='white'){ for(let i=0;i<8;i++) beam(-17,-18+i*10.5,37,-18+i*10.5,'#e8ecef',.55,1.6); for(let i=0;i<5;i++) beam(-10+i*10,-24,-10+i*10,64,'#cfd5da',.35,1.6); for(const y of [2,12,28,38]) lamps(y,'#ffffff'); }
   else if(A.roof==='steel'){ for(let i=0;i<12;i++){ g.fillStyle='#59616a'; g.fillRect(-17,-22+i*7.4,54,.5); g.fillStyle='#7d868f'; g.fillRect(-17,-22+i*7.4,54,.12); } for(const x of [-6,3,17,26]){ g.fillStyle='#868d94'; g.beginPath(); g.roundRect(x-.55,-24,1.1,88,.4); g.fill(); g.fillStyle='rgba(255,255,255,.25)'; g.fillRect(x-.35,-24,.18,88); } for(const y of [4,20,36]) lamps(y,'#eaffea'); }
   else if(A.roof==='ring'){ for(const [r,c] of [[25,'#aeb9c1'],[18,'#c8d2d9'],[11,'#e2eaef']]){ g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=.7; g.beginPath(); g.ellipse(10,18.6,r*.72,r*1.25,0,0,7); g.stroke(); g.strokeStyle=c; g.lineWidth=.42; g.beginPath(); g.ellipse(10,18,r*.72,r*1.25,0,0,7); g.stroke(); } for(let i=0;i<20;i++){ const t=i/20*6.283; g.strokeStyle='rgba(214,226,233,.75)'; g.lineWidth=.16; g.beginPath(); g.moveTo(10+Math.cos(t)*7.9,18+Math.sin(t)*13.7); g.lineTo(10+Math.cos(t)*30,18+Math.sin(t)*52); g.stroke(); } g.strokeStyle=A.led; g.lineWidth=.3; g.beginPath(); g.ellipse(10,18,10.4,17.6,0,0,7); g.stroke(); }
+  else if(A.roof==='dome'){ for(const [r,w] of [[33,.9],[25,.7],[17,.6],[9,.55]]){ g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=w+.3; g.beginPath(); g.ellipse(10,18.7,r*.86,r*1.3,0,0,7); g.stroke(); g.strokeStyle='#a89c8c'; g.lineWidth=w; g.beginPath(); g.ellipse(10,18,r*.86,r*1.3,0,0,7); g.stroke(); } for(let i=0;i<28;i++){ const t=i/28*6.283; for(const [c,o,w] of [['rgba(0,0,0,.35)',.35,.5],['#c2b6a4',0,.34]]){ g.strokeStyle=c; g.lineWidth=w; g.beginPath(); g.moveTo(10+Math.cos(t)*7.7,18+o+Math.sin(t)*11.7); g.lineTo(10+Math.cos(t)*34,18+o+Math.sin(t)*52); g.stroke(); } } g.fillStyle='rgba(255,246,220,.35)'; g.beginPath(); g.ellipse(10,18,7.4,11.2,0,0,7); g.fill(); }
+  else if(A.roof==='space'){ for(let y=-22;y<64;y+=3.4) for(let x=-17;x<37;x+=3.4){ g.strokeStyle='rgba(205,212,220,.62)'; g.lineWidth=.13; g.beginPath(); g.moveTo(x,y); g.lineTo(x+3.4,y); g.moveTo(x,y); g.lineTo(x,y+3.4); g.moveTo(x,y); g.lineTo(x+1.7,y+1.7); g.lineTo(x+3.4,y); g.moveTo(x+1.7,y+1.7); g.lineTo(x,y+3.4); g.stroke(); g.fillStyle='#dfe5ea'; g.beginPath(); g.arc(x,y,.2,0,7); g.fill(); } for(const y of [4,14,24,34]) lamps(y,'#fff4dc'); }
   else { const c=A.roof==='arch'?'#4a4d78':'#5a606c'; for(let i=0;i<9;i++) beam(-17,-20+i*9.8,37,-20+i*9.8,c,.5,1.5); for(let i=0;i<6;i++) beam(-13+i*9.2,-24,-13+i*9.2,64,c,.35,1.5); for(const y of [1,13,27,39]) lamps(y,A.roof==='arch'?'#cfc4ff':'#fff4dc'); }
   if(A.roof==='arch'){ for(const [w,c,o] of [[2.2,'rgba(0,0,0,.45)',1.1],[1.7,'#c9cede',0],[.5,'#ffffff',-.45],[.22,A.led,.5]]){ g.strokeStyle=c; g.lineWidth=w; g.beginPath(); g.moveTo(-19,52+o); g.bezierCurveTo(-14,-14+o,34,-14+o,39,52+o); g.stroke(); } g.strokeStyle='rgba(220,225,240,.6)'; g.lineWidth=.12; g.beginPath(); for(let i=1;i<12;i++){ const t=i/12, q=1-t, x=q*q*q*-19+3*q*q*t*-14+3*q*t*t*34+t*t*t*39, y=q*q*q*52+3*q*q*t*-14+3*q*t*t*-14+t*t*t*52; g.moveTo(x,y); g.lineTo(x,y+18); } g.stroke(); }
-  if(A.cube){ g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(5.4,16.2,9.6,6.6); g.fillStyle='#0a0d14'; g.beginPath(); g.roundRect(5.2,14.8,9.6,6.8,.3); g.fill(); const q=g.createLinearGradient(5.5,15,14.5,21); q.addColorStop(0,shade2(A.led,-.35)); q.addColorStop(1,shade2(A.led2||A.led,-.65)); g.fillStyle=q; g.fillRect(5.55,15.15,8.9,4.6); arText(g,'VM 2027',10,16.6,1.7,'#fff'); arText(g,teamSel[0]+' – '+teamSel[1],10,18.6,1.35,'#ffc64a'); g.fillStyle=A.led; g.fillRect(5.55,20.1,8.9,1.1); arText(g,A.rib[0],10,20.68,.8,'#0a0d14'); }
+  if(A.cube){ g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(5.4,16.2,9.6,6.6); g.fillStyle='#0a0d14'; g.beginPath(); g.roundRect(5.2,14.8,9.6,6.8,.3); g.fill(); const q=g.createLinearGradient(5.5,15,14.5,21); q.addColorStop(0,shade2(A.led,-.35)); q.addColorStop(1,shade2(A.led2||A.led,-.65)); g.fillStyle=q; g.fillRect(5.55,15.15,8.9,4.6); arText(g,evTxt(),10,16.6,floorKey==='cl'?1.0:1.45,'#fff'); arText(g,teamSel[0]+' – '+teamSel[1],10,18.6,1.35,'#ffc64a'); g.fillStyle=A.led; g.fillRect(5.55,20.1,8.9,1.1); arText(g,A.rib[0],10,20.68,.8,'#0a0d14'); }
   g.restore(); }
 const INTRO=4.2;
 let introOn=false; function introStep(dt){ const on=introT>.5; if(on!==introOn){ introOn=on; document.body.classList.toggle('intro',on); } const fit=Math.min(VW/42,VH/60)/SC; if(introT>0){ introT=Math.max(0,introT-dt); const t=1-introT/INTRO, e=smo((t-.38)/.62); ZM=fit*(1+.10*Math.min(1,t/.38))*(1-e)+e; } else { const tg=(phase==='half'||phase==='over')&&started?Math.min(1,fit*1.22):1; ZM+=(tg-ZM)*(1-Math.exp(-dt*(tg<1?1.6:3.2))); if(Math.abs(ZM-1)<.002&&tg===1) ZM=1; } }
@@ -2440,7 +2520,7 @@ function drawNewBall(){ const X=q=>flip?20-q.x:q.x, Y=q=>flip?40-q.y:q.y, h=VB.h
 
 
 function drawFloor(){ if(NEW){ newFloor(); preLayers(); return; }
-  const F=FLOORS[floorKey];
+  const F=flNow();
   ctx.fillStyle=F.out; ctx.fillRect(-60,-60,140,160);
   // tilskuere
   for(const c of crowd){ ctx.fillStyle='rgba(0,0,0,.25)'; ctx.fillRect(c.x-0.3,c.y-0.05,0.6,0.5); ctx.fillStyle=c.c; ctx.fillRect(c.x-0.24,c.y,0.48,0.36);
@@ -2710,7 +2790,7 @@ function render(){
   let target=lo>hi?(lo+hi)/2:clamp(ty-4.2*smo((17-ty)/9)*(viewH>32?1:.45),lo,hi);   /* tættere på mål løftes kameraet, så tribunen kan ses */
   camY+=(target-camY)*0.08;
   const sx=shake>0?(rnd()-0.5)*shake*0.6:0, sy=shake>0?(rnd()-0.5)*shake*0.6:0;
-  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle=FLOORS[floorKey].out; ctx.fillRect(0,0,VW,VH);
+  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle=flNow().out; ctx.fillRect(0,0,VW,VH);
   const Zz=SC*ZM, cY=ZM<1?camY+(20-camY)*Math.min(1,(1-ZM)*1.9):camY; ctx.setTransform(DPR*Zz,0,0,DPR*Zz,DPR*(VW/2-(10-sx)*Zz),DPR*(VH*(0.44+(1-ZM)*.10)-(cY-sy)*Zz));
   drawFloor();
   // boldskygge
@@ -2813,7 +2893,8 @@ const decNote=()=>dec==='ot'?'e. forl.':dec==='so'?'e. straffekast':'';
    Tyskland er VM-vært, og Danmark spiller i Kiel og Hannover tæt på grænsen. */
 const FANS={SWE:.32,NOR:.30,ISL:.34,FRA:.28,POL:.38,CRO:.36,SRB:.32,SLO:.30,POR:.22,ESP:.20,MKD:.30,FRO:.36,ITA:.22,TUR:.34,GRE:.22,EGY:.20,TUN:.22,ALG:.20,BRA:.20,ARG:.18,JPN:.16}, FANDK={KIE:.74,HAN:.64,KOL:.48,MAG:.46};
 let MIX={s:[.35,.35],full:null,k:'std'};
-function setMix(){ if(floorKey!=='vm'){ MIX={s:[.42,.30],full:null,k:'std'}; return; }
+function setMix(){ if(floorKey!=='vm'){ if(arenaKey==='std'||arenaKey==='KOL'){ const e=arenaKey==='KOL'; MIX={s:e?[.38,.38]:[.42,.30],full:e?.995:null,k:e?'f4':'std'}; return; }
+    const A=AR[arenaKey], s=[.13,.13]; s[homeT]=.68; MIX={s,full:Math.min(.995,A.full||.93),k:'h'+homeT,cap:A.cap}; return; }
   const f=c=>c==='GER'?.74:c==='DEN'?FANDK[arenaKey]||.45:FANS[c]||.12; let s=[f(teamSel[0]),f(teamSel[1])]; const g=teamSel.indexOf('GER'); if(g>=0) s[1-g]=Math.min(.26,s[1-g]*.5); const u=s[0]+s[1]; if(u>.94) s=s.map(v=>v*.94/u);
   const st=tourMatch&&tour?tour.stage:'', big=st==='semi'||st==='final'||g>=0||(teamSel.includes('DEN')&&FANDK[arenaKey]>.6);
   MIX={s,full:big?.995:Math.min(.97,.70+(s[0]+s[1])*.42),k:s.map(v=>v.toFixed(2)).join()}; }
@@ -2840,7 +2921,7 @@ function crowdSound(dt){ if(!AC||!SB.bed||!SB.wild) return; const on=soundOn&&st
   { const h=ball.holder, a=h?h.team:ball.lastTeam, sh=MIX.s[a]||.2, loud=.45+.55*Math.min(1,sh/.5); let e=.06+late;   // hallen stiger, når angrebet nærmer sig mål
     if(introT>0) e=.55; else if(phase==='play'||phase==='dead'){ const d=h&&h.role!=='GK'?L(a,h.x,h.y).d:20; e+=(d<13?.16+.16*clamp((13-d)/7,0,1):0)*loud+(trans&&!trans.early?.22*loud:0)+.42*HYPE*loud+(passive?.12:0); } else if(phase==='half') e=.30; else if(phase==='over') e=.8;
     if(exT>0) e=Math.max(e,exG); e=Math.min(1,e); EX+=(e-EX)*Math.min(1,dt*(e>EX?3.2:.55)); }
-  const now=AC.currentTime, sz=.55+.45*clamp((fill-.6)/.4,0,1); bedG.gain.setTargetAtTime(on?(.62+.25*EX)*sz:0,now,.25); wildG.gain.setTargetAtTime(on?.92*Math.pow(EX,1.15)*sz:0,now,.18);
+  const now=AC.currentTime, sz=(.55+.45*clamp((fill-.6)/.4,0,1))*(MIX.cap?clamp(.70+.30*(MIX.cap-1500)/6500,.70,1):1);   /* små haller larmer mindre */ bedG.gain.setTargetAtTime(on?(.62+.25*EX)*sz:0,now,.25); wildG.gain.setTargetAtTime(on?.92*Math.pow(EX,1.15)*sz:0,now,.18);
   if(!on||introT>0) return; if(trans&&trans!==lastTr&&phase==='play'&&!trans.early){ if(!lastTr||lastTr.team!==trans.team) fanSnd(trans.team,'run'); } lastTr=trans;
   nextCh-=dt; if(nextCh<=0&&phase==='play'&&!so){ const r=rnd(), lead=MIX.s[0]>MIX.s[1]?0:1, t=rnd()<.8?lead:1-lead, s=MIX.s[t]; if(s>.17){ const v=.22+.50*Math.min(1,s/.6); if(r<.42){ drumBeat(3,0,.16+.26*Math.min(1,s/.6)); nextCh=10+rnd()*9; } else { snd(r<.72?'chant1':'chant2',v,1,11); if(s>.35) drumBeat(4,1.2,.12+.16*Math.min(1,s/.6)); nextCh=19+rnd()*12; } } else nextCh=8; } }
 let outG=null; const OUT=()=>{ if(!outG){ outG=AC.createGain(); outG.gain.value=.86; const c=AC.createDynamicsCompressor(); c.threshold.value=-5; c.knee.value=6; c.ratio.value=9; c.attack.value=.004; c.release.value=.20;   /* kun mod overstyring, så udsvingene bevares */ outG.connect(c); c.connect(AC.destination); } return outG; };
@@ -3044,7 +3125,7 @@ function showTour(){
 function playTourMatch(){
   const m=myMatch(); if(!m) return;
   const opp=m[0]===tour.team?m[1]:m[0]; league=tour.league; teamSel=teamSels[league]=[tour.team,opp];
-  tourMatch={a:m[0],b:m[1],ko:koFlag()}; if(isVM()){ const v=vmInfo(m); floorKey='vm'; arenaKey=v.h; introTxt=[v.hall+' · '+v.city,v.n+' · '+v.day+'. januar 2027']; } else { floorKey=isCL()?'cl':'landskamp'; arenaKey=isCL()&&['semi','bronze','final'].includes(tour.stage)?'KOL':'std'; introTxt=null; }
+  tourMatch={a:m[0],b:m[1],ko:koFlag()}; if(isVM()){ const v=vmInfo(m); floorKey='vm'; arenaKey=v.h; introTxt=[v.hall+' · '+v.city,v.n+' · '+v.day+'. januar 2027']; } else { floorKey=isCL()?'cl':'landskamp'; introTxt=null; arenaKey='std'; if(isCL()){ const nm='Champions League · '+STAGES.cl[tour.stage]; if(['semi','bronze','final'].includes(tour.stage)){ arenaKey='KOL'; introTxt=['LANXESS arena · Köln',nm]; } else useHall('cl',m[0],nm); } }
   $('tour').hidden=true; $('result').hidden=true; newMatch(); started=true; paused=false; introT=introTxt?INTRO:0; if(introT) sndIntro();
 }
 function endTourMatch(){
@@ -3137,7 +3218,7 @@ function enterMode(m){
   showView('vPlay');
 }
 const sndIntro=()=>{ snd('goalB',.55); snd('clap',.4,1,0,.8); drumBeat(2,.3,.42); }; addEventListener('pointerdown',()=>{ if(introT>INTRO*.62) introT=INTRO*.62; });   // et tryk springer det store hal-billede over
-function startFriendly(){ tourMatch=null; seasonMatch=null; if(league==='vm'){ arenaKey=Object.keys(VM_HALL)[Math.floor(rnd()*6)]; introTxt=[VM_HALL[arenaKey].join(' · '),'Venskabskamp']; } else { arenaKey='std'; introTxt=null; } $('result').hidden=true; newMatch(); started=true; paused=false; $('menu').hidden=true; introT=introTxt?INTRO:0; if(introT) sndIntro(); }
+function startFriendly(){ tourMatch=null; seasonMatch=null; if(league==='vm'){ arenaKey=Object.keys(VM_HALL)[Math.floor(rnd()*6)]; introTxt=[VM_HALL[arenaKey].join(' · '),'Venskabskamp']; } else { arenaKey='std'; introTxt=null; if(league!=='em') useHall(league,teamSel[0],'Venskabskamp'); } $('result').hidden=true; newMatch(); started=true; paused=false; $('menu').hidden=true; introT=introTxt?INTRO:0; if(introT) sndIntro(); }
 function quickMatch(){ // to tilfældige hold: landshold mod landshold eller klub mod klub
   gameMode='friendly'; const pools=['vm','em','cl','dk','de'], l=pools[Math.floor(rnd()*pools.length)];
   league=l; floorKey=l==='vm'?'vm':l==='cl'?'cl':l==='em'?'landskamp':'klub';
@@ -3228,7 +3309,7 @@ function sAdvance(myRes){
   saveSeason(); }
 function playSeasonMatch(){ const m=sMyMatch(); if(!m) return; const opp=m[0]===season.team?m[1]:m[0];
   league=season.lg; teamSel=teamSels[league]=[season.team,opp]; seasonMatch={a:m[0],b:m[1],ko:season.stage!=='league'}; tourMatch=null;
-  $('tour').hidden=true; $('result').hidden=true; arenaKey='std'; introTxt=null; introT=0; floorKey='klub'; newMatch(); started=true; paused=false; }
+  $('tour').hidden=true; $('result').hidden=true; floorKey='klub'; useHall(season.lg,m[0],LEAGUES[season.lg].short+(seasonMatch.ko?' · slutspil':' · '+(season.round+1)+'. runde')); newMatch(); started=true; paused=false; introT=introTxt?INTRO:0; if(introT) sndIntro(); }
 function endSeasonMatch(){ const meA=seasonMatch.a===teamSel[0], ga0=meA?fs(0):fs(1), gb0=meA?fs(1):fs(0);
   const st=sSettle(seasonMatch.a,seasonMatch.b,ga0,gb0,seasonMatch.ko), res={a:seasonMatch.a,b:seasonMatch.b,ga:st.ga,gb:st.gb,so:st.so,note:decNote()||st.note};
   seasonMatch=null; sAdvance(res); started=false; showSeason(); }

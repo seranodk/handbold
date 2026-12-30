@@ -2,6 +2,13 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.34.0 – 2026-12-30 – Klubhaller
+- 25 nye haller: alle Champions League-holdenes hjemmebaner samt Sønderjyske og Fredericia. GOG spiller i Svendborg i Champions League og i Gudme i ligaen
+- VM-arenaerne bruges nu også af klubberne: THW Kiel, Magdeburg, Hannover-Burgdorf og Stuttgart. Final4 spilles i Köln
+- Resten af Herreligaen og Bundesligaen har fået en hal i passende størrelse i klubbens egne farver
+- Hallen følger hjemmeholdet. Omkring to tredjedele af publikum holder med hjemmeholdet, og små haller larmer mindre
+- Kampene begynder med hallens navn og by. Bander, måltavle og gulv i ligakampe følger hallen
+
 ## v0.33.4 – 2026-12-30 – Flere kontraer og bedre opgiverkast
 - Opgiverkast: kun stregspilleren står i midtercirklen, playmakeren står fem meter bag midterlinjen
 - Når bolden vindes, sprinter stregen op med det samme. Bagspillerne bliver og tager imod bolden fra målmanden
