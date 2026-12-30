@@ -2,6 +2,13 @@
 
 Releaseloggen findes kun her. Ved ny version: opdater `VERSION` i `index.html`, versionen i `<title>` og filnavnet (`haandbold-vX.Y.Z.html`).
 
+## v0.36.0 – 2026-12-30 – Tempo uden bold og drejeskud
+- Bagspillerne starter bredt og dybt og sætter i løb, lige før bolden kommer, så de griber den i fart (ca. 5,3 m/s mod mål, før ca. 3,6)
+- Gælder også, når du selv spiller: modtageren løber færdig, til han har grebet bolden, og så styrer du ham
+- Stregspilleren sætter af og til en spærring på den forsvarer, der skal træde ud mod backen
+- Drejeskud: stregspilleren griber med ryggen til mål, drejer væk fra forsvareren og falder ind (ca. 1-2 pr. kamp)
+- Mål pr. kamp er stort set uændret (ca. 23)
+
 ## v0.35.4 – 2026-12-30 – Klubtrøjer i Bundesligaen og Champions League
 - Rettet: Hannover-Burgdorf grøn, Eisenach blå, Balingen blå/rød, Bietigheim rød/blå, Bergischer HC blå/hvid, Kristianstad orange, Kolstad rød, Kriens-Luzern blå/hvid, Nantes lilla/gul, Melsungen rød. Hallerne følger med
 - Haller med over 5.000 pladser fylder mindre, men rækkefølgen i størrelse er den samme
